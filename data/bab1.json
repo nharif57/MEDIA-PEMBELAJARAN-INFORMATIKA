@@ -1,0 +1,1226 @@
+{
+ "id": "bab1",
+ "nomor": "Bab 1",
+ "warna": "#00C2FF",
+ "judul": "Berpikir Komputasional dalam Analisis Data",
+ "ringkas": "Mengolah data dengan dekomposisi, pola, abstraksi, struktur tree dan graph, visualisasi, serta spreadsheet.",
+ "tujuan": [
+  "Menerapkan empat pilar berpikir komputasional untuk menyelesaikan masalah data",
+  "Memodelkan masalah dengan struktur data tree dan graph",
+  "Menyajikan data dengan diagram yang tepat dan membuatnya menggunakan spreadsheet"
+ ],
+ "ujian": {
+  "token": "KPA-B1",
+  "menit": 60
+ },
+ "pelajaran": [
+  {
+   "judul": "Data dan Berpikir Komputasional",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "video",
+     "judul": "Video pengantar: dari data menjadi keputusan",
+     "yt": "",
+     "gaya": [
+      "visual",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Data, informasi, dan pengetahuan",
+     "isi": "**Data** adalah fakta mentah berupa angka, teks, atau gambar. Data yang sudah diolah sehingga bermakna disebut **informasi**. Informasi yang dipahami dan dipakai untuk mengambil keputusan menjadi **pengetahuan**.\n\nData **kuantitatif** berupa angka (tinggi badan, jumlah sampah). Data **kualitatif** berupa kategori atau deskripsi (warna, pendapat).",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Empat pilar berpikir komputasional",
+     "isi": "**Dekomposisi**: memecah masalah besar menjadi bagian kecil.\n\n**Pengenalan pola**: mencari kesamaan atau tren pada data.\n\n**Abstraksi**: menyaring detail penting dan membuang yang tidak perlu.\n\n**Algoritma**: menyusun langkah penyelesaian yang jelas dan berurutan.\n\nContoh: menganalisis sampah sekolah. Pecah per kelas, cari hari tersibuk, abaikan merek kemasan, lalu susun langkah rekapnya.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Coba sendiri",
+     "isi": "Catat jumlah sampah kelasmu selama 3 hari. Pilar mana yang kamu pakai saat merekapnya?",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Tantangan: data tidak lengkap",
+     "isi": "Jika data hari Rabu hilang, pola dan abstraksi apa yang bisa kamu pakai untuk memperkirakannya? Jelaskan batas ketepatan perkiraanmu.",
+     "gaya": [
+      "baca"
+     ],
+     "level": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Struktur Data Tree (Pohon)",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Apa itu tree?",
+     "isi": "Tree adalah struktur data **hierarki** yang bentuknya seperti pohon terbalik.\n\n**Root**: simpul teratas, tidak punya parent.\n**Parent**: simpul yang punya cabang. **Child**: simpul di bawah parent.\n**Sibling**: simpul yang sama parent-nya.\n**Leaf**: simpul tanpa child.\n\nTree tidak memiliki siklus, dan setiap simpul selain root punya tepat satu parent. Tree dengan n simpul memiliki n-1 edge.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "tree",
+     "judul": "Simulasi: struktur organisasi kelas 9C",
+     "gaya": [
+      "visual",
+      "kinestetik"
+     ],
+     "simpul": {
+      "n": "Wali Kelas (Ibu Siti, S.Pd.)",
+      "a": [
+       {
+        "n": "Ketua Kelas dan Wakil (Budi, Siska)",
+        "a": [
+         {
+          "n": "Sekretaris (Dina)"
+         },
+         {
+          "n": "Bendahara (Roni)"
+         },
+         {
+          "n": "Seksi Kebersihan (Amir)"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "t": "urut",
+     "judul": "Susun langkah membuat tree struktur kelas",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Tentukan root: wali kelas",
+      "Tambahkan child: ketua kelas dan sekretaris",
+      "Tambahkan child di bawah ketua: seksi-seksi",
+      "Tandai seksi tanpa anggota sebagai leaf"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Temukan tree di sekitarmu",
+     "isi": "Folder dan subfolder di komputer, silsilah keluarga, dan bagan organisasi OSIS adalah tree. Gambar satu contoh dan tandai root serta leaf-nya.",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Struktur Data Graph (Graf)",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Apa itu graph?",
+     "isi": "Graph terdiri dari **simpul (vertex)** dan **ruas (edge)** yang menghubungkan simpul. Edge boleh **berbobot** (misalnya jarak atau biaya) dan boleh **berarah** (satu arah).\n\nGraph cocok untuk peta rute, jaringan pertemanan, dan jaringan komputer. Berbeda dengan tree, graph boleh memiliki siklus dan tidak harus punya root.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "banding",
+     "judul": "Tree dibandingkan Graph",
+     "gaya": [
+      "visual"
+     ],
+     "kiri": {
+      "judul": "Tree",
+      "kode": "Hierarki, satu root\nTanpa siklus\nContoh: folder, organisasi"
+     },
+     "kanan": {
+      "judul": "Graph",
+      "kode": "Jaringan bebas, tanpa root\nBoleh ada siklus\nContoh: peta rute, pertemanan"
+     }
+    },
+    {
+     "t": "urut",
+     "judul": "Susun langkah mencari rute terpendek",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Daftar semua jalur dari titik awal ke tujuan",
+      "Jumlahkan bobot edge pada tiap jalur",
+      "Bandingkan total bobot semua jalur",
+      "Pilih jalur dengan total bobot terkecil"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Studi kasus truk sampah",
+     "isi": "Truk sampah harus menjangkau 5 titik dengan jarak maksimal 18 km. Gambarlah graph berbobotnya dan cari rute yang memenuhi batas.",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Visualisasi Data",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Memilih diagram yang tepat",
+     "isi": "**Diagram batang**: membandingkan nilai antarkategori.\n**Diagram garis**: melihat tren dari waktu ke waktu.\n**Diagram lingkaran**: proporsi bagian terhadap keseluruhan 100%.\n**Diagram pencar (scatter)**: hubungan dua variabel.\n\nPada diagram pencar, titik yang naik bersama menunjukkan **korelasi positif**, satu naik satu turun menunjukkan **korelasi negatif**, dan titik menyebar acak berarti **tanpa korelasi**.",
+     "gaya": [
+      "visual",
+      "baca"
+     ]
+    },
+    {
+     "t": "grafik",
+     "judul": "Simulasi: ubah data, lihat diagramnya",
+     "gaya": [
+      "visual",
+      "kinestetik"
+     ],
+     "data": [
+      [
+       "Januari",
+       35
+      ],
+      [
+       "Februari",
+       50
+      ],
+      [
+       "Maret",
+       75
+      ],
+      [
+       "April",
+       60
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Cek cepat",
+     "isi": "Produksi sampah naik tiap tahun. Diagram apa yang paling jelas menunjukkannya? Mengapa?",
+     "gaya": [
+      "visual"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Spreadsheet: Mengolah dan Membuat Grafik",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Rumus dasar spreadsheet",
+     "isi": "Rumus selalu diawali tanda **=**.\n\n**=SUM(B2:B6)** menjumlahkan sel B2 sampai B6.\n**=AVERAGE(B2:B6)** menghitung rata-rata.\n**=MAX(B2:B6)** dan **=MIN(B2:B6)** mencari nilai terbesar dan terkecil.\n\nJika data diubah, hasil rumus dan grafik ikut berubah otomatis.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Susun langkah membuat grafik di spreadsheet",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Ketik tabel data lengkap dengan judul kolom",
+      "Blok (seleksi) seluruh data",
+      "Pilih menu Insert lalu Chart",
+      "Pilih jenis diagram yang sesuai",
+      "Beri judul dan label sumbu"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Praktik",
+     "isi": "Buka Excel atau Google Sheets. Salin data sampah tiga hari dari pelajaran pertama, hitung total dan rata-ratanya dengan rumus, lalu buat diagram yang paling cocok.",
+     "gaya": [
+      "kinestetik"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Proyek STEM: Analisis Sampah Sekolah",
+   "menit": 40,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Tantangan proyek",
+     "isi": "**Science**: sampah organik dan anorganik. **Technology**: spreadsheet. **Engineering**: merancang cara pengumpulan data. **Math**: total, rata-rata, persentase.\n\nTugas tim: kumpulkan data sampah sekolah selama 5 hari, olah dengan spreadsheet, sajikan dengan diagram yang tepat, dan usulkan solusi pengurangan sampah.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Proyek STEM",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Rumusan masalah: apa yang ingin kamu ketahui dari data sampah sekolah?"
+      },
+      {
+       "tipe": "esai",
+       "q": "Rancangan pengumpulan data: siapa mencatat apa, kapan, dan dengan cara apa?"
+      },
+      {
+       "tipe": "esai",
+       "q": "Jenis diagram yang kamu pilih dan alasannya."
+      },
+      {
+       "tipe": "esai",
+       "q": "Kesimpulan dan rekomendasi pengurangan sampah berdasarkan datamu."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "LKPD dan Refleksi",
+   "menit": 20,
+   "blok": [
+    {
+     "t": "lkpd",
+     "judul": "LKPD: Analisis Data dan Berpikir Komputasional",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Analisis struktur organisasi kelas sebagai tree: jelaskan peran root, parent, dan leaf.",
+       "ph": "Jelaskan peran root, parent, dan leaf..."
+      },
+      {
+       "tipe": "esai",
+       "q": "Kesimpulan pemilihan grafik: kapan diagram garis, batang, dan lingkaran tepat dipakai?",
+       "ph": "Kapan waktu yang tepat menggunakan diagram garis..."
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa paham kamu membedakan tree dan graph?"
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa percaya diri kamu membuat grafik di spreadsheet?"
+      },
+      {
+       "tipe": "esai",
+       "q": "Refleksi: bagian mana yang paling sulit dan apa yang akan kamu lakukan agar paham?"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "soal": [
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Simpul paling awal dalam struktur data tree disebut...",
+   "opsi": [
+    "Leaf",
+    "Root",
+    "Edge",
+    "Parent"
+   ],
+   "jawab": 1,
+   "jelas": "Root adalah simpul teratas yang tidak punya parent."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Struktur organisasi kelas merupakan contoh penerapan dari...",
+   "opsi": [
+    "Graph",
+    "Tree (Pohon)",
+    "Stack",
+    "Queue"
+   ],
+   "jawab": 1,
+   "jelas": "Hierarki satu arah dari atas ke bawah adalah tree."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Diagram yang cocok untuk menunjukkan proporsi bagian terhadap total 100% adalah...",
+   "opsi": [
+    "Diagram Garis",
+    "Diagram Batang",
+    "Diagram Lingkaran (Pie)",
+    "Diagram Pencar"
+   ],
+   "jawab": 2,
+   "jelas": "Pie chart menampilkan bagian terhadap keseluruhan."
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 0,
+   "q": "Pasangkan pilar berpikir komputasional dengan pengertiannya.",
+   "pasangan": [
+    {
+     "l": "Dekomposisi",
+     "r": "Memecah masalah besar menjadi bagian kecil"
+    },
+    {
+     "l": "Pengenalan pola",
+     "r": "Mencari kesamaan atau tren"
+    },
+    {
+     "l": "Abstraksi",
+     "r": "Menyaring detail yang tidak penting"
+    },
+    {
+     "l": "Algoritma",
+     "r": "Menyusun langkah penyelesaian"
+    }
+   ],
+   "jelas": "Keempatnya adalah pilar berpikir komputasional."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Dalam struktur graph, garis penghubung antarsimpul disebut...",
+   "opsi": [
+    "Root",
+    "Ruas (Edge)",
+    "Branch",
+    "Leaf"
+   ],
+   "jawab": 1,
+   "jelas": "Edge menghubungkan dua simpul."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Jika variabel X naik dan variabel Y ikut naik secara linier, korelasi pada diagram pencar adalah...",
+   "opsi": [
+    "Korelasi Positif",
+    "Korelasi Negatif",
+    "Tanpa Korelasi",
+    "Korelasi Nol"
+   ],
+   "jawab": 0,
+   "jelas": "Naik bersama berarti korelasi positif."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 1,
+   "q": "Pilih semua pernyataan yang benar tentang tree.",
+   "opsi": [
+    "Tree memiliki satu root",
+    "Leaf tidak memiliki child",
+    "Tree boleh memiliki siklus",
+    "Setiap simpul selain root punya tepat satu parent"
+   ],
+   "jawab": [
+    0,
+    1,
+    3
+   ],
+   "jelas": "Tree tidak boleh memiliki siklus."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 2,
+   "q": "Tentukan benar atau salah tentang graph.",
+   "pernyataan": [
+    {
+     "t": "Edge menghubungkan dua vertex",
+     "b": true
+    },
+    {
+     "t": "Graph tidak boleh berbobot",
+     "b": false
+    },
+    {
+     "t": "Jaringan pertemanan dapat dimodelkan sebagai graph",
+     "b": true
+    }
+   ],
+   "jelas": "Graph boleh berbobot dan cocok untuk jaringan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 1,
+   "q": "Wali kelas dalam struktur organisasi kelas pada pohon (tree) berperan sebagai...",
+   "opsi": [
+    "Root (Akar)",
+    "Leaf (Daun)",
+    "Edge",
+    "Child"
+   ],
+   "jawab": 0,
+   "jelas": "Wali kelas ada di puncak hierarki."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 2,
+   "q": "Dalam studi kasus rute truk sampah berbobot maksimal 18 km, model struktur apa yang digunakan?",
+   "opsi": [
+    "Stack",
+    "Tree",
+    "Graph Berbobot",
+    "Array"
+   ],
+   "jawab": 2,
+   "jelas": "Rute punya banyak jalur dan bobot jarak: graph berbobot."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 0,
+   "q": "Tahap berpikir komputasional dengan menyaring detail tidak relevan disebut...",
+   "opsi": [
+    "Dekomposisi",
+    "Abstraksi",
+    "Pengenalan Pola",
+    "Algoritma"
+   ],
+   "jawab": 1,
+   "jelas": "Abstraksi membuang detail yang tidak diperlukan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 3,
+   "q": "Diagram yang paling tepat untuk tren kenaikan produksi sampah dari tahun ke tahun adalah...",
+   "opsi": [
+    "Pie Chart",
+    "Line Chart",
+    "Bar Chart",
+    "Scatter Plot"
+   ],
+   "jawab": 1,
+   "jelas": "Tren terhadap waktu paling jelas pada diagram garis."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 3,
+   "p": 4,
+   "q": "Pilih fungsi spreadsheet yang benar.",
+   "opsi": [
+    "=SUM(B2:B6) menjumlahkan",
+    "=AVERAGE(B2:B6) menghitung rata-rata",
+    "=MAX(B2:B6) mencari nilai terbesar",
+    "=PRINT(B2:B6) menggambar grafik"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Spreadsheet tidak memiliki fungsi PRINT untuk grafik."
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 2,
+   "q": "Jelaskan mengapa rute truk sampah lebih tepat dimodelkan dengan graph daripada tree.",
+   "kata": [
+    "graph",
+    "bobot",
+    "jalur",
+    "jarak"
+   ],
+   "kunci": "Rute memiliki banyak jalur alternatif dan bobot jarak; tree hanya hierarki satu jalur.",
+   "jelas": ""
+  }
+ ],
+ "sumatif": [
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Fakta mentah berupa angka, teks, atau gambar yang belum diolah disebut...",
+   "opsi": [
+    "Informasi",
+    "Data",
+    "Pengetahuan",
+    "Algoritma"
+   ],
+   "jawab": 1,
+   "jelas": "Data adalah fakta mentah."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Data yang telah diolah sehingga bermakna disebut...",
+   "opsi": [
+    "Informasi",
+    "Variabel",
+    "Root",
+    "Edge"
+   ],
+   "jawab": 0,
+   "jelas": "Hasil olahan data yang bermakna adalah informasi."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Contoh data kualitatif adalah...",
+   "opsi": [
+    "Tinggi badan 160 cm",
+    "Jumlah siswa 32 orang",
+    "Warna favorit: biru",
+    "Suhu 30 derajat"
+   ],
+   "jawab": 2,
+   "jelas": "Data kualitatif berupa kategori atau deskripsi."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Memecah masalah besar menjadi bagian-bagian kecil adalah pilar...",
+   "opsi": [
+    "Abstraksi",
+    "Dekomposisi",
+    "Pengenalan pola",
+    "Debugging"
+   ],
+   "jawab": 1,
+   "jelas": "Itu definisi dekomposisi."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Menemukan kesamaan atau tren pada data adalah pilar...",
+   "opsi": [
+    "Pengenalan pola",
+    "Algoritma",
+    "Dekomposisi",
+    "Abstraksi"
+   ],
+   "jawab": 0,
+   "jelas": "Pengenalan pola mencari kesamaan dan tren."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 0,
+   "q": "Saat menganalisis sampah sekolah, kamu mengabaikan merek kemasan dan hanya mencatat jenisnya. Pilar yang dipakai adalah...",
+   "opsi": [
+    "Abstraksi",
+    "Algoritma",
+    "Dekomposisi",
+    "Pengenalan pola"
+   ],
+   "jawab": 0,
+   "jelas": "Menyaring detail yang tidak perlu adalah abstraksi."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Urutan langkah yang jelas untuk menyelesaikan masalah disebut...",
+   "opsi": [
+    "Pola",
+    "Algoritma",
+    "Data",
+    "Grafik"
+   ],
+   "jawab": 1,
+   "jelas": "Itu definisi algoritma."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Simpul teratas pada tree yang tidak memiliki parent disebut...",
+   "opsi": [
+    "Leaf",
+    "Root",
+    "Sibling",
+    "Edge"
+   ],
+   "jawab": 1,
+   "jelas": "Root berada di puncak tree."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Simpul pada tree yang tidak memiliki child disebut...",
+   "opsi": [
+    "Root",
+    "Parent",
+    "Leaf",
+    "Vertex"
+   ],
+   "jawab": 2,
+   "jelas": "Leaf (daun) tidak punya anak."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 1,
+   "q": "Dua simpul yang memiliki parent yang sama disebut...",
+   "opsi": [
+    "Sibling",
+    "Leaf",
+    "Root",
+    "Edge"
+   ],
+   "jawab": 0,
+   "jelas": "Simpul sebaya dalam satu parent adalah sibling."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 1,
+   "q": "Sebuah tree memiliki 7 simpul. Banyaknya edge pada tree tersebut adalah...",
+   "opsi": [
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "jawab": 1,
+   "jelas": "Tree dengan n simpul memiliki n-1 edge."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Contoh yang paling tepat dari struktur data tree adalah...",
+   "opsi": [
+    "Peta jaringan jalan kota",
+    "Folder dan subfolder di komputer",
+    "Jaringan pertemanan media sosial",
+    "Rute penerbangan antarkota"
+   ],
+   "jawab": 1,
+   "jelas": "Folder dan subfolder membentuk hierarki."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 2,
+   "q": "Graph tersusun atas...",
+   "opsi": [
+    "Root dan leaf",
+    "Vertex dan edge",
+    "Kolom dan baris",
+    "Parent dan sibling"
+   ],
+   "jawab": 1,
+   "jelas": "Graph terdiri dari vertex dan edge."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Pada graph berbobot, bobot pada edge dapat menyatakan...",
+   "opsi": [
+    "Warna simpul",
+    "Jarak atau biaya",
+    "Nama simpul",
+    "Jumlah daun"
+   ],
+   "jawab": 1,
+   "jelas": "Bobot sering berupa jarak, waktu, atau biaya."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Jaringan pertemanan di media sosial paling tepat dimodelkan dengan...",
+   "opsi": [
+    "Tree",
+    "Graph",
+    "Tabel tunggal",
+    "Diagram lingkaran"
+   ],
+   "jawab": 1,
+   "jelas": "Hubungan antarorang bersifat jaringan: graph."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 2,
+   "q": "Perbedaan utama tree dan graph adalah...",
+   "opsi": [
+    "Tree boleh memiliki siklus, graph tidak",
+    "Tree bersifat hierarki tanpa siklus, graph boleh memiliki siklus",
+    "Graph harus punya root",
+    "Tree tidak punya simpul"
+   ],
+   "jawab": 1,
+   "jelas": "Tree hierarki tanpa siklus."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Graph yang edge-nya memiliki arah (panah) disebut graph...",
+   "opsi": [
+    "Berbobot",
+    "Berarah",
+    "Pohon",
+    "Tunggal"
+   ],
+   "jawab": 1,
+   "jelas": "Edge dengan panah menunjukkan arah."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Untuk membandingkan nilai ulangan lima kelas, diagram yang paling tepat adalah...",
+   "opsi": [
+    "Diagram batang",
+    "Diagram lingkaran",
+    "Diagram pencar",
+    "Peta pikiran"
+   ],
+   "jawab": 0,
+   "jelas": "Batang membandingkan antarkategori."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Diagram yang paling tepat untuk menunjukkan perubahan suhu setiap jam adalah...",
+   "opsi": [
+    "Diagram garis",
+    "Diagram lingkaran",
+    "Diagram batang tumpuk",
+    "Tree"
+   ],
+   "jawab": 0,
+   "jelas": "Garis menunjukkan tren terhadap waktu."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Persentase jenis ekstrakurikuler yang dipilih siswa paling tepat disajikan dengan...",
+   "opsi": [
+    "Diagram lingkaran",
+    "Diagram garis",
+    "Diagram pencar",
+    "Graph"
+   ],
+   "jawab": 0,
+   "jelas": "Proporsi terhadap 100% cocok untuk diagram lingkaran."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Hubungan antara jam belajar dan nilai ulangan paling tepat disajikan dengan...",
+   "opsi": [
+    "Diagram lingkaran",
+    "Diagram pencar",
+    "Tree",
+    "Tabel kosong"
+   ],
+   "jawab": 1,
+   "jelas": "Hubungan dua variabel: diagram pencar."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Jika jam bermain game naik dan nilai ulangan turun, korelasinya adalah...",
+   "opsi": [
+    "Positif",
+    "Negatif",
+    "Tidak ada",
+    "Sempurna positif"
+   ],
+   "jawab": 1,
+   "jelas": "Satu naik, satu turun: negatif."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Rumus spreadsheet untuk menghitung rata-rata sel B2 sampai B6 adalah...",
+   "opsi": [
+    "=SUM(B2:B6)",
+    "=AVERAGE(B2:B6)",
+    "=MAX(B2:B6)",
+    "=COUNT(B2)"
+   ],
+   "jawab": 1,
+   "jelas": "AVERAGE menghitung rata-rata."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Setiap rumus pada spreadsheet diawali dengan tanda...",
+   "opsi": [
+    "#",
+    "=",
+    "@",
+    "&"
+   ],
+   "jawab": 1,
+   "jelas": "Rumus diawali tanda sama dengan."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 1,
+   "q": "Pilih semua yang merupakan contoh struktur hierarki (tree).",
+   "opsi": [
+    "Struktur organisasi sekolah",
+    "Folder dan subfolder",
+    "Silsilah keluarga",
+    "Peta jaringan jalan kota"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Peta jalan berbentuk jaringan (graph)."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 0,
+   "q": "Pilih semua pilar berpikir komputasional.",
+   "opsi": [
+    "Dekomposisi",
+    "Algoritma",
+    "Kompilasi",
+    "Abstraksi"
+   ],
+   "jawab": [
+    0,
+    1,
+    3
+   ],
+   "jelas": "Kompilasi bukan pilar berpikir komputasional."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 3,
+   "q": "Pilih semua pernyataan yang benar tentang diagram lingkaran.",
+   "opsi": [
+    "Jumlah seluruh bagian adalah 100%",
+    "Cocok untuk menunjukkan proporsi",
+    "Paling tepat untuk tren waktu",
+    "Paling tepat untuk korelasi dua variabel"
+   ],
+   "jawab": [
+    0,
+    1
+   ],
+   "jelas": "Tren waktu: garis. Korelasi: pencar."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 4,
+   "q": "Pilih semua fungsi spreadsheet yang benar.",
+   "opsi": [
+    "=SUM menjumlahkan",
+    "=AVERAGE menghitung rata-rata",
+    "=MAX mencari nilai terbesar",
+    "=PRINT mencetak grafik"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Tidak ada fungsi PRINT untuk grafik."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 3,
+   "p": 2,
+   "q": "Pilih semua karakteristik graph berbobot.",
+   "opsi": [
+    "Edge memiliki nilai",
+    "Dapat dipakai mencari rute terpendek",
+    "Harus memiliki satu root",
+    "Simpul dihubungkan oleh edge"
+   ],
+   "jawab": [
+    0,
+    1,
+    3
+   ],
+   "jelas": "Graph tidak harus punya root."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 1,
+   "q": "Tentukan benar atau salah tentang tree.",
+   "pernyataan": [
+    {
+     "t": "Root tidak memiliki parent",
+     "b": true
+    },
+    {
+     "t": "Leaf memiliki minimal satu child",
+     "b": false
+    },
+    {
+     "t": "Tree boleh memiliki lebih dari satu root",
+     "b": false
+    },
+    {
+     "t": "Simpul dengan parent yang sama disebut sibling",
+     "b": true
+    }
+   ],
+   "jelas": "Leaf tidak punya child dan tree hanya punya satu root."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 2,
+   "q": "Tentukan benar atau salah tentang graph.",
+   "pernyataan": [
+    {
+     "t": "Edge menghubungkan dua vertex",
+     "b": true
+    },
+    {
+     "t": "Graph tidak boleh berbobot",
+     "b": false
+    },
+    {
+     "t": "Jaringan pertemanan dapat dimodelkan sebagai graph",
+     "b": true
+    }
+   ],
+   "jelas": "Graph boleh berbobot."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 3,
+   "q": "Tentukan benar atau salah tentang visualisasi data.",
+   "pernyataan": [
+    {
+     "t": "Diagram garis cocok untuk menunjukkan tren",
+     "b": true
+    },
+    {
+     "t": "Diagram pencar menunjukkan proporsi terhadap 100%",
+     "b": false
+    },
+    {
+     "t": "Diagram batang membandingkan nilai antarkategori",
+     "b": true
+    }
+   ],
+   "jelas": "Proporsi 100% adalah diagram lingkaran."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 4,
+   "q": "Tentukan benar atau salah tentang spreadsheet.",
+   "pernyataan": [
+    {
+     "t": "Rumus diawali tanda =",
+     "b": true
+    },
+    {
+     "t": "Grafik tidak berubah walau data diubah",
+     "b": false
+    },
+    {
+     "t": "=SUM(A1:A5) menjumlahkan sel A1 sampai A5",
+     "b": true
+    }
+   ],
+   "jelas": "Grafik mengikuti perubahan data."
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 0,
+   "q": "Pasangkan pilar berpikir komputasional dengan pengertiannya.",
+   "pasangan": [
+    {
+     "l": "Dekomposisi",
+     "r": "Memecah masalah menjadi bagian kecil"
+    },
+    {
+     "l": "Pengenalan pola",
+     "r": "Mencari kesamaan atau tren"
+    },
+    {
+     "l": "Abstraksi",
+     "r": "Menyaring detail yang tidak perlu"
+    },
+    {
+     "l": "Algoritma",
+     "r": "Menyusun langkah penyelesaian"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 1,
+   "q": "Pasangkan istilah pada tree dengan pengertiannya.",
+   "pasangan": [
+    {
+     "l": "Root",
+     "r": "Simpul teratas"
+    },
+    {
+     "l": "Parent",
+     "r": "Simpul yang memiliki cabang"
+    },
+    {
+     "l": "Child",
+     "r": "Simpul di bawah parent"
+    },
+    {
+     "l": "Leaf",
+     "r": "Simpul tanpa child"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 3,
+   "q": "Pasangkan jenis diagram dengan kegunaannya.",
+   "pasangan": [
+    {
+     "l": "Diagram batang",
+     "r": "Membandingkan antarkategori"
+    },
+    {
+     "l": "Diagram garis",
+     "r": "Melihat tren waktu"
+    },
+    {
+     "l": "Diagram lingkaran",
+     "r": "Menunjukkan proporsi"
+    },
+    {
+     "l": "Diagram pencar",
+     "r": "Melihat hubungan dua variabel"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 2,
+   "q": "Jelaskan perbedaan tree dan graph, lengkap dengan satu contoh untuk masing-masing.",
+   "kata": [
+    "hierarki",
+    "root",
+    "edge",
+    "jaringan"
+   ],
+   "kunci": "Tree: hierarki dengan satu root, tanpa siklus (folder). Graph: jaringan simpul dan edge, boleh bersiklus dan berbobot (peta rute).",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 3,
+   "q": "Kamu memiliki data jumlah sampah harian selama 30 hari. Diagram apa yang kamu pilih dan mengapa?",
+   "kata": [
+    "garis",
+    "tren",
+    "waktu"
+   ],
+   "kunci": "Diagram garis karena menunjukkan tren dari waktu ke waktu.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 0,
+   "q": "Terapkan empat pilar berpikir komputasional untuk menganalisis penjualan makanan di kantin sekolah.",
+   "kata": [
+    "dekomposisi",
+    "pola",
+    "abstraksi",
+    "algoritma"
+   ],
+   "kunci": "Pecah per jenis makanan/hari, cari pola, abaikan detail tak penting, susun langkah rekap.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 3,
+   "q": "Mengapa visualisasi data penting dalam pengambilan keputusan?",
+   "kata": [
+    "mudah",
+    "pola",
+    "keputusan"
+   ],
+   "kunci": "Visualisasi membuat data mudah dipahami, memperlihatkan pola, dan mendukung keputusan.",
+   "jelas": ""
+  }
+ ]
+}
