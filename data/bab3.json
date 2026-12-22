@@ -1,0 +1,1924 @@
+{
+ "id": "bab3",
+ "nomor": "Bab 3",
+ "warna": "#10b981",
+ "judul": "Literasi Digital untuk Produktivitas",
+ "ringkas": "Memproses dan menyajikan data dengan perangkat lunak produktivitas, mengintegrasikan teks, data, dan gambar, serta merancang konten digital dengan bantuan KA secara bijak.",
+ "tujuan": [
+  "Memahami pemanfaatan perkakas digital untuk membuat laporan, presentasi, serta menganalisis dan menafsirkan data",
+  "Mengintegrasikan konten teks, data, dan gambar menjadi informasi yang utuh dan mudah dipahami",
+  "Merancang dan menyebarkan konten digital dengan bantuan Kecerdasan Artifisial (KA) secara bertanggung jawab"
+ ],
+ "ujian": {
+  "token": "KPA-B3",
+  "menit": 60
+ },
+ "pelajaran": [
+  {
+   "judul": "Pemrosesan Data: Input, Proses, Output",
+   "menit": 15,
+   "tp": "Peserta didik mampu menjelaskan tahap input, proses, output, dan penyimpanan pada pemrosesan data serta peran perangkat yang terlibat.",
+   "pemantik": "Apa yang terjadi di dalam HP sejak jarimu menyentuh layar sampai tampilan berubah?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
+   ],
+   "blok": [
+    {
+     "t": "video",
+     "judul": "Video pengantar: bagaimana komputer memproses data",
+     "yt": "",
+     "gaya": [
+      "visual",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Dari data menjadi informasi",
+     "isi": "Komputer mengubah **data mentah** (angka, huruf, suara, gambar, video) menjadi **informasi** yang berguna untuk mengambil keputusan. Rangkaian langkahnya disebut **pemrosesan data**.\n\nAda tiga tahap utama: **input** (data masuk), **proses** (pengolahan), dan **output** (hasil). Hasil juga dapat disimpan secara permanen agar tidak hilang saat komputer dimatikan.\n\nAnalogi: saat membuat jus, buah di talenan adalah input, blender adalah proses, dan jus adalah output.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Siapa mengerjakan apa?",
+     "isi": "**Input**: keyboard, mouse, scanner, mikrofon, kamera.\n\n**Proses**: dilakukan **CPU**, yang memiliki **ALU** (menghitung dan membandingkan) dan **CU** (mengatur alur data). Sebelum diolah, data dimuat ke **RAM**, penyimpanan sementara yang membuat CPU bekerja cepat.\n\n**Output**: monitor, speaker, printer.\n\n**Penyimpanan permanen**: hard disk, SSD, flashdisk. Contoh: mengetik 5 + 3 lalu Enter; CPU menghitung dan layar menampilkan 8.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "banding",
+     "judul": "Input dibandingkan output",
+     "gaya": [
+      "visual"
+     ],
+     "kiri": {
+      "judul": "Perangkat input",
+      "kode": "Keyboard\nMouse\nScanner\nMikrofon\nKamera"
+     },
+     "kanan": {
+      "judul": "Perangkat output",
+      "kode": "Monitor\nSpeaker\nPrinter"
+     }
+    },
+    {
+     "t": "urut",
+     "judul": "Susun alur pemrosesan saat HP dibuka dengan pindai wajah",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Kamera menangkap wajahmu (input)",
+      "Data wajah dimuat ke memori sementara (RAM)",
+      "CPU mencocokkan dengan data wajah tersimpan (proses)",
+      "HP terbuka jika cocok (output)"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Coba sendiri",
+     "isi": "Pilih satu kegiatan harianmu (misalnya mengirim pesan) lalu tulis apa input, proses, dan outputnya.",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Tantangan: mengapa perlu RAM?",
+     "isi": "Mengapa data dimuat ke RAM dulu, bukan langsung diambil dari penyimpanan permanen? Jelaskan dari sisi kecepatan dan beri satu contoh dampaknya pada pengalaman pengguna.",
+     "gaya": [
+      "baca"
+     ],
+     "level": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Masalah Dasar pada Komputer dan Solusinya",
+   "menit": 15,
+   "tp": "Peserta didik mampu mengidentifikasi masalah dasar pada komputer, memperkirakan penyebabnya, dan menentukan langkah penanganan awal.",
+   "pemantik": "Apa yang kamu lakukan pertama kali ketika komputer tiba-tiba macet saat tugasmu belum disimpan?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kemandirian"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Masalah yang sering muncul",
+     "isi": "**Komputer lambat**: terlalu banyak aplikasi terbuka, RAM penuh, atau penyimpanan hampir habis. Tutup aplikasi yang tidak dipakai dan bersihkan file sementara.\n\n**Layar biru (BSOD)**: biasanya akibat kesalahan sistem, driver, atau perangkat keras. Mulai dengan restart; jika sering terulang, minta bantuan guru atau teknisi.\n\n**Tidak ada internet**: periksa Wi-Fi, matikan lalu hidupkan lagi, restart modem.\n\n**Tidak menyala**: periksa kabel daya, charger, dan sumber listrik.\n\n**Virus atau malware**: pakai antivirus, pindai berkala, hanya unduh dari situs resmi.\n\n**Perangkat tidak berfungsi** (keyboard, mouse, monitor): periksa kabel dan baterai, coba port atau perangkat lain.\n\n**Aplikasi error**: instal ulang atau perbarui, dan simpan pekerjaan berkala.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan menangani masalah komputer",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Tetap tenang dan amati gejala",
+      "Periksa hal paling sederhana (kabel, daya, Wi-Fi)",
+      "Restart perangkat atau aplikasi",
+      "Cari tahu kemungkinan penyebab (aplikasi, virus, perangkat)",
+      "Minta bantuan guru atau teknisi jika belum teratasi"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Pikirkan",
+     "isi": "Mengapa menyimpan pekerjaan secara berkala termasuk langkah pencegahan, bukan hanya perbaikan?",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-LD-A01-I: Permasalahan Dasar pada Komputer",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Kasus 1: Rina membuat presentasi sambil membuka browser dan memutar musik, lalu komputernya macet. Apa penyebabnya?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Kasus 1: Langkah apa yang sebaiknya Rina lakukan?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Kasus 2: File tugas Aldi rusak setelah memakai USB temannya. Apa yang harus dilakukan agar tidak terulang?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Kasus 2: Langkah apa yang segera dilakukan jika komputer sudah terinfeksi virus?",
+       "ph": ""
+      },
+      {
+       "tipe": "isian",
+       "q": "Sebutkan nama jenis perangkat lunak yang membantu mendeteksi dan menghapus virus (satu kata).",
+       "ph": "Ketik jawabanmu",
+       "kunci": [
+        "antivirus"
+       ],
+       "benar": "Tepat. Antivirus membantu mendeteksi dan menghapus virus.",
+       "salah": "Petunjuk: namanya berawalan anti."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Dampak Penggunaan Teknologi dan Mindfulness",
+   "menit": 20,
+   "tp": "Peserta didik mampu menganalisis dampak penggunaan perkakas digital pada pendidikan, lingkungan, kesehatan, dan ekonomi serta menerapkan mindfulness.",
+   "pemantik": "Berapa jam sehari layarmu dipakai untuk belajar, dan berapa untuk hiburan?",
+   "dimensi": [
+    "Kesehatan",
+    "Kemandirian",
+    "Penalaran Kritis"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Menggunakan teknologi dengan sadar",
+     "isi": "**Mindfulness** berarti menggunakan teknologi secara sadar, terkendali, dan bermanfaat.\n\n**Pendidikan**: aplikasi rapat daring, formulir, dan KA membantu belajar, tetapi notifikasi dan kecanduan gawai mengganggu fokus. Terlalu sering menyalin jawaban dari KA membuat kita malas berpikir dan tidak benar-benar paham.\n\n**Lingkungan**: pakai mode hemat energi, matikan perangkat yang tidak dipakai, kurangi limbah elektronik (e-waste) dengan memperbaiki, mendaur ulang, atau menyumbangkan perangkat yang masih layak.\n\n**Kesehatan**: screen time tinggi dapat menimbulkan pegal, mata lelah, dan sulit tidur. Atur batas waktu layar dan lakukan relaksasi.\n\n**Ekonomi**: iklan dan influencer memicu belanja tidak perlu, dan transaksi daring berisiko penipuan. Pertimbangkan kebutuhan dan jaga keamanan akun.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "dataset",
+     "judul": "Dataset Kelas: waktu layar harianku",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "petunjuk": "Perkirakan jam per hari untuk satu aktivitas layar (belajar, hiburan, media sosial, atau game), lalu tambahkan. Jangan menulis nama. Gunakan kode kelas dari gurumu agar datamu bergabung dengan kelas.",
+     "kode": "SMP57-9-SCREENTIME",
+     "kolom": [
+      {
+       "label": "Aktivitas layar",
+       "tipe": "text"
+      },
+      {
+       "label": "Jam per hari",
+       "tipe": "num"
+      }
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Refleksi",
+     "isi": "Lihat grafik kelas. Bagian mana yang paling besar? Tulis satu kebiasaan yang ingin kamu ubah dan caranya.",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Tantangan: aturan layar pribadi",
+     "isi": "Rancang aturan screen time pribadi dengan tiga batas yang terukur (jam, tempat, atau waktu bebas gawai) dan cara memantau apakah kamu menaatinya.",
+     "gaya": [
+      "baca"
+     ],
+     "level": [
+      3
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-LD-A02-K: Gangguan Digital dan Solusi Mindfulness",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Screen time berlebih: tulis dampak negatif, solusi mindfulness, dan dampak positif yang diharapkan.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Transaksi elektronik yang tidak terpantau orang tua: tulis dampak negatif, solusi mindfulness, dan dampak positif.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Tidak mematikan listrik perangkat yang selesai dipakai: tulis dampak negatif, solusi, dan dampak positif.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Penggunaan akun palsu (fake) di media sosial: tulis dampak negatif, solusi, dan dampak positif.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Tambahkan lima gangguan digital lain yang pernah kamu temui pada teman, lalu beri satu solusi untuk masing-masing.",
+       "ph": ""
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa yakin kamu dapat menerapkan satu solusi mindfulness minggu ini?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Jenis dan Format Data: Teks, Gambar, Audio, Video",
+   "menit": 25,
+   "tp": "Peserta didik mampu membedakan jenis dan format data teks, gambar, audio, dan video serta memilih format yang sesuai kebutuhan.",
+   "pemantik": "Mengapa foto yang sama bisa berukuran 200 KB di satu aplikasi dan 5 MB di aplikasi lain?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Empat jenis data",
+     "isi": "**Teks**: data yang dapat dibaca manusia atau mesin. Contoh format: .docx (dokumen), .xlsx (spreadsheet), .pptx (presentasi), .odt/.ods/.odp (format terbuka), .rtf, .pdf (tampilan konsisten di berbagai perangkat), .csv (tabel sederhana), dan .txt (teks polos).\n\n**Gambar**: disimpan sebagai kode biner. **Bitmap (raster)** tersusun dari piksel (PNG, JPEG, BMP). **Vektor** tersusun dari rumus matematis sehingga tetap tajam saat diperbesar (SVG).\n\n**Audio**: gelombang suara analog diambil sampelnya menjadi data digital. Atribut penting: **sample rate**, **bit depth**, **bit rate**, dan **channels** (mono, stereo).\n\n**Video**: rangkaian **frame** yang ditampilkan cepat. Atribut penting: frame rate (fps), resolusi, aspect ratio, bit rate, dan codec.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Memilih format yang tepat",
+     "isi": "**Gambar**: JPEG (lossy, cocok untuk foto), PNG (lossless, mendukung latar transparan), GIF (animasi pendek, hingga 256 warna), BMP (umumnya tanpa kompresi), TIFF (kualitas tinggi untuk cetak), SVG (logo dan ikon), RAW (data mentah kamera), HEIF/HEIC (efisien, dipakai banyak ponsel), PSD (proyek Photoshop berlapis).\n\n**Audio**: WAV dan AIFF (tak terkompresi), FLAC dan ALAC (lossless), MP3, AAC, dan OGG Vorbis (lossy).\n\n**Video**: MP4, AVI, MKV, MOV, WMV, WebM. Format ini adalah **kontainer** yang menyimpan video, audio, dan subtitle; cara pemadatannya ditentukan **codec** seperti H.264, H.265, VP9, dan AV1.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "banding",
+     "judul": "Bitmap dibandingkan vektor",
+     "gaya": [
+      "visual"
+     ],
+     "kiri": {
+      "judul": "Bitmap (raster)",
+      "kode": "Tersusun dari piksel\nBagus untuk foto\nBuram jika diperbesar berlebihan\nPNG, JPEG, BMP"
+     },
+     "kanan": {
+      "judul": "Vektor",
+      "kode": "Tersusun dari rumus matematis\nBagus untuk logo dan ikon\nTetap tajam saat diperbesar\nSVG"
+     }
+    },
+    {
+     "t": "banding",
+     "judul": "Lossy dibandingkan lossless",
+     "gaya": [
+      "visual"
+     ],
+     "kiri": {
+      "judul": "Lossy",
+      "kode": "Sebagian data dibuang\nUkuran lebih kecil\nKualitas dapat berkurang\nContoh: JPEG, MP3"
+     },
+     "kanan": {
+      "judul": "Lossless",
+      "kode": "Semua data dapat dipulihkan\nUkuran lebih besar\nKualitas terjaga\nContoh: PNG, FLAC"
+     }
+    },
+    {
+     "t": "callout",
+     "judul": "Pilih format",
+     "isi": "Kamu ingin mengirim logo sekolah dengan latar transparan lewat email. Format apa yang kamu pilih dan mengapa?",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "hitung",
+     "judul": "Simulasi: ukuran audio tak terkompresi",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "level": [
+      2,
+      3
+     ],
+     "kode": "ukuran (MB) = sampel x bit x kanal x detik / 8 / 1.000.000",
+     "rumus": "sampel * bit * kanal * detik / 8 / 1000000",
+     "hasil": "Perkiraan ukuran (MB)",
+     "vars": [
+      {
+       "k": "sampel",
+       "v": 44100
+      },
+      {
+       "k": "bit",
+       "v": 16
+      },
+      {
+       "k": "kanal",
+       "v": 2
+      },
+      {
+       "k": "detik",
+       "v": 60
+      }
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Tantangan: WAV besar, MP3 kecil",
+     "isi": "Gunakan simulasi di atas untuk menghitung ukuran audio WAV berdurasi 3 menit. Mengapa MP3 dengan lagu yang sama jauh lebih kecil? Hubungkan dengan kompresi lossy.",
+     "gaya": [
+      "baca"
+     ],
+     "level": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Perangkat Lunak Produktivitas: Word, Spreadsheet, Presentasi, Blog, Vlog",
+   "menit": 20,
+   "tp": "Peserta didik mampu memilih perangkat lunak produktivitas yang sesuai jenis data dan tujuan, serta membedakan blog dan vlog.",
+   "pemantik": "Mengapa kita memotong kemasan dengan gunting, bukan pisau, dan apa kaitannya dengan memilih aplikasi?",
+   "dimensi": [
+    "Kreativitas",
+    "Komunikasi"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Alat yang sesuai kebutuhan",
+     "isi": "Pilih perangkat lunak berdasarkan jenis data dan tujuanmu.\n\n**Pengolah kata** (Microsoft Word, Google Docs, LibreOffice Writer, WPS Writer): membuat, mengedit, dan memformat dokumen teks seperti laporan dan surat.\n\n**Pengolah lembar kerja** (Excel, Google Sheets, LibreOffice Calc): mengatur, menghitung, menganalisis data berbentuk tabel, dan membuat grafik.\n\n**Perangkat lunak presentasi** (PowerPoint, Google Slides, LibreOffice Impress, Keynote): menyusun slide berisi teks, gambar, grafik, audio, dan video.\n\nBanyak pilihan gratis atau terbuka (misalnya Google Workspace dan LibreOffice), sehingga sekolah tanpa lisensi berbayar tetap dapat berkarya.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Blog dan vlog",
+     "isi": "**Blog** adalah situs atau bagian situs yang berisi tulisan yang diperbarui berkala, dengan tulisan terbaru di bagian atas. Cirinya: postingan, komentar, arsip, kategori dan tag, serta RSS feed. Jenisnya antara lain blog pribadi, profesional, perusahaan, niche, dan mikro. Penyedia gratis yang populer: Blogger dan WordPress.\n\n**Vlog** (video blog) memakai video sebagai media utama dan umumnya dipublikasikan di platform video atau media sosial. Jenisnya antara lain vlog harian, perjalanan, tutorial, ulasan produk, hobi, dan musik. Video biasanya disunting dahulu dengan aplikasi pengedit video yang ramah pemula (misalnya CapCut, yang umumnya tersedia dengan fitur dasar gratis).\n\nManfaat keduanya: berekspresi, membangun jaringan, belajar dan berbagi ilmu, serta pemasaran.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "banding",
+     "judul": "Blog dibandingkan vlog",
+     "gaya": [
+      "visual"
+     ],
+     "kiri": {
+      "judul": "Blog",
+      "kode": "Utama: tulisan dan gambar\nPostingan terbaru di atas\nKomentar, arsip, kategori, tag\nContoh: Blogger, WordPress"
+     },
+     "kanan": {
+      "judul": "Vlog",
+      "kode": "Utama: video\nDisunting dengan aplikasi pengedit video\nDiunggah ke platform video atau media sosial\nContoh: vlog tutorial, vlog perjalanan"
+     }
+    },
+    {
+     "t": "urut",
+     "judul": "Urutan mempublikasikan tulisan di blog",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Tentukan topik dan audiens",
+      "Tulis naskah dan siapkan gambar",
+      "Periksa isi (fakta, bahasa, kesopanan)",
+      "Publikasikan dengan judul, kategori, dan tag",
+      "Balas komentar dan evaluasi"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Pilih alat",
+     "isi": "Kamu diminta membuat laporan keuangan kas kelas beserta grafiknya. Perangkat lunak apa yang paling tepat, dan mengapa kurang tepat bila hanya memakai pengolah kata?",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-LD-B01-I: Surat Undangan Gelar Karya 8 Dimensi Profil Lulusan",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Produk akhir yang diminta apa saja?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Siapa target undangan?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Apa tujuan atau kegunaan dokumen ini?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Jenis konten apa yang perlu disiapkan?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Tuliskan dua alternatif solusi pembuatan surat undangan dan poster.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Solusi dan perangkat lunak apa yang kamu pilih? Jelaskan alasannya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Tempelkan tautan hasil: surat undangan, poster promosi, dan unggahan di blog.",
+       "ph": "Tautan Google Drive atau blog"
+      },
+      {
+       "tipe": "esai",
+       "q": "Apakah ada perangkat lunak yang mendukung kerja kolaborasi langsung? Apakah kerja kolaboratif meningkatkan efisiensi? Jelaskan.",
+       "ph": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Integrasi Data Konten: Spreadsheet ke Presentasi",
+   "menit": 30,
+   "tp": "Peserta didik mampu mengintegrasikan teks, data, dan gambar dari beberapa perangkat lunak menjadi laporan dan presentasi yang utuh.",
+   "pemantik": "Bagaimana mengubah catatan bank sampah kelas menjadi informasi yang langsung dipahami guru pembina OSIS?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kolaborasi",
+    "Komunikasi"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Mengintegrasikan teks, data, dan gambar",
+     "isi": "Analisis dulu jenis data yang akan dimasukkan, baru pilih perangkat lunaknya. Laporan lengkap sering memakai beberapa alat: **spreadsheet** untuk mencatat dan menghitung data serta membuat grafik, **pengolah kata** untuk laporan tertulis, dan **perangkat lunak presentasi** untuk menyajikannya.\n\nGrafik membuat pola lebih cepat terbaca daripada tabel angka. Beri judul dan label yang jelas agar pembaca tidak salah menafsirkan.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Kasus: bank sampah kelas",
+     "isi": "Siswa menabung sampah tiap Sabtu keempat selama tiga bulan. Hanya koran bekas (**Rp 3.000 per kg**) dan botol plastik (**Rp 2.000 per kg**) yang diterima. Bendahara mencatat setoran: nomor, tanggal, nama, kelas, jenis sampah, berat (kg), dan saldo (Rp).\n\nInformasi yang diminta: rata-rata tiap jenis sampah dan saldo tiap siswa. Saldo dihitung dari **berat x harga per kg**, dan rumusnya dapat disalin ke baris lain karena memakai referensi sel.",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "hitung",
+     "judul": "Simulasi: saldo satu setoran",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "kode": "saldo = berat x harga per kg",
+     "rumus": "berat * harga",
+     "hasil": "Saldo (Rp)",
+     "vars": [
+      {
+       "k": "berat",
+       "v": 5
+      },
+      {
+       "k": "harga",
+       "v": 3000
+      }
+     ]
+    },
+    {
+     "t": "grafik",
+     "judul": "Simulasi: total berat tiap jenis sampah (data contoh 10 setoran)",
+     "gaya": [
+      "visual",
+      "kinestetik"
+     ],
+     "data": [
+      [
+       "Koran bekas",
+       30
+      ],
+      [
+       "Botol plastik",
+       23
+      ]
+     ]
+    },
+    {
+     "t": "dataset",
+     "judul": "Dataset Kelas: bank sampah kita",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "petunjuk": "Catat jenis sampah dan beratnya (kg) dari rumahmu. Gunakan kode kelas dari gurumu agar data seluruh kelas digabung dan dapat dipresentasikan.",
+     "kode": "SMP57-9-BANKSAMPAH",
+     "kolom": [
+      {
+       "label": "Jenis sampah",
+       "tipe": "text"
+      },
+      {
+       "label": "Berat (kg)",
+       "tipe": "num"
+      }
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Memindahkan grafik dari spreadsheet ke presentasi",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Susun tabel data lengkap di spreadsheet",
+      "Buat grafik dari data tersebut",
+      "Salin (copy) grafik",
+      "Buka slide presentasi lalu tempel (paste)",
+      "Beri judul slide yang jelas"
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-LD-B02-I: Laporan Kegiatan dengan Data Terintegrasi",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Produk akhir yang diminta, tujuan dokumen, dan jenis kontennya apa?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Tuliskan dua solusi pembuatan laporan (contoh: memakai tabel di spreadsheet) dan pilih salah satunya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Kolom tambahan apa yang akan kamu masukkan pada tabel pencatatan? Apa alasannya?",
+       "ph": ""
+      },
+      {
+       "tipe": "isian",
+       "q": "Cintia menyetor 3 kg koran bekas (Rp 3.000 per kg). Berapa saldonya? (tulis angka saja)",
+       "ph": "Contoh: 12000",
+       "kunci": [
+        "9000",
+        "9.000",
+        "rp9000",
+        "rp 9000",
+        "rp9.000",
+        "rp 9.000"
+       ],
+       "benar": "Benar: 3 x 3.000 = 9.000.",
+       "salah": "Kalikan berat dengan harga per kg."
+      },
+      {
+       "tipe": "isian",
+       "q": "Diva menyetor 10 kg botol plastik (Rp 2.000 per kg). Berapa saldonya? (tulis angka saja)",
+       "ph": "Contoh: 12000",
+       "kunci": [
+        "20000",
+        "20.000",
+        "rp20000",
+        "rp 20000",
+        "rp20.000",
+        "rp 20.000"
+       ],
+       "benar": "Benar: 10 x 2.000 = 20.000.",
+       "salah": "Kalikan berat dengan harga per kg."
+      },
+      {
+       "tipe": "esai",
+       "q": "Bagaimana cara menghitung saldo pada baris pertama? Apakah rumus yang sama dapat dipakai pada baris kedua dan seterusnya? Jelaskan.",
+       "ph": ""
+      }
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-LD-B03-I: Presentasi Kegiatan dengan Data Terintegrasi",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Tuliskan langkah memindahkan grafik rata-rata sampah dan grafik saldo dari spreadsheet ke presentasi.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Isi: jenis grafik yang kamu pilih, data penyusunnya, dan fungsi atau kegunaannya untuk menyajikan tabungan bank sampah.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Judul slide apa yang membuat grafikmu mudah dipahami? Jelaskan alasannya.",
+       "ph": ""
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa yakin kamu dapat memindahkan grafik antar-aplikasi tanpa panduan?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Perancangan Konten Digital dan KA",
+   "menit": 30,
+   "tp": "Peserta didik mampu merancang konten digital melalui delapan langkah perancangan dan memanfaatkan KA berbasis prompt secara bertanggung jawab.",
+   "pemantik": "Kapan bantuan KA membuat kontenmu lebih baik, dan kapan justru membuatmu berhenti berpikir?",
+   "dimensi": [
+    "Kreativitas",
+    "Penalaran Kritis",
+    "Kemandirian",
+    "Komunikasi"
+   ],
+   "blok": [
+    {
+     "t": "video",
+     "judul": "Video pengantar: konten digital yang bermakna",
+     "yt": "",
+     "gaya": [
+      "visual",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Konten digital dan literasi digital",
+     "isi": "**Konten digital** adalah informasi dalam bentuk teks, gambar, suara, video, atau gabungannya, misalnya video, postingan, artikel blog, podcast, dan animasi. Manfaatnya luas: belajar, informasi, hiburan, bahkan penghasilan.\n\nNamun ada konten yang menyesatkan seperti **hoaks**, ujaran kebencian, atau kekerasan. **Literasi digital** adalah kemampuan memilih, memahami, dan menggunakan konten digital secara bijak, serta membuat konten positif.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Delapan langkah merancang konten digital",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Menentukan tujuan",
+      "Menentukan audiens",
+      "Mengembangkan ide",
+      "Membuat rencana konten",
+      "Memproduksi konten",
+      "Memeriksa ulang konten",
+      "Menyebarkan konten",
+      "Mengevaluasi hasil"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Merancang konten dengan bantuan KA",
+     "isi": "**1. Tentukan ide**, audiens, dan pesan. **2. Buat naskah** dengan KA, lalu edit dengan gayamu sendiri. **3. Buat desain visual** dengan perkakas desain berbasis KA. **4. Buat ilustrasi unik** dari deskripsi gambar. **5. Buat video** dengan narasi atau subtitle otomatis. **6. Periksa kembali** sebelum diunggah: tidak ada salah ketik, sopan, bermanfaat, dan benar.\n\nContoh perkakas yang disebut dalam buku teks: Canva AI, Microsoft Designer, DALL-E, Synthesia, dan CapCut AI. Fitur dan syarat penggunaannya dapat berubah, jadi periksa ketentuan terbaru dan batas usia pengguna.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "banding",
+     "judul": "Prompt kurang jelas dibandingkan prompt jelas",
+     "gaya": [
+      "visual"
+     ],
+     "kiri": {
+      "judul": "Prompt kurang jelas",
+      "kode": "buatkan poster"
+     },
+     "kanan": {
+      "judul": "Prompt jelas",
+      "kode": "Buatkan teks poster 40 kata untuk siswa SMP tentang membuang sampah pada tempatnya. Gunakan bahasa santai dan sopan, dan akhiri dengan ajakan."
+     }
+    },
+    {
+     "t": "callout",
+     "judul": "Etika menggunakan KA",
+     "isi": "KA adalah alat bantu, bukan pengganti berpikir. Periksa fakta dari sumber tepercaya, jangan membuat konten bohong atau merugikan orang lain, hormati hak cipta, dan kreasikan ulang hasilnya dengan gayamu sendiri.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Tantangan: periksa klaim KA",
+     "isi": "Minta KA menjawab satu pertanyaan faktual tentang topik kontenmu. Tandai dua klaim yang perlu diperiksa, lalu cek ke sumber resmi dan catat hasilnya.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ],
+     "level": [
+      3
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-LD-C01-I: Jejak Penggunaan KA",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Topik kontenku dan tujuannya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Prompt yang kupakai (tulis apa adanya).",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Ringkasan hasil dari KA.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Bagian yang kuubah atau kreasikan ulang dengan gayaku sendiri.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Fakta atau klaim yang kuperiksa, beserta sumber pemeriksanya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Deskripsi desain atau poster, dan tautan hasilnya.",
+       "ph": "Tautan Google Drive"
+      },
+      {
+       "tipe": "esai",
+       "q": "Refleksi: apa yang kupelajari, apa tantanganku, dan bagaimana perasaanku?",
+       "ph": ""
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa bagian konten ini yang bisa kujelaskan sendiri tanpa KA? (1 sedikit, 5 hampir semua)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Proyek STEM: Konten Edukasi Positif dengan KA",
+   "menit": 45,
+   "tp": "Peserta didik mampu membuat konten edukasi positif dengan bantuan KA dan perkakas produktivitas, lalu mengevaluasi dampaknya pada audiens.",
+   "pemantik": "Pesan apa yang ingin kamu sampaikan kepada teman seusiamu, dan cara apa yang paling mudah mereka pahami?",
+   "dimensi": [
+    "Kreativitas",
+    "Kolaborasi",
+    "Komunikasi",
+    "Kemandirian"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Tantangan proyek",
+     "isi": "**Science**: memilih topik berbasis fakta (lingkungan, kesehatan, perilaku digital). **Technology**: memakai KA dan perkakas desain atau video. **Engineering**: merancang alur kerja dan menguji ke audiens. **Math**: menyajikan data pendukung dengan grafik.\n\nPilih satu tema: menjaga lingkungan sekolah, tips belajar menyenangkan saat ujian, bahaya gadget berlebihan, cara menjadi pelajar digital yang bijak, atau anti perundungan. Hasilnya berupa poster, video pendek (maksimal 1 menit), atau artikel singkat.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Syarat konten",
+     "isi": "Konten harus sopan, positif, tidak melanggar hak cipta, dan tidak memuat data pribadi temanmu. Cantumkan bahwa kamu memakai KA sebagai alat bantu.",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Proyek: Konten Edukasi Positif",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Tema, tujuan, dan target audiens kontenku.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Rencana konten: apa yang kubuat, jadwal pembuatan, dan perkakas yang kubutuhkan.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Tautan hasil konten (poster, video, atau artikel).",
+       "ph": "Tautan Google Drive"
+      },
+      {
+       "tipe": "esai",
+       "q": "Hasil uji ke tiga temanku: pesan apa yang mereka tangkap, dan apakah sesuai tujuanku?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Perbaikan yang kulakukan setelah uji audiens.",
+       "ph": ""
+      }
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Proyek Mandiri: Laporan Harian Masalah Komputer",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Catatan hari 1 sampai 3: masalah yang terjadi, perkiraan penyebab, solusi yang dilakukan.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Catatan hari 4 sampai 7: masalah yang terjadi, perkiraan penyebab, solusi yang dilakukan.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Pola yang kutemukan dan tindakan pencegahan terbaik menurutku.",
+       "ph": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "LKPD Refleksi Bab 3",
+   "menit": 10,
+   "tp": "Peserta didik mampu merefleksikan capaian belajar dan menentukan rencana tindak lanjut.",
+   "pemantik": "Bagian mana yang sudah kamu kuasai, dan bagian mana yang masih perlu kamu latih?",
+   "dimensi": [
+    "Kemandirian",
+    "Penalaran Kritis"
+   ],
+   "blok": [
+    {
+     "t": "lkpd",
+     "judul": "Refleksi Pemahaman Belajar Bab 3",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "skala",
+       "q": "Aku memahami jenis dan format data teks, gambar, audio, dan video."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku mampu memahami dan menggunakan pengolah kata, spreadsheet, presentasi, blog, dan video."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku mampu memahami integrasi data konten."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku memahami permasalahan pemrosesan data pada komputer."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku memahami dampak penggunaan perkakas komputer yang baik dan benar."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku memahami perancangan konten digital dengan KA berbasis prompt."
+      },
+      {
+       "tipe": "esai",
+       "q": "Bagian yang paling sulit bagiku dan rencanaku untuk mempelajarinya.",
+       "ph": ""
+      }
+     ]
+    },
+    {
+     "t": "tautan",
+     "judul": "Pengayaan",
+     "teks": "Buku teks menyediakan tautan pengayaan untuk Bab 3.",
+     "href": "https://bukupusbuk.id/s/if9p3",
+     "label": "Buka pengayaan",
+     "gaya": [
+      "baca"
+     ]
+    }
+   ]
+  }
+ ],
+ "soal": [
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Urutan tahap pemrosesan data yang benar adalah...",
+   "opsi": [
+    "Output, proses, input",
+    "Input, proses, output",
+    "Proses, input, output",
+    "Input, output, proses"
+   ],
+   "jawab": 1,
+   "jelas": "Data masuk, diolah, lalu hasilnya dikeluarkan.",
+   "petunjuk": [
+    "Bayangkan membuat jus: buah dulu, lalu blender."
+   ],
+   "miskonsepsi": [
+    "Output adalah hasil, jadi tidak mungkin tahap pertama.",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 0,
+   "q": "Pasangkan perangkat dengan perannya.",
+   "pasangan": [
+    {
+     "l": "Keyboard",
+     "r": "Input"
+    },
+    {
+     "l": "Monitor",
+     "r": "Output"
+    },
+    {
+     "l": "Mikrofon",
+     "r": "Input"
+    },
+    {
+     "l": "Printer",
+     "r": "Output"
+    }
+   ],
+   "jelas": "Perangkat input memberi data; output menampilkan hasil."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 2,
+   "q": "Limbah perangkat elektronik disebut...",
+   "opsi": [
+    "E-waste",
+    "Malware",
+    "Screen time",
+    "Cache"
+   ],
+   "jawab": 0,
+   "jelas": "E-waste mengandung bahan berbahaya jika dibuang sembarangan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Komputer menjadi lambat karena terlalu banyak aplikasi terbuka. Langkah awal yang paling tepat adalah...",
+   "opsi": [
+    "Menutup aplikasi yang tidak dipakai",
+    "Membeli komputer baru",
+    "Mematikan listrik rumah",
+    "Menghapus semua file"
+   ],
+   "jawab": 0,
+   "jelas": "Mengurangi beban RAM dan prosesor.",
+   "petunjuk": [
+    "Pikirkan penyebabnya: terlalu banyak yang berjalan sekaligus."
+   ],
+   "miskonsepsi": [
+    "",
+    "Membeli baru terlalu berlebihan untuk penyebab yang sederhana.",
+    "",
+    "Menghapus semua file merusak data dan tidak menyelesaikan penyebabnya."
+   ]
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 1,
+   "q": "Pilih semua penyebab komputer menjadi lambat.",
+   "opsi": [
+    "Banyak aplikasi dibuka bersamaan",
+    "RAM penuh",
+    "Penyimpanan hampir habis",
+    "Warna wallpaper berubah"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Wallpaper tidak memengaruhi kecepatan secara berarti."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Format gambar yang mendukung latar transparan dengan kompresi lossless adalah...",
+   "opsi": [
+    "JPEG",
+    "PNG",
+    "MP3",
+    "DOCX"
+   ],
+   "jawab": 1,
+   "jelas": "PNG lossless dan mendukung transparansi.",
+   "petunjuk": [
+    "Format ini sering dipakai untuk logo."
+   ],
+   "miskonsepsi": [
+    "JPEG bersifat lossy dan tidak mendukung transparansi.",
+    "",
+    "",
+    ""
+   ]
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 3,
+   "q": "Tentukan benar atau salah tentang format data.",
+   "pernyataan": [
+    {
+     "t": "JPEG memakai kompresi lossy",
+     "b": true
+    },
+    {
+     "t": "SVG tetap tajam saat diperbesar",
+     "b": true
+    },
+    {
+     "t": "MP3 adalah format audio tak terkompresi",
+     "b": false
+    }
+   ],
+   "jelas": "MP3 adalah format lossy."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 4,
+   "q": "Blog yang menyajikan isi utamanya berupa video disebut...",
+   "opsi": [
+    "Vlog",
+    "Wiki",
+    "Arsip",
+    "Feed"
+   ],
+   "jawab": 0,
+   "jelas": "Vlog adalah video blog."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 6,
+   "q": "Langkah pertama dalam merancang konten digital adalah...",
+   "opsi": [
+    "Menentukan tujuan",
+    "Mengunggah ke media sosial",
+    "Memilih hashtag",
+    "Menghitung jumlah penonton"
+   ],
+   "jawab": 0,
+   "jelas": "Tujuan yang jelas membuat langkah berikutnya terarah."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 5,
+   "q": "Berat 5 kg koran bekas dihargai Rp 3.000 per kg. Saldo setorannya adalah...",
+   "opsi": [
+    "Rp 8.000",
+    "Rp 15.000",
+    "Rp 10.000",
+    "Rp 3.000"
+   ],
+   "jawab": 1,
+   "jelas": "5 x 3.000 = 15.000.",
+   "petunjuk": [
+    "Saldo = berat x harga per kg."
+   ]
+  },
+  {
+   "tipe": "pgk",
+   "lv": 3,
+   "p": 6,
+   "q": "Pilih semua langkah memeriksa konten sebelum diunggah.",
+   "opsi": [
+    "Memastikan tidak ada hoaks atau ujaran kebencian",
+    "Memastikan sesuai tujuan",
+    "Memastikan tidak melanggar hak cipta",
+    "Langsung unggah tanpa dibaca ulang"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Pemeriksaan ulang dilakukan sebelum konten dipublikasikan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 6,
+   "q": "Sikap yang tepat terhadap hasil jawaban KA adalah...",
+   "opsi": [
+    "Menyalin langsung tanpa membaca",
+    "Memeriksa kebenaran dan mengubahnya dengan gaya sendiri",
+    "Mengklaim semuanya karya sendiri tanpa menyebut KA",
+    "Menolak semua hasil KA"
+   ],
+   "jawab": 1,
+   "jelas": "KA adalah alat bantu; kamu bertanggung jawab atas hasil akhirnya."
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 2,
+   "q": "Jelaskan dua dampak negatif terlalu sering menyalin jawaban dari KA dan dua cara menghindarinya.",
+   "kata": [
+    "berpikir",
+    "memahami",
+    "kreatif",
+    "bijak"
+   ],
+   "kunci": "Dampak: malas berpikir, tidak memahami materi, kurang kreatif. Cara: coba sendiri dulu, periksa dan ubah hasil KA, gunakan sebagai alat bantu.",
+   "jelas": ""
+  }
+ ],
+ "sumatif": [
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Urutan tahap utama pemrosesan data pada komputer adalah...",
+   "opsi": [
+    "Output, input, proses",
+    "Input, proses, output",
+    "Proses, output, input",
+    "Input, output, proses"
+   ],
+   "jawab": 1,
+   "jelas": "Data masuk, diolah, lalu hasilnya keluar."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Bagian komputer yang disebut otak komputer karena mengolah data adalah...",
+   "opsi": [
+    "RAM",
+    "CPU",
+    "Monitor",
+    "Scanner"
+   ],
+   "jawab": 1,
+   "jelas": "CPU melakukan perhitungan, pengaturan, dan pengambilan keputusan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Penyimpanan sementara yang membantu CPU bekerja lebih cepat adalah...",
+   "opsi": [
+    "RAM",
+    "Hard disk",
+    "Flashdisk",
+    "Printer"
+   ],
+   "jawab": 0,
+   "jelas": "Data yang sedang dipakai dimuat ke RAM."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 0,
+   "q": "Bagian CPU yang melakukan perhitungan matematika dan logika adalah...",
+   "opsi": [
+    "CU",
+    "ALU",
+    "RAM",
+    "SSD"
+   ],
+   "jawab": 1,
+   "jelas": "ALU adalah Arithmetic Logic Unit."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Komputer menjadi lambat karena banyak aplikasi dibuka bersamaan. Solusi yang tepat adalah...",
+   "opsi": [
+    "Menutup aplikasi yang tidak dipakai",
+    "Mencabut keyboard",
+    "Menambah wallpaper",
+    "Menurunkan volume"
+   ],
+   "jawab": 0,
+   "jelas": "Beban RAM dan prosesor berkurang."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 1,
+   "q": "Layar komputer tiba-tiba berwarna biru (BSOD). Langkah pertama yang paling tepat adalah...",
+   "opsi": [
+    "Restart komputer",
+    "Membuang komputer",
+    "Menghapus semua aplikasi",
+    "Membongkar komputer sendiri"
+   ],
+   "jawab": 0,
+   "jelas": "Mulai dari langkah sederhana, lalu minta bantuan jika berulang."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 1,
+   "q": "File tugas rusak setelah memakai USB teman. Langkah pencegahan terbaik adalah...",
+   "opsi": [
+    "Memindai USB dengan antivirus sebelum membuka file",
+    "Meminjam USB tanpa memeriksa",
+    "Mengganti nama file",
+    "Menyalakan komputer lebih lama"
+   ],
+   "jawab": 0,
+   "jelas": "Antivirus membantu mendeteksi virus pada media penyimpanan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 2,
+   "q": "Menggunakan teknologi secara sadar, terkendali, dan bermanfaat disebut penerapan...",
+   "opsi": [
+    "Mindfulness",
+    "Hoaks",
+    "Overclock",
+    "Streaming"
+   ],
+   "jawab": 0,
+   "jelas": "Itu inti mindfulness dalam menggunakan teknologi."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Dampak terlalu sering menyalin jawaban dari KA tanpa memahami adalah...",
+   "opsi": [
+    "Kemampuan berpikir dan kreativitas dapat menurun",
+    "Nilai pasti naik",
+    "Otak bekerja lebih keras",
+    "Tidak ada dampak"
+   ],
+   "jawab": 0,
+   "jelas": "Materi tidak benar-benar dipahami."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Contoh penerapan mindfulness di bidang lingkungan adalah...",
+   "opsi": [
+    "Mengaktifkan mode hemat energi dan mematikan perangkat yang tidak dipakai",
+    "Membeli gawai baru tiap bulan",
+    "Membiarkan perangkat menyala semalaman",
+    "Membuang baterai ke sungai"
+   ],
+   "jawab": 0,
+   "jelas": "Mengurangi konsumsi energi dan limbah."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Format gambar yang mendukung latar transparan dan memakai kompresi lossless adalah...",
+   "opsi": [
+    "PNG",
+    "JPEG",
+    "MP3",
+    "WAV"
+   ],
+   "jawab": 0,
+   "jelas": "PNG lossless dan mendukung transparansi."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Format gambar vektor yang tetap tajam saat diperbesar adalah...",
+   "opsi": [
+    "SVG",
+    "BMP",
+    "JPEG",
+    "GIF"
+   ],
+   "jawab": 0,
+   "jelas": "SVG tersusun dari rumus matematis."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Format audio terkompresi lossy yang paling populer adalah...",
+   "opsi": [
+    "MP3",
+    "WAV",
+    "FLAC",
+    "AIFF"
+   ],
+   "jawab": 0,
+   "jelas": "MP3 berukuran kecil dan kompatibilitasnya luas."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Jumlah sampel suara yang diambil tiap detik disebut...",
+   "opsi": [
+    "Sample rate",
+    "Frame rate",
+    "Aspect ratio",
+    "Channel"
+   ],
+   "jawab": 0,
+   "jelas": "Contoh: 44,1 kHz berarti 44.100 sampel per detik."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Jumlah frame yang ditampilkan per detik pada video disebut...",
+   "opsi": [
+    "Frame rate",
+    "Bit depth",
+    "Sample rate",
+    "Codec"
+   ],
+   "jawab": 0,
+   "jelas": "Satuannya fps."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Perangkat lunak yang paling tepat untuk menghitung data tabel dan membuat grafik adalah...",
+   "opsi": [
+    "Pengolah lembar kerja (spreadsheet)",
+    "Pengolah kata",
+    "Pemutar musik",
+    "Peramban saja"
+   ],
+   "jawab": 0,
+   "jelas": "Spreadsheet dirancang untuk perhitungan dan grafik."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Blog yang isi utamanya berupa video disebut...",
+   "opsi": [
+    "Vlog",
+    "Wiki",
+    "Arsip",
+    "RSS"
+   ],
+   "jawab": 0,
+   "jelas": "Vlog adalah video blog."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Perangkat lunak presentasi digunakan untuk...",
+   "opsi": [
+    "Menyusun dan menampilkan slide berisi teks, gambar, grafik, dan video",
+    "Menghitung saldo secara otomatis saja",
+    "Mengedit foto menjadi vektor saja",
+    "Menyimpan data permanen"
+   ],
+   "jawab": 0,
+   "jelas": "Presentasi menyampaikan informasi secara visual."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 5,
+   "q": "Sebelum membuat dokumen terintegrasi, langkah awal yang tepat adalah...",
+   "opsi": [
+    "Menganalisis jenis data lalu memilih perangkat lunak yang sesuai",
+    "Langsung memilih aplikasi favorit",
+    "Mencetak kertas kosong",
+    "Menghapus semua data"
+   ],
+   "jawab": 0,
+   "jelas": "Pilih alat sesuai jenis data dan tujuan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 5,
+   "q": "Cara memindahkan grafik dari spreadsheet ke presentasi yang benar adalah...",
+   "opsi": [
+    "Menyalin grafik lalu menempelkannya pada slide",
+    "Mengetik ulang semua angka sebagai teks",
+    "Mencetak lalu memotret layar tanpa judul",
+    "Menghapus grafik"
+   ],
+   "jawab": 0,
+   "jelas": "Salin dan tempel menjaga grafik tetap utuh."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 5,
+   "q": "Berat 5 kg koran bekas dihargai Rp 3.000 per kg. Saldo setorannya adalah...",
+   "opsi": [
+    "Rp 15.000",
+    "Rp 8.000",
+    "Rp 10.000",
+    "Rp 3.000"
+   ],
+   "jawab": 0,
+   "jelas": "5 x 3.000 = 15.000."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 6,
+   "q": "Langkah pertama dalam merancang konten digital adalah...",
+   "opsi": [
+    "Menentukan tujuan",
+    "Mengunggah ke media sosial",
+    "Memilih hashtag",
+    "Mengevaluasi jumlah penonton"
+   ],
+   "jawab": 0,
+   "jelas": "Tujuan memandu keputusan berikutnya."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 6,
+   "q": "Pemilihan gaya bahasa dan visual yang sesuai dengan penonton ditentukan pada langkah...",
+   "opsi": [
+    "Menentukan audiens",
+    "Evaluasi",
+    "Penyebaran",
+    "Pemeriksaan ulang"
+   ],
+   "jawab": 0,
+   "jelas": "Audiens menentukan gaya bahasa dan visual."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 6,
+   "q": "Sikap yang tepat terhadap hasil KA saat membuat konten adalah...",
+   "opsi": [
+    "Menjadikannya alat bantu, memeriksa kebenaran, dan menyesuaikan dengan gaya sendiri",
+    "Menyalin langsung tanpa membaca",
+    "Mengakui semuanya sebagai karya sendiri tanpa menyebut KA",
+    "Menolak semua bantuan KA"
+   ],
+   "jawab": 0,
+   "jelas": "Kamu tetap bertanggung jawab atas hasil akhirnya."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 0,
+   "q": "Pilih semua yang termasuk perangkat input.",
+   "opsi": [
+    "Keyboard",
+    "Mikrofon",
+    "Scanner",
+    "Printer"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Printer adalah perangkat output."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 1,
+   "q": "Pilih semua penyebab komputer menjadi lambat.",
+   "opsi": [
+    "Banyak aplikasi dibuka bersamaan",
+    "RAM penuh",
+    "Penyimpanan hampir habis",
+    "Warna wallpaper berubah"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Wallpaper tidak berpengaruh berarti."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 2,
+   "q": "Pilih semua kebiasaan yang mendukung kesehatan saat memakai gawai.",
+   "opsi": [
+    "Membatasi screen time",
+    "Memberi jeda istirahat untuk mata",
+    "Latihan pernapasan atau relaksasi",
+    "Begadang bermain game"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Begadang justru mengganggu kesehatan."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 3,
+   "p": 3,
+   "q": "Pilih semua format gambar bitmap (raster).",
+   "opsi": [
+    "PNG",
+    "JPEG",
+    "BMP",
+    "SVG"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "SVG adalah format vektor."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 3,
+   "p": 6,
+   "q": "Pilih semua langkah memeriksa konten sebelum dipublikasikan.",
+   "opsi": [
+    "Memastikan tidak ada hoaks atau ujaran kebencian",
+    "Memastikan sesuai tujuan",
+    "Memastikan tidak melanggar hak cipta",
+    "Langsung unggah tanpa dibaca ulang"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Pemeriksaan dilakukan sebelum konten tersebar."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 0,
+   "q": "Tentukan benar atau salah tentang pemrosesan data.",
+   "pernyataan": [
+    {
+     "t": "RAM menyimpan data secara permanen",
+     "b": false
+    },
+    {
+     "t": "CPU memiliki ALU dan CU",
+     "b": true
+    },
+    {
+     "t": "Output hanya berupa tulisan di layar",
+     "b": false
+    }
+   ],
+   "jelas": "RAM sementara; output bisa suara, gambar, atau cetakan."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 3,
+   "q": "Tentukan benar atau salah tentang format data.",
+   "pernyataan": [
+    {
+     "t": "JPEG memakai kompresi lossy",
+     "b": true
+    },
+    {
+     "t": "PNG memakai kompresi lossy",
+     "b": false
+    },
+    {
+     "t": "SVG tetap tajam saat diperbesar",
+     "b": true
+    },
+    {
+     "t": "MP3 adalah format audio tak terkompresi",
+     "b": false
+    }
+   ],
+   "jelas": "PNG lossless dan MP3 lossy."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 4,
+   "q": "Tentukan benar atau salah tentang perangkat lunak produktivitas.",
+   "pernyataan": [
+    {
+     "t": "Google Docs memungkinkan kolaborasi secara real time",
+     "b": true
+    },
+    {
+     "t": "Spreadsheet kurang tepat untuk perhitungan data tabel",
+     "b": false
+    },
+    {
+     "t": "Pada blog, postingan terbaru biasanya tampil di bagian atas",
+     "b": true
+    }
+   ],
+   "jelas": "Spreadsheet justru dirancang untuk perhitungan data."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 6,
+   "q": "Tentukan benar atau salah tentang konten dan KA.",
+   "pernyataan": [
+    {
+     "t": "KA boleh dipakai membuat konten bohong asal bermanfaat",
+     "b": false
+    },
+    {
+     "t": "Hasil KA sebaiknya diedit sesuai gaya sendiri",
+     "b": true
+    },
+    {
+     "t": "Konten diperiksa ulang setelah tersebar luas",
+     "b": false
+    }
+   ],
+   "jelas": "Pemeriksaan dilakukan sebelum dipublikasikan."
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 3,
+   "q": "Pasangkan format file dengan jenisnya.",
+   "pasangan": [
+    {
+     "l": ".docx",
+     "r": "Dokumen teks"
+    },
+    {
+     "l": ".xlsx",
+     "r": "Spreadsheet"
+    },
+    {
+     "l": ".pptx",
+     "r": "Presentasi"
+    },
+    {
+     "l": ".png",
+     "r": "Gambar lossless"
+    },
+    {
+     "l": ".mp3",
+     "r": "Audio lossy"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 0,
+   "q": "Pasangkan istilah pemrosesan data dengan pengertiannya.",
+   "pasangan": [
+    {
+     "l": "Input",
+     "r": "Data yang diberikan ke komputer"
+    },
+    {
+     "l": "Proses",
+     "r": "Pengolahan data oleh CPU"
+    },
+    {
+     "l": "Output",
+     "r": "Hasil akhir pemrosesan"
+    },
+    {
+     "l": "RAM",
+     "r": "Penyimpanan sementara yang cepat"
+    },
+    {
+     "l": "SSD",
+     "r": "Penyimpanan permanen"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 4,
+   "q": "Pasangkan perangkat lunak dengan fungsi utamanya.",
+   "pasangan": [
+    {
+     "l": "Pengolah kata",
+     "r": "Membuat laporan dan surat"
+    },
+    {
+     "l": "Spreadsheet",
+     "r": "Menghitung dan membuat grafik"
+    },
+    {
+     "l": "Presentasi",
+     "r": "Menyusun dan menampilkan slide"
+    },
+    {
+     "l": "Blog",
+     "r": "Menerbitkan tulisan berkala"
+    },
+    {
+     "l": "Vlog",
+     "r": "Menyampaikan pesan lewat video"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 2,
+   "q": "Jelaskan dua dampak negatif terlalu sering menyalin jawaban dari KA dan dua cara menghindarinya.",
+   "kata": [
+    "berpikir",
+    "memahami",
+    "kreatif",
+    "bijak"
+   ],
+   "kunci": "Dampak: malas berpikir, tidak memahami materi, kurang kreatif. Cara: coba sendiri dulu, periksa dan ubah hasil KA, pakai sebagai alat bantu.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 5,
+   "q": "Bendahara perlu membuat laporan tabungan sampah beserta grafik. Jelaskan perangkat lunak yang kamu pilih, alasannya, dan jenis grafik yang sesuai.",
+   "kata": [
+    "spreadsheet",
+    "grafik",
+    "presentasi",
+    "batang"
+   ],
+   "kunci": "Spreadsheet untuk mencatat dan menghitung saldo serta membuat grafik (misalnya batang), lalu presentasi atau pengolah kata untuk laporan.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 6,
+   "q": "Jelaskan langkah merancang konten edukasi dengan bantuan KA, termasuk bagian yang tetap harus kamu kerjakan sendiri.",
+   "kata": [
+    "tujuan",
+    "audiens",
+    "prompt",
+    "periksa"
+   ],
+   "kunci": "Tentukan tujuan dan audiens, tulis prompt jelas, edit hasil, periksa fakta, dan hasil akhir tetap tanggung jawab sendiri.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 1,
+   "q": "Komputer sekolah tiba-tiba lambat dan sering macet. Tuliskan langkah pemeriksaan dan solusinya.",
+   "kata": [
+    "aplikasi",
+    "restart",
+    "virus",
+    "antivirus"
+   ],
+   "kunci": "Tutup aplikasi, restart, periksa RAM dan penyimpanan, pindai virus dengan antivirus, minta bantuan teknisi bila perlu.",
+   "jelas": ""
+  }
+ ]
+}

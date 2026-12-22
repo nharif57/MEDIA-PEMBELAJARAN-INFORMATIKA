@@ -68,6 +68,12 @@
       3
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Data dan Berpikir Komputasional.",
+   "pemantik": "Di mana kamu menemukan \"Data dan Berpikir Komputasional\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -132,6 +138,12 @@
       "visual"
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Struktur Data Tree (Pohon).",
+   "pemantik": "Di mana kamu menemukan \"Struktur Data Tree (Pohon)\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -187,6 +199,12 @@
       3
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Struktur Data Graph (Graf).",
+   "pemantik": "Di mana kamu menemukan \"Struktur Data Graph (Graf)\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -236,6 +254,12 @@
       "visual"
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Visualisasi Data.",
+   "pemantik": "Di mana kamu menemukan \"Visualisasi Data\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -273,6 +297,12 @@
       "kinestetik"
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Spreadsheet: Mengolah dan Membuat Grafik.",
+   "pemantik": "Di mana kamu menemukan \"Spreadsheet: Mengolah dan Membuat Grafik\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -286,6 +316,26 @@
      "gaya": [
       "baca",
       "kinestetik"
+     ]
+    },
+    {
+     "t": "dataset",
+     "judul": "Dataset Kelas Hidup: sampah sekolah",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "petunjuk": "Timbang sampah yang kamu kumpulkan, pilih jenisnya, lalu tambahkan. Gunakan kode kelas dari gurumu agar datamu bergabung dengan data seluruh kelas.",
+     "kode": "SMP57-9-SAMPAH",
+     "kolom": [
+      {
+       "label": "Jenis sampah",
+       "tipe": "text"
+      },
+      {
+       "label": "Berat (gram)",
+       "tipe": "num"
+      }
      ]
     },
     {
@@ -314,6 +364,14 @@
       }
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Proyek STEM: Analisis Sampah Sekolah.",
+   "pemantik": "Di mana kamu menemukan \"Proyek STEM: Analisis Sampah Sekolah\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas",
+    "Kolaborasi",
+    "Komunikasi"
    ]
   },
   {
@@ -352,6 +410,12 @@
       }
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: LKPD dan Refleksi.",
+   "pemantik": "Di mana kamu menemukan \"LKPD dan Refleksi\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   }
  ],
@@ -368,7 +432,17 @@
     "Parent"
    ],
    "jawab": 1,
-   "jelas": "Root adalah simpul teratas yang tidak punya parent."
+   "jelas": "Root adalah simpul teratas yang tidak punya parent.",
+   "petunjuk": [
+    "Bayangkan pohon terbalik: dari mana pohon itu bermula?",
+    "Simpul ini tidak punya parent sama sekali."
+   ],
+   "miskonsepsi": [
+    "Leaf adalah daun di ujung bawah, bukan di puncak.",
+    "",
+    "",
+    "Parent punya anak, tetapi simpul teratas punya sebutan khusus."
+   ]
   },
   {
    "tipe": "pg",
@@ -382,7 +456,16 @@
     "Queue"
    ],
    "jawab": 1,
-   "jelas": "Hierarki satu arah dari atas ke bawah adalah tree."
+   "jelas": "Hierarki satu arah dari atas ke bawah adalah tree.",
+   "petunjuk": [
+    "Organisasi punya atasan dan bawahan, dari atas ke bawah."
+   ],
+   "miskonsepsi": [
+    "Graph berbentuk jaringan bebas, sedangkan organisasi berjenjang.",
+    "",
+    "",
+    ""
+   ]
   },
   {
    "tipe": "pg",
@@ -435,7 +518,17 @@
     "Leaf"
    ],
    "jawab": 1,
-   "jelas": "Edge menghubungkan dua simpul."
+   "jelas": "Edge menghubungkan dua simpul.",
+   "petunjuk": [
+    "Garis itu menghubungkan dua simpul (vertex).",
+    "Namanya bukan istilah milik tree."
+   ],
+   "miskonsepsi": [
+    "Root adalah istilah pada tree, bukan nama garis penghubung.",
+    "",
+    "",
+    "Leaf adalah simpul tanpa anak, bukan garis."
+   ]
   },
   {
    "tipe": "pg",
@@ -449,7 +542,17 @@
     "Korelasi Nol"
    ],
    "jawab": 0,
-   "jelas": "Naik bersama berarti korelasi positif."
+   "jelas": "Naik bersama berarti korelasi positif.",
+   "petunjuk": [
+    "Perhatikan arah perubahan kedua variabel: searah atau berlawanan?",
+    "Jika keduanya naik bersama, hubungannya searah."
+   ],
+   "miskonsepsi": [
+    "",
+    "Korelasi negatif berarti satu naik dan yang lain turun.",
+    "Tanpa korelasi berarti titik menyebar acak tanpa pola.",
+    ""
+   ]
   },
   {
    "tipe": "pgk",

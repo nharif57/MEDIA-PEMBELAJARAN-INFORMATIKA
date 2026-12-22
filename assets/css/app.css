@@ -84,3 +84,13 @@ html[data-d=hp] .hero img{max-height:42vh;object-fit:contain;background:#eef2f7}
 .okt{color:var(--ok)}.badt{color:var(--bad)}.warnt{color:var(--warn)}
 .row{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin:.3rem 0}.row>input[type=text]{flex:1;min-width:140px}
 .sub{border-left:4px solid var(--line);padding-left:.8rem;margin:.6rem 0}
+
+.stepper{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0;margin:0 0 1rem}.stepper button{font:700 .85rem Lexend;color:var(--ink);background:var(--bg2);border:2px solid var(--line);border-radius:10px;padding:.5rem .8rem;cursor:pointer;min-height:44px}
+.stepper .on button{background:var(--bl);color:#fff;border-color:var(--bl)}.stepper .done button{border-color:var(--ok)}.stepper button:disabled{opacity:.45;cursor:not-allowed}
+textarea.code{font:.9rem/1.5 ui-monospace,Consolas,monospace;white-space:pre}
+[hidden]{display:none!important}input[type=range]{width:100%;accent-color:var(--cy)}
+
+.opt{white-space:pre-wrap}
+.seg{font:inherit;color:inherit;background:var(--bg2);border:2px dashed var(--line);border-radius:8px;padding:.2rem .5rem;margin:.15rem;cursor:pointer;text-align:left}
+.seg[aria-pressed=true]{border:2px solid var(--cy);background:var(--panel)}.seg.ok{border:2px solid var(--ok)}.seg.miss{border:2px solid var(--warn)}.seg.bad{border:2px solid var(--bad)}
+.map{font:.8rem ui-monospace,Consolas,monospace}.map th,.map td{padding:.15rem .3rem;text-align:center;border-bottom:0}.alasan li{margin:.3rem 0}.fb{flex-basis:100%}

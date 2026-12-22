@@ -5,11 +5,23 @@
  "sekolah": "SMPN 57 Surabaya",
  "bab": [
   "bab1",
-  "bab2"
+  "bab2",
+  "bab3",
+  "bab4"
  ],
  "sheetsEndpoint": "",
  "guruHash": "8ae731714ca5770a7b2f2c88f6e9e444e116aa61caa9e3874e04f4406c9d62ef",
  "catatan": "Ganti guruHash: jalankan di Console browser -> crypto.subtle.digest('SHA-256', new TextEncoder().encode('PASSWORDBARU')).then(b=>console.log([...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')))",
  "sheetsKey": "",
- "kirimLatihan": false
+ "kirimLatihan": false,
+ "backend": {
+  "tipe": "",
+  "url": "",
+  "anonKey": ""
+ },
+ "ai": {
+  "aktif": true,
+  "endpoint": "/api/tutor",
+  "batas": 15
+ }
 }

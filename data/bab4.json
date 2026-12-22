@@ -1,0 +1,2091 @@
+{
+ "id": "bab4",
+ "nomor": "Bab 4",
+ "warna": "#f59e0b",
+ "judul": "Keamanan Digital",
+ "ringkas": "Mengenali informasi privat dan publik, ancaman siber (malware, phishing, DDoS), mengamankan jaringan nirkabel dan data pribadi (kata sandi, 2FA, enkripsi), serta berperilaku digital dengan kesadaran penuh.",
+ "tujuan": [
+  "Membedakan informasi privat dan publik serta memahami pelindungan data pribadi",
+  "Mengenali ancaman siber, dampaknya, dan cara mencegah serta menanganinya",
+  "Menerapkan kata sandi kuat, autentikasi dua faktor, enkripsi sederhana, dan perilaku digital yang berkesadaran penuh"
+ ],
+ "ujian": {
+  "token": "KPA-B4",
+  "menit": 60
+ },
+ "pelajaran": [
+  {
+   "judul": "Informasi Privat, Publik, dan Pelindungan Data Pribadi",
+   "menit": 25,
+   "tp": "Peserta didik mampu membedakan informasi privat dan publik, mengenali jenis data pribadi, dan menjelaskan pentingnya pelindungan data pribadi.",
+   "pemantik": "Informasi apa tentang dirimu yang tidak ingin kamu lihat tersebar di internet, dan mengapa?",
+   "dimensi": [
+    "Kewargaan",
+    "Penalaran Kritis",
+    "Kemandirian"
+   ],
+   "blok": [
+    {
+     "t": "video",
+     "judul": "Video pengantar: data kita di dunia digital",
+     "yt": "",
+     "gaya": [
+      "visual",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Dua jenis informasi",
+     "isi": "**Informasi publik** adalah informasi yang aman dan boleh diketahui banyak orang, misalnya pengumuman sekolah. **Informasi privat** adalah informasi yang hanya boleh diketahui pemiliknya atau pihak yang berwenang, misalnya nomor identitas, alamat rumah, dan data rapor.\n\nInformasi privat yang bocor dapat disalahgunakan untuk penipuan, pencurian identitas, atau perundungan. Karena itu kita perlu terbiasa bertanya: siapa yang boleh tahu, dan untuk apa?",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Data pribadi menurut undang-undang",
+     "isi": "Di Indonesia, pelindungan data pribadi diatur dalam **Undang-Undang Nomor 27 Tahun 2022**.\n\n**Data pribadi umum** antara lain nama lengkap, jenis kelamin, kewarganegaraan, agama, status perkawinan, dan gabungan data yang dapat mengidentifikasi seseorang.\n\n**Data pribadi spesifik** antara lain data kesehatan, **biometrik** (sidik jari, wajah, retina), **genetika**, catatan kejahatan, dan data anak. Data biometrik sangat istimewa karena unik dan tidak dapat diganti seperti kata sandi.\n\nPemilik data berhak mengetahui dan mengendalikan penggunaan datanya. Daftar lengkap dan hak-hak pemilik data dapat diperiksa pada teks resmi undang-undang.",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "pilah",
+     "judul": "Pilah data: publik, privat, atau tergantung konteks?",
+     "petunjuk": "Pilih kategori untuk setiap data. Beberapa butir bergantung pada pengaturan privasi dan isinya.",
+     "kategori": [
+      "Publik",
+      "Privat",
+      "Tergantung pengaturan dan konteks"
+     ],
+     "item": [
+      {
+       "t": "NISN",
+       "k": 1
+      },
+      {
+       "t": "Nomor HP orang tua",
+       "k": 1
+      },
+      {
+       "t": "ID media sosial",
+       "k": 2
+      },
+      {
+       "t": "Nomor ijazah",
+       "k": 1
+      },
+      {
+       "t": "Hobi",
+       "k": 0
+      },
+      {
+       "t": "Nilai rapor",
+       "k": 1
+      },
+      {
+       "t": "Foto diri",
+       "k": 2
+      },
+      {
+       "t": "NIK",
+       "k": 1
+      },
+      {
+       "t": "Nama lengkap orang tua",
+       "k": 1
+      },
+      {
+       "t": "Sidik jari",
+       "k": 1
+      }
+     ],
+     "jelas": "Foto dan ID media sosial bergantung pada pengaturan privasi dan isi unggahan; data identitas dan data biometrik sebaiknya dijaga.",
+     "gaya": [
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Aturan bercerita",
+     "isi": "Saat membahas kasus kebocoran data, jangan menyebut nama atau data pribadi orang lain, termasuk temanmu. Ceritakan kejadian secara umum.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-KD-A01-I: Berbagi Cerita Kebocoran Informasi",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Ceritakan secara umum (tanpa menyebut nama) pengalamanmu atau orang di sekitarmu tentang informasi privat yang bocor atau disalahgunakan.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Menurutmu, apa penyebab kejadian itu dan bagaimana cara mencegahnya?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Cari tiga artikel berita tentang kebocoran data. Untuk setiap artikel tulis: media dan judul, data yang bocor, dampak, dan cara penanganannya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Buat ringkasan singkat (infografis atau poin) tentang cara mencegah kebocoran data pribadi.",
+       "ph": ""
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa yakin kamu dapat membedakan informasi privat dan publik?"
+      },
+      {
+       "tipe": "esai",
+       "q": "Refleksi: apa yang kamu pelajari dan apa yang akan kamu ubah dalam membagikan informasi?",
+       "ph": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Malware: Jenis, Cara Kerja, dan Dampaknya",
+   "menit": 25,
+   "tp": "Peserta didik mampu menjelaskan jenis malware beserta cara kerja dan dampaknya.",
+   "pemantik": "Apa bedanya komputer yang lambat karena aplikasi penuh dengan komputer yang lambat karena terinfeksi?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kewargaan"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Apa itu malware?",
+     "isi": "**Malware** (malicious software) adalah program yang sengaja dibuat untuk merusak, mengubah, atau mencuri data atau sistem. Ada malware yang tidak langsung merusak (misalnya hanya memata-matai) dan ada yang langsung merusak data atau perangkat.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Enam jenis malware",
+     "isi": "**Virus**: menempel pada file atau program dan menyebar ketika pengguna menjalankan file yang terinfeksi.\n\n**Worm**: menggandakan diri dan menyebar lewat jaringan tanpa perlu interaksi pengguna, dapat membuat sistem lambat atau macet.\n\n**Ransomware**: mengenkripsi data korban lalu meminta tebusan untuk membukanya.\n\n**Spyware**: memata-matai aktivitas dan mencuri informasi seperti nama pengguna dan kata sandi.\n\n**Trojan horse**: menyamar sebagai file atau aplikasi berguna, padahal menyembunyikan fungsi jahat.\n\n**Backdoor**: membuka akses tersembunyi sehingga penyerang dapat mengendalikan perangkat dari jauh.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "pilah",
+     "judul": "Cocokkan ciri dengan jenis malware",
+     "petunjuk": "Pilih jenis malware yang sesuai dengan ciri berikut.",
+     "kategori": [
+      "Virus",
+      "Worm",
+      "Ransomware",
+      "Spyware",
+      "Trojan horse",
+      "Backdoor"
+     ],
+     "item": [
+      {
+       "t": "Menempel pada file dan menyebar saat file dijalankan",
+       "k": 0
+      },
+      {
+       "t": "Menggandakan diri dan menyebar lewat jaringan tanpa interaksi pengguna",
+       "k": 1
+      },
+      {
+       "t": "Mengunci data lalu meminta tebusan",
+       "k": 2
+      },
+      {
+       "t": "Memata-matai dan mencuri nama pengguna dan kata sandi",
+       "k": 3
+      },
+      {
+       "t": "Menyamar sebagai aplikasi gratis yang berguna",
+       "k": 4
+      },
+      {
+       "t": "Membuka akses tersembunyi untuk dikendalikan dari jauh",
+       "k": 5
+      },
+      {
+       "t": "Membuat jaringan macet karena menggandakan diri terus-menerus",
+       "k": 1
+      },
+      {
+       "t": "Baru bekerja setelah pengguna membuka file yang terinfeksi",
+       "k": 0
+      }
+     ],
+     "jelas": "",
+     "gaya": [
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "banding",
+     "judul": "Trojan horse dibandingkan backdoor",
+     "gaya": [
+      "visual"
+     ],
+     "kiri": {
+      "judul": "Trojan horse",
+      "kode": "Menyamar sebagai file atau aplikasi biasa\nDipasang oleh pengguna tanpa sadar\nMenjalankan fungsi jahat dari dalam sistem"
+     },
+     "kanan": {
+      "judul": "Backdoor",
+      "kode": "Membuka akses tersembunyi\nPenyerang masuk dari jarak jauh\nBisa aktif kapan saja penyerang inginkan"
+     }
+    },
+    {
+     "t": "callout",
+     "judul": "Cek diri",
+     "isi": "Ingat aplikasi atau file yang pernah kamu unduh dari sumber tidak resmi. Apa tanda-tanda yang seharusnya membuatmu curiga?",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Tantangan: dua gejala, satu penyebab",
+     "isi": "Komputer lambat dan jaringan sekolah macet bersamaan. Jenis malware apa yang paling mungkin, dan bukti apa yang perlu dicari untuk memastikannya?",
+     "gaya": [
+      "baca"
+     ],
+     "level": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Phishing, DDoS, Man-in-the-Middle, dan Serangan Kata Sandi",
+   "menit": 25,
+   "tp": "Peserta didik mampu mengenali phishing, DDoS, man-in-the-middle, dan serangan kata sandi serta cara menghindarinya.",
+   "pemantik": "Pesan seperti apa yang membuatmu langsung percaya, dan mengapa penipu menyukainya?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kemandirian"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Empat serangan yang sering terjadi",
+     "isi": "**Phishing**: mengelabui korban lewat pesan, surel, atau situs palsu agar menyerahkan data sensitif seperti kata sandi, nomor kartu, atau kode OTP. Biasanya memakai iming-iming hadiah atau ancaman yang membuat korban panik.\n\n**DDoS**: membanjiri server dengan permintaan dari banyak perangkat sehingga layanan tidak dapat diakses pengguna sah.\n\n**Man-in-the-middle**: penyerang menyadap atau mengubah komunikasi di antara dua pihak, sering terjadi di Wi-Fi publik yang tidak aman.\n\n**Serangan kata sandi**: misalnya **brute force** (mencoba semua kombinasi), **dictionary attack** (memakai daftar kata umum), dan **credential stuffing** (memakai kata sandi bocor dari layanan lain).",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "tandai",
+     "judul": "Kenali pesan phishing",
+     "konteks": "Pesan ini masuk ke WhatsApp seorang siswa. Ketuk semua bagian yang mencurigakan.",
+     "petunjuk": "Bagian yang aman tidak perlu ditandai. Periksa alasannya setelah menekan Periksa.",
+     "segmen": [
+      {
+       "t": "Dari: layanan@sekolah-belajar-gratis.info",
+       "c": true,
+       "a": "Alamat pengirim bukan domain resmi instansi pendidikan."
+      },
+      {
+       "t": "Halo,",
+       "c": false,
+       "a": ""
+      },
+      {
+       "t": "Selamat! Kamu terpilih menerima beasiswa Rp5.000.000 tanpa mendaftar.",
+       "c": true,
+       "a": "Iming-iming hadiah besar tanpa proses pendaftaran adalah ciri khas penipuan."
+      },
+      {
+       "t": "Klik tautan ini dalam 1 jam: http://beasiswa-pelajar.xyz/klaim",
+       "c": true,
+       "a": "Tautan tidak resmi dan ada batas waktu yang menekan korban agar tidak berpikir."
+      },
+      {
+       "t": "Kirimkan NIK, nama ibu kandung, dan kode OTP yang masuk ke HP-mu.",
+       "c": true,
+       "a": "Lembaga resmi tidak pernah meminta kode OTP atau data sensitif lewat pesan."
+      },
+      {
+       "t": "Jika tidak, akun dan hadiahmu hangus.",
+       "c": true,
+       "a": "Ancaman untuk membuat korban panik."
+      },
+      {
+       "t": "Terima kasih atas perhatiannya.",
+       "c": false,
+       "a": ""
+      },
+      {
+       "t": "Salam, Tim Dinas Pendidikan",
+       "c": true,
+       "a": "Mencatut nama instansi resmi tanpa identitas yang bisa diverifikasi."
+      }
+     ],
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Langkah aman saat menerima pesan mencurigakan",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Berhenti dan jangan klik apa pun",
+      "Periksa pengirim dan tautan tanpa membukanya",
+      "Jangan membagikan data pribadi atau kode OTP",
+      "Tanyakan ke pihak resmi lewat kontak yang kamu ketahui benar",
+      "Laporkan atau hapus pesan, lalu beri tahu orang dewasa"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Latihan",
+     "isi": "Tulis satu pesan penipuan yang pernah kamu atau keluargamu terima. Tanda apa saja yang kamu lihat?",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Tantangan: mengapa phishing berhasil?",
+     "isi": "Phishing sering menyerang manusia, bukan komputer. Jelaskan tiga emosi atau kebiasaan yang dimanfaatkan penipu dan cara melatih diri agar tidak terpancing.",
+     "gaya": [
+      "baca"
+     ],
+     "level": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Dampak pada Teknologi Baru dan Penanganan Malware",
+   "menit": 25,
+   "tp": "Peserta didik mampu menjelaskan dampak serangan siber pada IoT, KA, dan komputasi awan serta menerapkan langkah pencegahan dan penanganan.",
+   "pemantik": "Jika perangkat di rumahmu terhubung internet semua, apa yang terjadi bila satu saja diretas?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kemandirian",
+    "Kolaborasi"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Dampak pada teknologi yang makin terhubung",
+     "isi": "Perangkat **IoT** (kamera pintar, lampu pintar, jam tangan pintar) sering memiliki keamanan lemah dan dapat dijadikan pintu masuk ke jaringan. Sistem **KA** dapat dikacaukan dengan data yang sengaja dimanipulasi atau dicuri datanya. Layanan **komputasi awan** menyimpan banyak data penting sehingga menjadi sasaran yang menarik.",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Pencegahan dan penanganan",
+     "isi": "**Antivirus** mendeteksi dan menghapus malware dengan mencocokkan pola dan perilaku mencurigakan; perbarui secara berkala. **Firewall** menyaring lalu lintas data masuk dan keluar jaringan. **Cadangan data (backup)** yang dilakukan berkala, idealnya di tempat terpisah, memungkinkan data dipulihkan saat terkena ransomware atau kerusakan.\n\nKebiasaan pendukung: tidak membuka lampiran dari pengirim tidak dikenal, mengunduh hanya dari sumber resmi, dan selalu memperbarui perangkat lunak.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Langkah saat perangkat diduga terinfeksi",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Putuskan koneksi internet (Wi-Fi atau kabel)",
+      "Jangan buka file atau tautan mencurigakan lagi",
+      "Pindai seluruh perangkat dengan antivirus",
+      "Hapus atau karantina file berbahaya",
+      "Pulihkan data dari cadangan jika perlu",
+      "Ganti kata sandi akun penting dan aktifkan autentikasi dua faktor"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Aturan etika simulasi",
+     "isi": "Simulasi hanya berupa drama atau naskah. Dilarang membuat, menjalankan, atau menyebarkan malware sungguhan, dan dilarang mencoba masuk ke perangkat atau akun orang lain.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-KD-B01-K: Bermain Peran Serangan Malware",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Peran yang kamu mainkan (penyerang, korban, teknisi, atau pengamat), jenis malware yang diperankan, dan cara malware masuk pada simulasi kelompokmu.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Dari simulasi: apa dampak yang dialami korban dan bagaimana tim menanganinya?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Kasus nyata: sebutkan satu kasus serangan malware, jelaskan jenis, dampak, dan pelajaran pencegahannya.",
+       "ph": ""
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa yakin kamu dapat menentukan langkah pertama saat perangkat diduga terinfeksi?"
+      },
+      {
+       "tipe": "esai",
+       "q": "Refleksi: apa yang kamu pelajari dari peran yang kamu mainkan?",
+       "ph": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Keamanan Jaringan Nirkabel dan Wi-Fi Publik",
+   "menit": 25,
+   "tp": "Peserta didik mampu menjelaskan jenis jaringan nirkabel, risiko mengabaikan keamanannya, dan menentukan perilaku aman di jaringan publik.",
+   "pemantik": "Kapan terakhir kali kamu menyambung ke Wi-Fi gratis, dan apa yang kamu lakukan di sana?",
+   "dimensi": [
+    "Kewargaan",
+    "Penalaran Kritis",
+    "Kemandirian"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Jaringan nirkabel di sekitar kita",
+     "isi": "Jaringan nirkabel mengirim data tanpa kabel. Contohnya **Wi-Fi** (internet di rumah atau sekolah), **Bluetooth** (menghubungkan earphone atau speaker), **inframerah** (remote TV), dan **NFC** (pembayaran dengan menempelkan kartu atau ponsel pada jarak sangat dekat).",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Mengamankan jaringan dan risiko jika diabaikan",
+     "isi": "Langkah pengamanan yang dibahas: ganti kata sandi bawaan perangkat, gunakan enkripsi **WPA2 atau WPA3**, perbarui firmware, aktifkan firewall, batasi perangkat yang boleh terhubung, dan nonaktifkan fitur yang tidak perlu. Menyembunyikan nama jaringan atau menyaring alamat perangkat hanya lapisan tambahan yang mudah dilewati; jangan dijadikan satu-satunya pengaman.\n\nJika keamanan diabaikan, jaringan bisa disusupi, data dicuri, bandwidth dipakai orang lain, dan perangkat dijadikan alat menyerang pihak lain.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Risiko di Wi-Fi publik",
+     "isi": "Wi-Fi publik tanpa kata sandi atau tanpa enkripsi memudahkan **penyadapan** (man-in-the-middle), **pencurian data**, **jaringan palsu** yang meniru nama aslinya, dan penyebaran malware. **VPN** mengenkripsi lalu lintas data dan menyamarkan alamat IP, tetapi bukan jaminan mutlak: tetap hindari login atau transaksi penting di jaringan yang tidak kamu percaya.",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "pilah",
+     "judul": "Aman atau berisiko di Wi-Fi publik?",
+     "petunjuk": "Tentukan apakah tindakan berikut aman dilakukan atau berisiko.",
+     "kategori": [
+      "Aman dilakukan",
+      "Berisiko"
+     ],
+     "item": [
+      {
+       "t": "Membaca berita umum tanpa login",
+       "k": 0
+      },
+      {
+       "t": "Login ke aplikasi m-banking",
+       "k": 1
+      },
+      {
+       "t": "Mengunduh file dari tautan kiriman orang asing",
+       "k": 1
+      },
+      {
+       "t": "Menyalakan VPN terpercaya sebelum bekerja",
+       "k": 0
+      },
+      {
+       "t": "Memasukkan nomor kartu kredit untuk berbelanja",
+       "k": 1
+      },
+      {
+       "t": "Mematikan berbagi file dan menyalakan firewall",
+       "k": 0
+      },
+      {
+       "t": "Menyimpan kata sandi di peramban komputer umum",
+       "k": 1
+      },
+      {
+       "t": "Memastikan alamat situs memakai https",
+       "k": 0
+      }
+     ],
+     "jelas": "Hindari transaksi dan login penting di jaringan yang tidak dipercaya; lindungi perangkat dengan firewall dan VPN terpercaya.",
+     "gaya": [
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-KD-C01-I dan C02-K: Keamanan Wi-Fi Publik",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Cari satu berita tentang pencurian data di Wi-Fi publik. Tulis judul, kronologi singkat, korban dan dampak, serta cara pencegahannya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Dari berita tadi, upaya pencegahan apa yang menurutmu paling efektif? Jelaskan alasannya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Adu argumen kelompok. Pro: alasan dan bukti mengapa Wi-Fi publik tetap berguna.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Adu argumen kelompok. Kontra: alasan dan bukti mengapa Wi-Fi publik berbahaya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Kesimpulan kelompok: aturan pakai Wi-Fi publik yang seimbang antara manfaat dan keamanan.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Refleksi: kebiasaan apa di Wi-Fi publik yang akan kamu ubah?",
+       "ph": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Kata Sandi Kuat, Autentikasi Dua Faktor, dan Pembaruan Perangkat Lunak",
+   "menit": 30,
+   "tp": "Peserta didik mampu membuat kata sandi yang kuat, menjelaskan autentikasi dua faktor, dan menerapkan pembaruan perangkat lunak.",
+   "pemantik": "Jika kata sandimu bocor hari ini, akun apa saja yang ikut terbuka?",
+   "dimensi": [
+    "Kemandirian",
+    "Penalaran Kritis",
+    "Kewargaan"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Ciri kata sandi yang kuat",
+     "isi": "Gunakan kata sandi **minimal 12 karakter** dengan campuran huruf besar, huruf kecil, angka, dan simbol. Hindari informasi pribadi seperti tanggal lahir, nama, atau nomor telepon. **Kata sandi berbeda untuk setiap akun** agar satu kebocoran tidak membuka semua akun. Pertimbangkan **frasa sandi** (rangkaian beberapa kata yang tidak berhubungan) atau **pengelola kata sandi**. Ganti kata sandi bila ada kemungkinan bocor.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Aturan keamanan",
+     "isi": "Jangan mengetik kata sandi aslimu ke situs pengecek di internet atau di LKPD ini. Gunakan simulator di bawah dan hanya mengetik kata sandi contoh.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "sandi",
+     "judul": "Simulator: seberapa kuat kata sandi contohmu?",
+     "petunjuk": "Coba beberapa contoh, misalnya yang pendek, yang berisi tahun, dan yang panjang acak. Perhatikan bagaimana panjang dan variasi karakter mengubah perkiraan waktu menebak.",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ]
+    },
+    {
+     "t": "hitung",
+     "judul": "Simulasi: jumlah kombinasi kata sandi",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "level": [
+      2,
+      3
+     ],
+     "kode": "kombinasi = banyak karakter yang dipakai ** panjang",
+     "rumus": "karakter ** panjang",
+     "hasil": "Jumlah kombinasi",
+     "vars": [
+      {
+       "k": "karakter",
+       "v": 26
+      },
+      {
+       "k": "panjang",
+       "v": 8
+      }
+     ]
+    },
+    {
+     "t": "hitung",
+     "judul": "Simulasi: perkiraan waktu menebak (tahun)",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "level": [
+      3
+     ],
+     "kode": "tahun = karakter ** panjang / kecepatan / 31.536.000",
+     "rumus": "karakter ** panjang / kecepatan / 31536000",
+     "hasil": "Perkiraan (tahun)",
+     "vars": [
+      {
+       "k": "karakter",
+       "v": 94
+      },
+      {
+       "k": "panjang",
+       "v": 12
+      },
+      {
+       "k": "kecepatan",
+       "v": 10000000000
+      }
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Autentikasi dua faktor",
+     "isi": "**Autentikasi dua faktor (2FA)** meminta dua bukti berbeda untuk masuk: sesuatu yang kamu tahu (kata sandi) dan sesuatu yang kamu miliki (kode OTP di ponsel, aplikasi autentikator, atau token). Walau kata sandi bocor, penyerang masih membutuhkan faktor kedua. **MFA** memakai dua faktor atau lebih. Jangan pernah membagikan kode OTP kepada siapa pun.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Alur login dengan 2FA",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Masukkan kata sandi",
+      "Sistem meminta kode verifikasi (OTP)",
+      "Kode dikirim ke ponsel, aplikasi autentikator, atau surel",
+      "Masukkan kode pada halaman login",
+      "Akun terbuka jika kode benar"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Pembaruan perangkat lunak",
+     "isi": "Pembaruan sistem dan aplikasi bukan sekadar fitur baru. Pembaruan **menutup celah keamanan** yang dapat dimanfaatkan penyerang. Aktifkan pembaruan otomatis, dan unduh pembaruan hanya dari sumber resmi.",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas Kata Sandi dan 2FA",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "isian",
+       "q": "Berapa jumlah karakter minimal yang disarankan untuk kata sandi kuat? (angka saja)",
+       "ph": "Ketik angka",
+       "kunci": [
+        "12"
+       ],
+       "benar": "Tepat: minimal 12 karakter.",
+       "salah": "Lihat ciri kata sandi kuat di atas."
+      },
+      {
+       "tipe": "esai",
+       "q": "Buat satu contoh kata sandi (BUKAN milikmu dan tidak pernah kamu pakai). Jelaskan mengapa kuat, lalu tuliskan hasil simulator.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Jelaskan dengan kata-katamu mengapa kata sandi kuat saja belum cukup dan bagaimana 2FA membantu.",
+       "ph": ""
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa yakin kamu akan mengaktifkan 2FA pada akun pentingmu minggu ini?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Enkripsi dan Dekripsi: Caesar Cipher",
+   "menit": 30,
+   "tp": "Peserta didik mampu menjelaskan konsep enkripsi dan dekripsi serta menerapkan Caesar Cipher untuk mengubah pesan.",
+   "pemantik": "Bagaimana pesan rahasia tetap aman walaupun dibaca orang lain di tengah jalan?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas",
+    "Komunikasi"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Mengubah pesan agar tidak dapat dibaca",
+     "isi": "**Enkripsi** mengubah pesan asli (**plaintext**) menjadi pesan rahasia (**ciphertext**) memakai aturan atau algoritma yang disebut **cipher** dan sebuah **kunci**. **Dekripsi** mengembalikan ciphertext menjadi plaintext. Enkripsi dipakai pada pesan daring, penyimpanan data, dan jaringan nirkabel. Algoritma modern seperti AES jauh lebih kuat daripada cara sederhana, dan sejak dahulu sandi dipakai untuk komunikasi militer.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Caesar Cipher",
+     "isi": "Caesar Cipher menggeser setiap huruf sejumlah langkah tertentu. **Kuncinya adalah jumlah dan arah geseran.** Pada contoh buku teks, setiap huruf diganti huruf sebelumnya (A menjadi Z, B menjadi A), sehingga \"selamat ulang tahun\" menjadi \"rdkzlzs tkzmf szgtm\".\n\nDi alat di bawah, **geser positif** berarti huruf maju (A menjadi B) dan **geser negatif** berarti huruf mundur (B menjadi A). Contoh buku teks sama dengan geser -1. Pada Mode Dekripsi, alat menggeser balik.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "caesar",
+     "judul": "Alat Caesar Cipher dan tantangan",
+     "petunjuk": "Ubah teks dan angka geser. Lalu pecahkan tantangan di bawah.",
+     "teks": "selamat ulang tahun",
+     "geser": -1,
+     "tantangan": [
+      {
+       "cipher": "zjt zczkzg zmzj fdlazkz",
+       "kunci": "aku adalah anak gembala",
+       "petunjuk": "Dibuat dengan geser -1 (seperti contoh buku). Pakai mode Dekripsi dengan geser -1, atau mode Enkripsi dengan geser +1."
+      },
+      {
+       "cipher": "hmenqlzshjzrlo",
+       "kunci": "informatikasmp",
+       "petunjuk": "Dibuat dengan geser -1. Kembalikan ke teks asli (spasi mungkin tidak ada)."
+      },
+      {
+       "cipher": "fdhvdu",
+       "kunci": "caesar",
+       "petunjuk": "Dibuat dengan geser +3. Pakai mode Dekripsi dengan geser +3."
+      }
+     ],
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Alur pengiriman pesan terenkripsi",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Pengirim menulis pesan asli (plaintext)",
+      "Pesan dienkripsi dengan cipher dan kunci menjadi ciphertext",
+      "Ciphertext dikirim lewat jaringan",
+      "Penerima mendekripsi ciphertext dengan kunci",
+      "Penerima membaca plaintext asli"
+     ]
+    },
+    {
+     "t": "banding",
+     "judul": "Caesar dibandingkan substitusi acak",
+     "gaya": [
+      "visual"
+     ],
+     "kiri": {
+      "judul": "Caesar Cipher",
+      "kode": "Geser semua huruf dengan jumlah sama\nHanya 25 kemungkinan kunci\nMudah dipecahkan dengan mencoba satu per satu"
+     },
+     "kanan": {
+      "judul": "Substitusi acak",
+      "kode": "Setiap huruf diganti huruf lain menurut tabel buatan sendiri\nKemungkinan kunci sangat banyak (26! kira-kira 4 x 10 pangkat 26)\nPerlu pola lain untuk memecahkannya"
+     }
+    },
+    {
+     "t": "callout",
+     "judul": "Coba sendiri",
+     "isi": "Tuliskan satu kalimat pendek, enkripsi dengan geser pilihanmu, lalu tukar dengan temanmu untuk didekripsi tanpa diberi tahu kunci.",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Tantangan: mengapa Caesar mudah dipecahkan?",
+     "isi": "Karena hanya ada 25 kemungkinan geseran, penyerang dapat mencoba semuanya dalam hitungan detik. Jelaskan bagaimana menambah panjang kunci atau mengubah aturan agar lebih sulit, dan mengapa Caesar tetap berguna untuk belajar.",
+     "gaya": [
+      "baca"
+     ],
+     "level": [
+      3
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-KD-D01-K: Membuat Pesan Rahasia",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Tulis pesan asli (plaintext) pendek yang kamu pilih, kunci geseran yang dipakai, dan ciphertext hasilnya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Tulis ciphertext dari kelompok lain dan hasil dekripsimu. Berapa percobaan sampai berhasil?",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Jelaskan perbedaan enkripsi dan dekripsi dengan bahasamu sendiri.",
+       "ph": ""
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa yakin kamu dapat menjelaskan alur enkripsi kepada temanmu?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Perilaku Digital dan Kesadaran Penuh (Mindfulness)",
+   "menit": 30,
+   "tp": "Peserta didik mampu menerapkan perilaku digital yang positif dan praktik kesadaran penuh untuk menjaga privasi dan kesejahteraan.",
+   "pemantik": "Sebelum menekan tombol unggah, apa yang sebaiknya selalu kamu tanyakan pada dirimu?",
+   "dimensi": [
+    "Kewargaan",
+    "Kesehatan",
+    "Kemandirian",
+    "Komunikasi"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Perilaku digital yang positif",
+     "isi": "Konten digital dapat berupa konten positif (edukasi, inspirasi, hiburan sehat) maupun negatif. Setiap unggahan memiliki **jejak digital** yang sulit dihapus dan berdampak pada reputasi, perasaan orang lain, bahkan keselamatanmu. Biasakan mengevaluasi diri: apa tujuanku, siapa yang melihat, apakah benar, dan apa akibatnya?",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "tandai",
+     "judul": "Periksa unggahan sebelum dipublikasikan",
+     "konteks": "Seorang siswa akan mengunggah foto liburan. Ketuk bagian unggahan yang berisiko membocorkan informasi.",
+     "petunjuk": "Pikirkan lokasi, identitas, dan kebiasaan yang bisa dimanfaatkan orang asing.",
+     "segmen": [
+      {
+       "t": "Foto: berswafoto memakai seragam dengan nama sekolah terlihat jelas.",
+       "c": true,
+       "a": "Identitas sekolah memudahkan orang asing mengetahui tempatmu sehari-hari."
+      },
+      {
+       "t": "Lokasi: Jl. Melati No. 12 (alamat rumah).",
+       "c": true,
+       "a": "Alamat rumah tidak boleh dipublikasikan."
+      },
+      {
+       "t": "Keterangan: Rumah kosong sampai Minggu, semua pergi ke luar kota!",
+       "c": true,
+       "a": "Memberi tahu rumah sedang kosong membuka peluang pencurian."
+      },
+      {
+       "t": "Foto: pemandangan pantai saat matahari terbenam.",
+       "c": false,
+       "a": ""
+      },
+      {
+       "t": "Tagar: #libur #bersyukur",
+       "c": false,
+       "a": ""
+      },
+      {
+       "t": "Terima kasih sudah mampir ke ceritaku.",
+       "c": false,
+       "a": ""
+      }
+     ],
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Sembilan kebiasaan berkesadaran",
+     "isi": "**Mindfulness** (kesadaran penuh) berarti memperhatikan apa yang kita lakukan saat ini dengan sengaja dan tanpa tergesa. Dalam praktiknya: **Intention** (niat jelas), **Attention** (fokus pada tujuan), dan **Attitude** (sikap terbuka dan tidak reaktif).\n\nTerapkan pada privasi: atur opsi privasi akun, batasi informasi pribadi yang dibagikan, periksa kebenaran sebelum meneruskan pesan, pikirkan dua kali sebelum mengunggah, sebelum menerima permintaan pertemanan pastikan kamu mengenalnya, lindungi akun dengan kata sandi kuat dan 2FA, lakukan jeda atau detoks digital, hindari membandingkan diri di media sosial, dan jangan ragu melapor bila mengalami perundungan siber.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Latihan satu menit",
+     "isi": "Letakkan gawai, tarik napas pelan lima kali, lalu sebutkan tiga hal yang kamu dengar dan lihat di sekitarmu. Perhatikan apa yang berubah pada perasaanmu.",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      1,
+      2
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Tantangan: audit jejak digital",
+     "isi": "Cari namamu di mesin pencari (cukup kamu sendiri yang melihat). Catat jenis informasi apa yang muncul, bukan datanya, dan putuskan tindakan apa yang perlu kamu lakukan.",
+     "gaya": [
+      "baca"
+     ],
+     "level": [
+      3
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Aktivitas IX-KD-E01-I: Evaluasi Pengamanan Data Privasi",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Platform media sosial atau layanan yang kamu pakai (tulis jenisnya saja, jangan menulis nama akun).",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Pengaturan privasi apa yang sudah kamu terapkan? Tulis jenis pengaturannya, bukan data aslimu.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Informasi apa saja tentang dirimu yang terlihat publik di platform itu? (jenis informasi saja)",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Rencana tindakan: tiga perubahan yang akan kamu lakukan minggu ini.",
+       "ph": ""
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa berkesadaran kamu saat menggunakan gawai hari ini?"
+      },
+      {
+       "tipe": "esai",
+       "q": "Refleksi: bagaimana perasaanmu setelah satu menit hening, dan apa yang akan kamu terapkan?",
+       "ph": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Proyek STEM: Audit Keamanan Digital dan Kampanye Siber Aman",
+   "menit": 60,
+   "tp": "Peserta didik mampu menyusun audit sederhana keamanan digital dan merancang kampanye untuk meningkatkan kebiasaan aman di lingkungannya.",
+   "pemantik": "Kebiasaan keamanan digital apa yang paling perlu diubah di kelasmu, dan bagaimana kamu membuktikannya dengan data?",
+   "dimensi": [
+    "Kreativitas",
+    "Kolaborasi",
+    "Komunikasi",
+    "Penalaran Kritis"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Tantangan proyek",
+     "isi": "**Science**: memahami ancaman dan dampaknya pada manusia. **Technology**: memilih alat pengaman (2FA, antivirus, VPN, pengelola kata sandi, pembaruan). **Engineering**: merancang paket panduan atau kampanye dan mengujinya pada tiga teman. **Math**: mengumpulkan data kebiasaan kelas, membuat grafik, dan menghitung kekuatan kata sandi.\n\nHasil berupa poster, video pendek (maksimal 1 menit), atau panduan satu halaman bernama **Paket Siber Aman**. Jangan memuat data pribadi siapa pun.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "dataset",
+     "judul": "Dataset Kelas: kebiasaan keamanan digital kami",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "petunjuk": "Pilih satu kebiasaan (misalnya: memakai 2FA, kata sandi berbeda tiap akun, memperbarui aplikasi, mencadangkan data) dan isi berapa teman di kelompokmu yang menerapkannya. Jangan menulis nama. Gunakan kode kelas dari gurumu.",
+     "kode": "SMP57-9-SIBER",
+     "kolom": [
+      {
+       "label": "Kebiasaan",
+       "tipe": "text"
+      },
+      {
+       "label": "Jumlah teman yang menerapkan",
+       "tipe": "num"
+      }
+     ]
+    },
+    {
+     "t": "grafik",
+     "judul": "Contoh: hasil survei kebiasaan (data contoh, bukan data kelas)",
+     "gaya": [
+      "visual"
+     ],
+     "data": [
+      [
+       "Update rutin",
+       12
+      ],
+      [
+       "Sandi berbeda tiap akun",
+       5
+      ],
+      [
+       "Pakai 2FA",
+       8
+      ],
+      [
+       "Backup berkala",
+       4
+      ]
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Syarat proyek",
+     "isi": "Gunakan contoh fiktif, jangan menampilkan akun atau data asli, dan jangan menguji serangan pada perangkat orang lain.",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Proyek: Paket Siber Aman",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Sasaran (siapa yang kamu ajak) dan pesan utama kampanyemu.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Hasil survei kebiasaan di kelasmu dan kesimpulan dari grafiknya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Rancangan paket: isi panduan atau kampanye, alat yang kamu pilih, dan alasannya.",
+       "ph": ""
+      },
+      {
+       "tipe": "esai",
+       "q": "Tautan hasil karya (poster, video, atau panduan).",
+       "ph": "Tautan Google Drive"
+      },
+      {
+       "tipe": "esai",
+       "q": "Hasil uji ke tiga teman: apakah mereka paham dan mau menerapkan? Apa yang kamu perbaiki?",
+       "ph": ""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "LKPD Refleksi Bab 4",
+   "menit": 10,
+   "tp": "Peserta didik mampu merefleksikan capaian belajar dan menyusun rencana tindak lanjut.",
+   "pemantik": "Satu kebiasaan keamanan digital apa yang akan kamu mulai hari ini?",
+   "dimensi": [
+    "Kemandirian",
+    "Penalaran Kritis"
+   ],
+   "blok": [
+    {
+     "t": "lkpd",
+     "judul": "Refleksi Pemahaman Belajar Bab 4",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "skala",
+       "q": "Aku dapat membedakan informasi privat dan publik serta memahami data pribadi."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku memahami jenis malware, dampaknya, dan cara menanganinya."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku memahami keamanan jaringan nirkabel dan risiko Wi-Fi publik."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku dapat membuat kata sandi kuat dan menjelaskan 2FA."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku dapat menjelaskan dan menerapkan enkripsi dan dekripsi sederhana."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku dapat menerapkan perilaku digital berkesadaran penuh."
+      },
+      {
+       "tipe": "esai",
+       "q": "Satu kebiasaan keamanan digital yang akan kuubah dan caranya.",
+       "ph": ""
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "soal": [
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Informasi yang aman dibagikan kepada banyak orang disebut...",
+   "opsi": [
+    "Informasi publik",
+    "Informasi privat",
+    "Data biometrik",
+    "Malware"
+   ],
+   "jawab": 0,
+   "jelas": "Informasi publik boleh diketahui umum."
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 1,
+   "q": "Pasangkan jenis malware dengan cirinya.",
+   "pasangan": [
+    {
+     "l": "Ransomware",
+     "r": "Mengunci data dan meminta tebusan"
+    },
+    {
+     "l": "Worm",
+     "r": "Menyebar otomatis lewat jaringan"
+    },
+    {
+     "l": "Spyware",
+     "r": "Memata-matai dan mencuri informasi"
+    },
+    {
+     "l": "Trojan horse",
+     "r": "Menyamar sebagai file berguna"
+    }
+   ],
+   "jelas": "Hafalkan ciri khas tiap malware."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 2,
+   "q": "Pesan berisi hadiah besar dan meminta kode OTP kamu. Tindakan yang tepat adalah...",
+   "opsi": [
+    "Tidak membagikan OTP dan memeriksa ke pihak resmi",
+    "Mengirim OTP agar hadiah cepat cair",
+    "Membagikan pesan ke semua teman",
+    "Membalas dengan nomor kartu"
+   ],
+   "jawab": 0,
+   "jelas": "Lembaga resmi tidak meminta OTP lewat pesan.",
+   "petunjuk": [
+    "Ingat: OTP adalah kunci akunmu."
+   ],
+   "miskonsepsi": [
+    "",
+    "OTP tidak boleh diberikan kepada siapa pun.",
+    "",
+    ""
+   ]
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Fungsi firewall adalah...",
+   "opsi": [
+    "Menyaring lalu lintas data masuk dan keluar jaringan",
+    "Mempercepat unduhan",
+    "Membuat cadangan data otomatis",
+    "Mengubah alamat surel"
+   ],
+   "jawab": 0,
+   "jelas": "Firewall menyaring lalu lintas jaringan."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 4,
+   "q": "Pilih semua yang termasuk perilaku aman di Wi-Fi publik.",
+   "opsi": [
+    "Menyalakan VPN terpercaya",
+    "Menghindari login perbankan",
+    "Memastikan situs memakai https",
+    "Mengunduh file dari orang asing"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "File dari orang asing berisiko membawa malware."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 5,
+   "q": "Kata sandi yang paling kuat di antara berikut adalah...",
+   "opsi": [
+    "12345678",
+    "budi17082010",
+    "Kd9!mPq#2zLw",
+    "password"
+   ],
+   "jawab": 2,
+   "jelas": "Panjang 12 dan campuran jenis karakter, tidak berisi pola umum.",
+   "petunjuk": [
+    "Cari yang panjang dan acak."
+   ],
+   "miskonsepsi": [
+    "",
+    "Berisi nama dan tanggal lahir yang mudah ditebak.",
+    "",
+    ""
+   ]
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 5,
+   "q": "Autentikasi dua faktor adalah...",
+   "opsi": [
+    "Dua langkah verifikasi berbeda, misalnya kata sandi dan kode OTP",
+    "Memakai dua kata sandi yang sama",
+    "Masuk dua kali dari perangkat sama",
+    "Dua antivirus pada satu perangkat"
+   ],
+   "jawab": 0,
+   "jelas": "Dua bukti berbeda untuk masuk akun."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 6,
+   "q": "Tentukan benar atau salah tentang enkripsi.",
+   "pernyataan": [
+    {
+     "t": "Plaintext adalah pesan asli sebelum dienkripsi",
+     "b": true
+    },
+    {
+     "t": "Dekripsi mengubah plaintext menjadi ciphertext",
+     "b": false
+    },
+    {
+     "t": "Caesar Cipher menggeser huruf dengan jumlah yang sama",
+     "b": true
+    }
+   ],
+   "jelas": "Dekripsi mengembalikan ciphertext menjadi plaintext."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 6,
+   "q": "Dengan geser +3, kata SIAP dienkripsi menjadi...",
+   "opsi": [
+    "VLDS",
+    "PFXM",
+    "TJBQ",
+    "VLDQ"
+   ],
+   "jawab": 0,
+   "jelas": "S menjadi V, I menjadi L, A menjadi D, P menjadi S.",
+   "petunjuk": [
+    "Geser tiga huruf maju untuk setiap huruf."
+   ]
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 7,
+   "q": "Pilih semua unggahan yang berisiko membocorkan privasi.",
+   "opsi": [
+    "Alamat rumah",
+    "Rumah kosong sampai Minggu",
+    "Seragam dengan nama sekolah terlihat jelas",
+    "Foto pemandangan umum"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Pemandangan umum tidak mengungkap identitas."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 0,
+   "q": "Data biometrik tergolong sangat sensitif karena...",
+   "opsi": [
+    "Unik dan tidak dapat diganti seperti kata sandi",
+    "Mudah diganti tiap bulan",
+    "Selalu dapat dilihat publik",
+    "Tidak berhubungan dengan identitas"
+   ],
+   "jawab": 0,
+   "jelas": "Sidik jari atau wajah tidak bisa diganti."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 2,
+   "q": "Brute force adalah serangan yang...",
+   "opsi": [
+    "Mencoba semua kemungkinan kombinasi kata sandi",
+    "Menyadap Wi-Fi publik",
+    "Membanjiri server dengan permintaan",
+    "Menyamar sebagai file berguna"
+   ],
+   "jawab": 0,
+   "jelas": "Panjang dan variasi karakter memperlambat serangan ini."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 6,
+   "q": "Mengapa Caesar Cipher mudah dipecahkan?",
+   "opsi": [
+    "Hanya ada 25 kemungkinan geseran",
+    "Karena memakai kunci sangat panjang",
+    "Karena tidak memakai huruf",
+    "Karena harus memakai internet"
+   ],
+   "jawab": 0,
+   "jelas": "Penyerang dapat mencoba semua geseran dengan cepat."
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 5,
+   "q": "Jelaskan mengapa kata sandi kuat saja belum cukup dan bagaimana autentikasi dua faktor membantu.",
+   "kata": [
+    "otp",
+    "dua",
+    "bocor",
+    "verifikasi"
+   ],
+   "kunci": "Kata sandi dapat bocor atau ditebak; 2FA menambah bukti kedua sehingga penyerang tetap tertahan.",
+   "jelas": ""
+  }
+ ],
+ "sumatif": [
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Informasi yang aman dan boleh diketahui banyak orang disebut...",
+   "opsi": [
+    "Informasi publik",
+    "Informasi privat",
+    "Data genetika",
+    "Ciphertext"
+   ],
+   "jawab": 0,
+   "jelas": "Contohnya pengumuman sekolah."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 0,
+   "q": "Contoh data pribadi umum menurut undang-undang pelindungan data pribadi adalah...",
+   "opsi": [
+    "Nama lengkap",
+    "Sidik jari",
+    "Rekam medis",
+    "Data genetika"
+   ],
+   "jawab": 0,
+   "jelas": "Sidik jari, rekam medis, dan genetika tergolong data spesifik."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 0,
+   "q": "Data biometrik sulit dipulihkan jika bocor karena...",
+   "opsi": [
+    "Unik dan tidak dapat diganti seperti kata sandi",
+    "Selalu terenkripsi",
+    "Dimiliki umum",
+    "Dapat diganti tiap hari"
+   ],
+   "jawab": 0,
+   "jelas": "Sidik jari atau wajah tidak bisa diganti."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Undang-undang yang mengatur pelindungan data pribadi di Indonesia adalah...",
+   "opsi": [
+    "UU Nomor 27 Tahun 2022",
+    "UU Nomor 1 Tahun 1945",
+    "UU Nomor 5 Tahun 1960",
+    "UU Nomor 20 Tahun 2003"
+   ],
+   "jawab": 0,
+   "jelas": "Itu UU Pelindungan Data Pribadi."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 1,
+   "q": "Malware yang menggandakan diri dan menyebar lewat jaringan tanpa interaksi pengguna adalah...",
+   "opsi": [
+    "Worm",
+    "Virus",
+    "Spyware",
+    "Backdoor"
+   ],
+   "jawab": 0,
+   "jelas": "Worm menyebar otomatis."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Malware yang mengenkripsi data lalu meminta tebusan adalah...",
+   "opsi": [
+    "Ransomware",
+    "Worm",
+    "Trojan horse",
+    "Spyware"
+   ],
+   "jawab": 0,
+   "jelas": "Ransomware mengunci data korban."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Malware yang menyamar sebagai file atau aplikasi berguna adalah...",
+   "opsi": [
+    "Trojan horse",
+    "Worm",
+    "Ransomware",
+    "Firewall"
+   ],
+   "jawab": 0,
+   "jelas": "Nama berasal dari kuda Troya."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 2,
+   "q": "Penipuan lewat pesan atau situs palsu untuk mengambil data sensitif disebut...",
+   "opsi": [
+    "Phishing",
+    "DDoS",
+    "Backup",
+    "Enkripsi"
+   ],
+   "jawab": 0,
+   "jelas": "Phishing mengelabui korban."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Serangan yang membanjiri server dengan permintaan hingga layanan tidak dapat diakses disebut...",
+   "opsi": [
+    "DDoS",
+    "Phishing",
+    "Brute force",
+    "Dekripsi"
+   ],
+   "jawab": 0,
+   "jelas": "DDoS dilakukan dari banyak perangkat."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Penyerang menyadap atau mengubah komunikasi di tengah, sering di Wi-Fi publik. Serangan ini disebut...",
+   "opsi": [
+    "Man-in-the-middle",
+    "Ransomware",
+    "Worm",
+    "Phishing"
+   ],
+   "jawab": 0,
+   "jelas": "Penyerang berada di antara dua pihak."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Perangkat lunak yang mendeteksi dan menghapus malware adalah...",
+   "opsi": [
+    "Antivirus",
+    "Firewall",
+    "Router",
+    "Kompresor"
+   ],
+   "jawab": 0,
+   "jelas": "Antivirus mencocokkan pola dan perilaku mencurigakan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Firewall berfungsi untuk...",
+   "opsi": [
+    "Menyaring lalu lintas data masuk dan keluar jaringan",
+    "Menyimpan data permanen",
+    "Mempercepat internet",
+    "Mengubah teks"
+   ],
+   "jawab": 0,
+   "jelas": "Firewall menyaring lalu lintas."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Teknologi nirkabel untuk pembayaran dengan menempelkan kartu pada jarak sangat dekat adalah...",
+   "opsi": [
+    "NFC",
+    "Inframerah",
+    "Bluetooth",
+    "Ethernet"
+   ],
+   "jawab": 0,
+   "jelas": "NFC dipakai pada kartu tol dan ponsel."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 4,
+   "q": "Langkah yang paling tepat saat memakai Wi-Fi publik tanpa kata sandi adalah...",
+   "opsi": [
+    "Memakai VPN terpercaya dan menghindari login atau transaksi penting",
+    "Login ke m-banking untuk menghemat kuota",
+    "Mengunduh file dari tautan siapa pun",
+    "Menonaktifkan semua pembaruan"
+   ],
+   "jawab": 0,
+   "jelas": "Risiko penyadapan tinggi pada jaringan terbuka."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Risiko utama di jaringan Wi-Fi publik yang tidak aman adalah...",
+   "opsi": [
+    "Penyadapan dan pencurian data",
+    "Baterai bertambah awet",
+    "Kecepatan selalu naik",
+    "File otomatis tercadangkan"
+   ],
+   "jawab": 0,
+   "jelas": "Data dapat disadap oleh penyerang."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 5,
+   "q": "Serangan kata sandi yang mencoba semua kombinasi karakter disebut...",
+   "opsi": [
+    "Brute force",
+    "Phishing",
+    "DDoS",
+    "Backdoor"
+   ],
+   "jawab": 0,
+   "jelas": "Panjang kata sandi memperlambat brute force."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 5,
+   "q": "Panjang minimal kata sandi yang disarankan adalah...",
+   "opsi": [
+    "12 karakter",
+    "4 karakter",
+    "6 karakter",
+    "8 huruf kecil saja"
+   ],
+   "jawab": 0,
+   "jelas": "Makin panjang dan bervariasi makin sulit ditebak."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 5,
+   "q": "Kata sandi yang paling kuat di antara berikut adalah...",
+   "opsi": [
+    "Kd9!mPq#2zLw",
+    "12345678",
+    "budi17082010",
+    "password"
+   ],
+   "jawab": 0,
+   "jelas": "Panjang, acak, dan memuat berbagai jenis karakter."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 5,
+   "q": "Autentikasi dua faktor (2FA) adalah...",
+   "opsi": [
+    "Dua langkah verifikasi berbeda, misalnya kata sandi dan kode OTP",
+    "Dua kata sandi yang sama",
+    "Dua antivirus",
+    "Dua kali login"
+   ],
+   "jawab": 0,
+   "jelas": "Dua bukti berbeda."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 6,
+   "q": "Pesan asli sebelum dienkripsi disebut...",
+   "opsi": [
+    "Plaintext",
+    "Ciphertext",
+    "Kunci",
+    "Firewall"
+   ],
+   "jawab": 0,
+   "jelas": "Hasil enkripsi disebut ciphertext."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 6,
+   "q": "Dengan geser +3, kata SIAP dienkripsi menjadi...",
+   "opsi": [
+    "VLDS",
+    "PFXM",
+    "TJBQ",
+    "VLDQ"
+   ],
+   "jawab": 0,
+   "jelas": "S ke V, I ke L, A ke D, P ke S."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 6,
+   "q": "Proses mengubah ciphertext kembali menjadi plaintext disebut...",
+   "opsi": [
+    "Dekripsi",
+    "Enkripsi",
+    "Kompresi",
+    "Phishing"
+   ],
+   "jawab": 0,
+   "jelas": "Dekripsi adalah kebalikan enkripsi."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 7,
+   "q": "Kesadaran penuh (mindfulness) dalam dunia digital berarti...",
+   "opsi": [
+    "Memperhatikan dan menyadari apa yang dilakukan dan dampaknya",
+    "Terus menggulir layar tanpa tujuan",
+    "Membuka semua notifikasi",
+    "Berbagi semua informasi pribadi"
+   ],
+   "jawab": 0,
+   "jelas": "Mindfulness menekankan kesadaran dan kendali diri."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 7,
+   "q": "Tiga unsur kesadaran penuh yang dibahas adalah...",
+   "opsi": [
+    "Intention, Attention, Attitude",
+    "Input, Output, Process",
+    "Install, Update, Delete",
+    "Share, Like, Comment"
+   ],
+   "jawab": 0,
+   "jelas": "Niat, perhatian, dan sikap."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 0,
+   "q": "Pilih semua yang termasuk data pribadi spesifik.",
+   "opsi": [
+    "Data kesehatan",
+    "Data biometrik",
+    "Data genetika",
+    "Nama lengkap"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Nama lengkap tergolong data pribadi umum."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 1,
+   "q": "Pilih semua yang termasuk malware.",
+   "opsi": [
+    "Virus",
+    "Worm",
+    "Spyware",
+    "Firewall"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Firewall adalah pengaman, bukan malware."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 3,
+   "q": "Pilih semua langkah pencegahan dan penanganan malware.",
+   "opsi": [
+    "Memasang antivirus",
+    "Mengaktifkan firewall",
+    "Membuat cadangan data berkala",
+    "Membuka lampiran dari pengirim tak dikenal"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Lampiran tidak dikenal berisiko membawa malware."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 5,
+   "q": "Pilih semua ciri kata sandi yang kuat.",
+   "opsi": [
+    "Minimal 12 karakter",
+    "Campuran huruf, angka, dan simbol",
+    "Berbeda untuk setiap akun",
+    "Memakai tanggal lahir"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Tanggal lahir mudah ditebak."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 7,
+   "q": "Pilih semua praktik menjaga privasi di media sosial.",
+   "opsi": [
+    "Mengatur opsi privasi akun",
+    "Membatasi informasi pribadi yang dibagikan",
+    "Memeriksa konten sebelum diunggah",
+    "Menerima semua permintaan pertemanan"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Terima pertemanan hanya dari yang kamu kenal."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 0,
+   "q": "Tentukan benar atau salah tentang data pribadi.",
+   "pernyataan": [
+    {
+     "t": "Data biometrik dapat diganti seperti kata sandi",
+     "b": false
+    },
+    {
+     "t": "Informasi privat yang bocor dapat disalahgunakan",
+     "b": true
+    },
+    {
+     "t": "Pemilik data berhak mengetahui penggunaan datanya",
+     "b": true
+    }
+   ],
+   "jelas": "Data biometrik unik dan tidak bisa diganti."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 1,
+   "q": "Tentukan benar atau salah tentang malware.",
+   "pernyataan": [
+    {
+     "t": "Virus perlu pengguna menjalankan file yang terinfeksi",
+     "b": true
+    },
+    {
+     "t": "Worm selalu memerlukan pengguna membuka file",
+     "b": false
+    },
+    {
+     "t": "Ransomware mengenkripsi data lalu meminta tebusan",
+     "b": true
+    }
+   ],
+   "jelas": "Worm menyebar tanpa interaksi pengguna."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 4,
+   "q": "Tentukan benar atau salah tentang Wi-Fi publik.",
+   "pernyataan": [
+    {
+     "t": "VPN dapat mengenkripsi lalu lintas data",
+     "b": true
+    },
+    {
+     "t": "Wi-Fi gratis pasti aman",
+     "b": false
+    },
+    {
+     "t": "WPA2 atau WPA3 membantu mengenkripsi lalu lintas Wi-Fi",
+     "b": true
+    }
+   ],
+   "jelas": "Jaringan gratis belum tentu aman."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 7,
+   "q": "Tentukan benar atau salah tentang perilaku digital.",
+   "pernyataan": [
+    {
+     "t": "Membagikan informasi tanpa mengecek kebenaran dapat menyebarkan hoaks",
+     "b": true
+    },
+    {
+     "t": "Mindfulness berarti menatap layar tanpa tujuan",
+     "b": false
+    },
+    {
+     "t": "Jeda atau detoks digital dapat membantu kesejahteraan",
+     "b": true
+    }
+   ],
+   "jelas": "Mindfulness adalah kesadaran, bukan kebiasaan tanpa tujuan."
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 1,
+   "q": "Pasangkan jenis malware dengan cirinya.",
+   "pasangan": [
+    {
+     "l": "Ransomware",
+     "r": "Mengunci data dan meminta tebusan"
+    },
+    {
+     "l": "Worm",
+     "r": "Menggandakan diri otomatis lewat jaringan"
+    },
+    {
+     "l": "Spyware",
+     "r": "Memata-matai dan mencuri informasi"
+    },
+    {
+     "l": "Trojan horse",
+     "r": "Menyamar sebagai file berguna"
+    },
+    {
+     "l": "Backdoor",
+     "r": "Membuka akses tersembunyi dari jarak jauh"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 2,
+   "p": 5,
+   "q": "Pasangkan serangan kata sandi dengan penjelasannya.",
+   "pasangan": [
+    {
+     "l": "Brute force",
+     "r": "Mencoba semua kombinasi"
+    },
+    {
+     "l": "Dictionary attack",
+     "r": "Memakai daftar kata umum"
+    },
+    {
+     "l": "Credential stuffing",
+     "r": "Memakai kata sandi bocor dari layanan lain"
+    },
+    {
+     "l": "Keylogger",
+     "r": "Merekam ketikan pengguna"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 4,
+   "q": "Pasangkan teknologi nirkabel dengan contoh penggunaannya.",
+   "pasangan": [
+    {
+     "l": "Wi-Fi",
+     "r": "Internet di sekolah"
+    },
+    {
+     "l": "Bluetooth",
+     "r": "Menghubungkan earphone ke ponsel"
+    },
+    {
+     "l": "Inframerah",
+     "r": "Remote televisi"
+    },
+    {
+     "l": "NFC",
+     "r": "Pembayaran dengan menempelkan kartu"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 4,
+   "q": "Berikan tiga saran aman memakai Wi-Fi publik tanpa kata sandi beserta alasannya.",
+   "kata": [
+    "vpn",
+    "sensitif",
+    "tautan",
+    "autentikasi"
+   ],
+   "kunci": "Pakai VPN, hindari login atau transaksi penting, jangan buka tautan asing, aktifkan 2FA, nyalakan firewall.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 5,
+   "q": "Jelaskan mengapa kata sandi kuat saja belum cukup dan bagaimana autentikasi dua faktor membantu.",
+   "kata": [
+    "otp",
+    "dua",
+    "bocor",
+    "verifikasi"
+   ],
+   "kunci": "Kata sandi bisa bocor; 2FA menambah bukti kedua sehingga akun tetap terlindungi.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 6,
+   "q": "Jelaskan perbedaan enkripsi dan dekripsi beserta alur pengiriman pesan terenkripsi.",
+   "kata": [
+    "plaintext",
+    "ciphertext",
+    "kunci",
+    "dekripsi"
+   ],
+   "kunci": "Plaintext dienkripsi menjadi ciphertext dengan kunci, dikirim, lalu didekripsi penerima menjadi plaintext.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 7,
+   "q": "Rancang tiga langkah menjaga privasi saat mengunggah foto liburan di media sosial dan jelaskan alasannya.",
+   "kata": [
+    "privasi",
+    "lokasi",
+    "informasi",
+    "periksa"
+   ],
+   "kunci": "Atur privasi, jangan tampilkan lokasi atau identitas, periksa sebelum mengunggah, jangan umumkan rumah kosong.",
+   "jelas": ""
+  }
+ ]
+}

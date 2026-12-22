@@ -71,6 +71,12 @@
       3
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Algoritma, Pseudocode, dan Flowchart.",
+   "pemantik": "Di mana kamu menemukan \"Algoritma, Pseudocode, dan Flowchart\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -119,6 +125,12 @@
       }
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Variabel, Tipe Data, dan Operator.",
+   "pemantik": "Di mana kamu menemukan \"Variabel, Tipe Data, dan Operator\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -146,6 +158,12 @@
       3
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Percabangan (If-Else).",
+   "pemantik": "Di mana kamu menemukan \"Percabangan (If-Else)\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -185,6 +203,12 @@
       3
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Perulangan (Loop).",
+   "pemantik": "Di mana kamu menemukan \"Perulangan (Loop)\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -217,6 +241,12 @@
       "kinestetik"
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Fungsi, Modularisasi, dan Library.",
+   "pemantik": "Di mana kamu menemukan \"Fungsi, Modularisasi, dan Library\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -247,6 +277,12 @@
       "kode": "print(\"Hallo, Informatika!\")"
      }
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Visual (Scratch) ke Tekstual (Python).",
+   "pemantik": "Di mana kamu menemukan \"Visual (Scratch) ke Tekstual (Python)\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
    ]
   },
   {
@@ -288,6 +324,14 @@
       }
      ]
     }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: Proyek STEM: Kalkulator dan Pengecek Nilai.",
+   "pemantik": "Di mana kamu menemukan \"Proyek STEM: Kalkulator dan Pengecek Nilai\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas",
+    "Kolaborasi",
+    "Komunikasi"
    ]
   },
   {
@@ -340,9 +384,78 @@
        "q": "Seberapa percaya diri kamu menulis fungsi sendiri?"
       },
       {
+       "tipe": "skala",
+       "q": "Aku memahami modul program atau subprogram dan dapat mengimplementasikannya dalam kode program visual blok."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku mampu mengembangkan dan menggunakan library serta mengimplementasikannya dalam kode program visual blok."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku memahami perbedaan kode program visual blok dan tekstual serta dapat menerjemahkan keduanya."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku memahami penelusuran flowchart dan dapat menerjemahkannya ke kode program visual blok dan tekstual."
+      },
+      {
+       "tipe": "skala",
+       "q": "Aku memahami pseudocode dan dapat menerjemahkannya ke kode program visual blok dan tekstual."
+      },
+      {
        "tipe": "esai",
-       "q": "Refleksi: kapan fungsi membuat programmu lebih rapi?"
+       "q": "Refleksi: kapan fungsi membuat programmu lebih rapi, dan bagian mana yang masih perlu kupelajari?",
+       "ph": ""
       }
+     ]
+    },
+    {
+     "t": "tautan",
+     "judul": "Pengayaan",
+     "teks": "Buku teks menyediakan tautan pengayaan untuk Bab 2.",
+     "href": "https://bukupusbuk.id/s/if9p2",
+     "label": "Buka pengayaan",
+     "gaya": [
+      "baca"
+     ]
+    }
+   ],
+   "tp": "Peserta didik mampu menjelaskan dan menerapkan: LKPD Debugging dan Refleksi.",
+   "pemantik": "Di mana kamu menemukan \"LKPD Debugging dan Refleksi\" dalam kehidupan sehari-hari?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas"
+   ]
+  },
+  {
+   "judul": "Studio Co-Creator: Proyek Program dengan AI",
+   "menit": 60,
+   "tp": "Peserta didik mampu menggunakan AI sebagai mitra berkarya untuk merancang program, lalu memahami, menguji, dan menjelaskannya sendiri.",
+   "pemantik": "Bagaimana memakai AI agar kamu makin paham, bukan sekadar dibantu?",
+   "dimensi": [
+    "Penalaran Kritis",
+    "Kreativitas",
+    "Kemandirian"
+   ],
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Alur Co-Creator",
+     "gaya": [
+      "baca",
+      "auditori"
+     ],
+     "isi": "AI boleh menjadi mitra mencari ide dan kerangka. Namun belajar terjadi ketika kamu **memprediksi**, **mengubah**, **menguji**, dan **memperbaiki** sendiri.\n\nAlurnya: **Ide**, **Pahami** (prediksi dulu sebelum menjalankan), **Susun dan uji** (catat debugging), **Cek mandiri tanpa AI**, lalu **Refleksi**. Rapor di akhir menunjukkan apakah pemahamanmu sudah sejalan dengan karyamu."
+    },
+    {
+     "t": "tautan",
+     "judul": "Mulai berkarya",
+     "teks": "Siapkan Gemini atau gunakan panel Co-Creator di Studio. Ikuti lima langkahnya dan simpan raporku.",
+     "href": "#/c/bab2/studio",
+     "label": "Buka Studio Co-Creator",
+     "gaya": [
+      "kinestetik"
      ]
     }
    ]
@@ -361,7 +474,17 @@
     "Jajar Genjang"
    ],
    "jawab": 1,
-   "jelas": "Belah ketupat menandai keputusan ya atau tidak."
+   "jelas": "Belah ketupat menandai keputusan ya atau tidak.",
+   "petunjuk": [
+    "Keputusan memiliki dua jalur keluar: ya dan tidak.",
+    "Bentuknya menyerupai berlian."
+   ],
+   "miskonsepsi": [
+    "Persegi panjang adalah simbol proses.",
+    "",
+    "",
+    "Jajar genjang adalah simbol input atau output."
+   ]
   },
   {
    "tipe": "pg",
@@ -414,7 +537,17 @@
     "define"
    ],
    "jawab": 0,
-   "jelas": "Python memakai def."
+   "jelas": "Python memakai def.",
+   "petunjuk": [
+    "Singkatan dari kata define.",
+    "Hanya tiga huruf."
+   ],
+   "miskonsepsi": [
+    "",
+    "function dipakai di JavaScript, bukan di Python.",
+    "",
+    "define bukan kata kunci Python."
+   ]
   },
   {
    "tipe": "pg",
@@ -428,7 +561,16 @@
     "Komentar"
    ],
    "jawab": 1,
-   "jelas": "Perulangan (loop) mengulang langkah."
+   "jelas": "Perulangan (loop) mengulang langkah.",
+   "petunjuk": [
+    "Mengulang dalam bahasa pemrograman disebut loop."
+   ],
+   "miskonsepsi": [
+    "Percabangan memilih jalur, tidak mengulang.",
+    "",
+    "",
+    ""
+   ]
   },
   {
    "tipe": "pgk",
@@ -1169,5 +1311,240 @@
    "kunci": "Visual memakai blok seret-lepas yang mudah untuk pemula; tekstual memakai sintaks teks dengan kontrol penuh.",
    "jelas": ""
   }
- ]
+ ],
+ "studio": {
+  "aktif": true,
+  "tema": [
+   "Gamifikasi: poin dan level",
+   "Modul program (fungsi)",
+   "Kalkulator bangun datar",
+   "Kuis interaktif",
+   "Pengecek nilai dan predikat"
+  ],
+  "aspek": [],
+  "catatanGuru": "Minta AI membuat kerangka berlubang, bukan program lengkap. Fokus pada pemahamanmu.",
+  "tracing": [
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Apa yang tampil di layar?",
+    "kode": "a = 5\nb = a + 2\na = 10\nprint(b)",
+    "opsi": [
+     "7",
+     "12",
+     "10",
+     "5"
+    ],
+    "jawab": 0,
+    "jelas": "b dihitung saat a masih 5. Mengubah a kemudian tidak mengubah b.",
+    "konsep": "variabel",
+    "miskonsepsi": [
+     "",
+     "Kamu mengira b ikut berubah saat a diubah. Nilai b sudah tersimpan.",
+     "",
+     ""
+    ],
+    "petunjuk": [
+     "Telusuri baris demi baris dari atas.",
+     "Saat b dihitung, berapa nilai a?"
+    ]
+   },
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Apa yang tampil di layar?",
+    "kode": "nilai = 70\nif nilai >= 75:\n    print(\"Tuntas\")\nelse:\n    print(\"Remedial\")",
+    "opsi": [
+     "Tuntas",
+     "Remedial",
+     "Tuntas Remedial",
+     "Error"
+    ],
+    "jawab": 1,
+    "jelas": "70 tidak memenuhi syarat >= 75 sehingga else dijalankan.",
+    "konsep": "percabangan",
+    "petunjuk": [
+     "Apakah 70 lebih besar atau sama dengan 75?"
+    ]
+   },
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Apa yang tampil di layar?",
+    "kode": "for i in range(3):\n    print(i * 2)",
+    "opsi": [
+     "0 2 4",
+     "2 4 6",
+     "0 1 2",
+     "0 2 4 6"
+    ],
+    "jawab": 0,
+    "jelas": "range(3) menghasilkan 0, 1, 2 lalu dikali 2.",
+    "konsep": "perulangan",
+    "miskonsepsi": [
+     "",
+     "Ingat range dimulai dari 0.",
+     "",
+     ""
+    ],
+    "petunjuk": [
+     "Tuliskan nilai i pada tiap putaran."
+    ]
+   },
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Apa yang tampil di layar?",
+    "kode": "def kuadrat(x):\n    return x * x\nprint(kuadrat(4))",
+    "opsi": [
+     "8",
+     "16",
+     "4",
+     "Error"
+    ],
+    "jawab": 1,
+    "jelas": "Fungsi mengembalikan 4 x 4 = 16.",
+    "konsep": "fungsi",
+    "petunjuk": [
+     "Fungsi dipanggil dengan x = 4."
+    ]
+   },
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Apa yang tampil di layar?",
+    "kode": "buah = [\"apel\", \"jeruk\", \"mangga\"]\nprint(buah[1])",
+    "opsi": [
+     "apel",
+     "jeruk",
+     "mangga",
+     "Error"
+    ],
+    "jawab": 1,
+    "jelas": "Indeks daftar dimulai dari 0, jadi indeks 1 adalah jeruk.",
+    "konsep": "daftar",
+    "miskonsepsi": [
+     "Kamu menghitung mulai dari 1. Indeks dimulai dari 0.",
+     "",
+     "",
+     ""
+    ],
+    "petunjuk": [
+     "Indeks pertama adalah 0."
+    ]
+   },
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Apa yang tampil di layar?",
+    "kode": "nama = \"Sari\"\nprint(\"Halo,\", nama)",
+    "opsi": [
+     "Halo, Sari",
+     "Halo, nama",
+     "HaloSari",
+     "Error"
+    ],
+    "jawab": 0,
+    "jelas": "print menampilkan teks dan nilai variabel, dipisah spasi.",
+    "konsep": "input/output",
+    "miskonsepsi": [
+     "",
+     "Kamu mengira nama ditampilkan sebagai teks biasa. Variabel diganti nilainya.",
+     "",
+     ""
+    ]
+   },
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Berapa nilai n yang tampil?",
+    "kode": "n = 1\nwhile n < 20:\n    n = n * 2\nprint(n)",
+    "opsi": [
+     "16",
+     "20",
+     "32",
+     "40"
+    ],
+    "jawab": 2,
+    "jelas": "n menjadi 2, 4, 8, 16, 32. Loop berhenti saat n >= 20.",
+    "konsep": "perulangan",
+    "miskonsepsi": [
+     "Nilai 16 masih memenuhi n < 20, jadi loop berjalan sekali lagi.",
+     "",
+     "",
+     ""
+    ],
+    "petunjuk": [
+     "Catat nilai n setelah tiap putaran.",
+     "Loop berhenti hanya ketika n tidak lagi kurang dari 20."
+    ]
+   },
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Apa yang tampil di layar?",
+    "kode": "x = 15\nif x > 20:\n    print(\"A\")\nelif x > 10:\n    print(\"B\")\nelse:\n    print(\"C\")",
+    "opsi": [
+     "A",
+     "B",
+     "C",
+     "B C"
+    ],
+    "jawab": 1,
+    "jelas": "Kondisi pertama salah, kondisi kedua benar, sehingga B tampil dan sisanya dilewati.",
+    "konsep": "percabangan",
+    "petunjuk": [
+     "Periksa kondisi dari atas; berhenti pada kondisi pertama yang benar."
+    ]
+   },
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Apa yang tampil di layar?",
+    "kode": "def sapa():\n    print(\"Hai\")\nhasil = sapa()\nprint(hasil)",
+    "opsi": [
+     "Hai lalu None",
+     "Hai lalu Hai",
+     "None saja",
+     "Error"
+    ],
+    "jawab": 0,
+    "jelas": "sapa() menampilkan Hai tetapi tidak memakai return, jadi hasil bernilai None.",
+    "konsep": "fungsi",
+    "miskonsepsi": [
+     "",
+     "Fungsi tanpa return tidak mengembalikan teks yang ditampilkannya.",
+     "",
+     ""
+    ],
+    "petunjuk": [
+     "Apakah ada return pada fungsi sapa?"
+    ]
+   },
+   {
+    "tipe": "pg",
+    "lv": 2,
+    "q": "Berapa nilai total yang tampil?",
+    "kode": "total = 0\nfor i in range(1, 4):\n    total += i\nprint(total)",
+    "opsi": [
+     "3",
+     "6",
+     "10",
+     "4"
+    ],
+    "jawab": 1,
+    "jelas": "i bernilai 1, 2, 3 sehingga totalnya 6.",
+    "konsep": "perulangan",
+    "miskonsepsi": [
+     "Range(1, 4) berhenti sebelum 4, jadi 4 tidak ikut dijumlah.",
+     "",
+     "",
+     ""
+    ],
+    "petunjuk": [
+     "Tuliskan nilai i pada tiap putaran."
+    ]
+   }
+  ]
+ }
 }

@@ -1,0 +1,1096 @@
+{
+ "A": [
+  {
+   "tipe": "pg",
+   "ind": "var",
+   "p": 1,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "22",
+    "12",
+    "20",
+    "16"
+   ],
+   "jawab": 2,
+   "jelas": "b dihitung dari nilai a saat itu; mengubah a kemudian tidak mengubah b.",
+   "kode": "a = 6\nb = a + 4\na = 2\nprint(a * b)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "var",
+   "p": 1,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "2 3",
+    "3.4 2",
+    "3 3",
+    "3 2"
+   ],
+   "jawab": 3,
+   "jelas": "// adalah pembagian bulat dan % adalah sisa bagi.",
+   "kode": "x = 17\nprint(x // 5, x % 5)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "var",
+   "p": 1,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "10",
+    "73",
+    "75",
+    "Error"
+   ],
+   "jawab": 1,
+   "jelas": "Tanda + pada dua string menggabungkan teks, bukan menjumlahkan angka.",
+   "kode": "a = \"7\"\nb = \"3\"\nprint(a + b)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "perc",
+   "p": 2,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "Error",
+    "Lulus, lalu Remedial",
+    "Remedial",
+    "Lulus"
+   ],
+   "jawab": 2,
+   "jelas": "Operator and menuntut kedua kondisi benar.",
+   "kode": "nilai = 80\nhadir = 70\nif nilai >= 75 and hadir >= 75:\n    print('Lulus')\nelse:\n    print('Remedial')",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "perc",
+   "p": 2,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "C",
+    "B",
+    "A",
+    "B, lalu C"
+   ],
+   "jawab": 1,
+   "jelas": "Kondisi diperiksa dari atas; berhenti pada kondisi pertama yang benar.",
+   "kode": "x = 15\nif x > 20:\n    print('A')\nelif x > 10:\n    print('B')\nelse:\n    print('C')",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "perc",
+   "p": 2,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "Belum cukup umur",
+    "Error",
+    "Perlu izin",
+    "Boleh"
+   ],
+   "jawab": 2,
+   "jelas": "Telusuri if luar dulu, lalu if di dalamnya.",
+   "kode": "umur = 14\npunya_izin = False\nif umur >= 13:\n    if punya_izin:\n        print('Boleh')\n    else:\n        print('Perlu izin')\nelse:\n    print('Belum cukup umur')",
+   "lv": 2
+  },
+  {
+   "tipe": "bs",
+   "ind": "perc",
+   "p": 2,
+   "q": "Tentukan benar atau salah tentang percabangan di Python.",
+   "pernyataan": [
+    {
+     "t": "Bagian else dijalankan jika semua kondisi sebelumnya bernilai False",
+     "b": true
+    },
+    {
+     "t": "Pada if-elif-else, semua kondisi elif selalu diperiksa walau kondisi if sudah benar",
+     "b": false
+    },
+    {
+     "t": "Kondisi pada if bernilai True atau False",
+     "b": true
+    }
+   ],
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "15",
+    "4",
+    "6",
+    "10"
+   ],
+   "jawab": 3,
+   "jelas": "range(a, b) berhenti sebelum b.",
+   "kode": "total = 0\nfor i in range(1, 5):\n    total += i\nprint(total)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Berapa nilai n yang ditampilkan?",
+   "opsi": [
+    "9",
+    "81",
+    "30",
+    "27"
+   ],
+   "jawab": 1,
+   "jelas": "Loop berhenti saat kondisi pertama kali bernilai False.",
+   "kode": "n = 1\nwhile n < 30:\n    n = n * 3\nprint(n)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Berapa kali perintah print dijalankan oleh program berikut?",
+   "opsi": [
+    "6",
+    "2",
+    "4",
+    "9"
+   ],
+   "jawab": 2,
+   "jelas": "Hitung nilai i: tiap nilai menghasilkan satu print.",
+   "kode": "for i in range(2, 10, 2):\n    print(i)",
+   "lv": 2
+  },
+  {
+   "tipe": "pgk",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Pilih semua potongan program yang menampilkan: 2 4 6 (masing-masing satu baris).",
+   "opsi": [
+    "for i in range(2, 7, 2):\n    print(i)",
+    "for i in range(1, 4):\n    print(i * 2)",
+    "for i in range(2, 6, 2):\n    print(i)",
+    "i = 2\nwhile i <= 6:\n    print(i)\n    i += 2"
+   ],
+   "jawab": [
+    0,
+    1,
+    3
+   ],
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "fung",
+   "p": 4,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "7",
+    "34",
+    "11",
+    "14"
+   ],
+   "jawab": 3,
+   "jelas": "Fungsi dihitung dulu, hasilnya baru dipakai dalam ekspresi.",
+   "kode": "def tambah(a, b):\n    return a + b\nprint(tambah(3, 4) * 2)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "fung",
+   "p": 4,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "Error",
+    "Hai Ani, lalu None",
+    "Hai Ani, lalu Hai Ani",
+    "None"
+   ],
+   "jawab": 1,
+   "jelas": "Fungsi tanpa return menghasilkan None.",
+   "kode": "def sapa(nama):\n    print('Hai', nama)\nx = sapa('Ani')\nprint(x)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "fung",
+   "p": 4,
+   "q": "Pada definisi fungsi tersebut, p dan l disebut...",
+   "opsi": [
+    "konstanta",
+    "argumen",
+    "variabel global",
+    "parameter"
+   ],
+   "jawab": 3,
+   "jelas": "",
+   "kode": "def hitung(p, l):\n    return p * l\nprint(hitung(4, 5))",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "debug",
+   "p": 7,
+   "q": "Apa jenis kesalahan utama pada kode berikut?",
+   "kode": "if nilai >= 75\n    print('Tuntas')",
+   "opsi": [
+    "Kesalahan sintaks (aturan penulisan)",
+    "Kesalahan logika (hasil keliru)",
+    "Kesalahan tipe data",
+    "Tidak ada kesalahan"
+   ],
+   "jawab": 0,
+   "jelas": "Kode tidak dapat dijalankan karena aturan penulisan dilanggar.",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "debug",
+   "p": 7,
+   "q": "Program seharusnya menampilkan rata-rata 85, tetapi hasilnya 125. Perbaikan yang tepat adalah...",
+   "kode": "a = 80\nb = 90\nrata = a + b / 2\nprint(rata)",
+   "opsi": [
+    "rata = a / 2 + b",
+    "rata = (a + b) * 2",
+    "rata = (a + b) / 2",
+    "rata = a + b * 2"
+   ],
+   "jawab": 2,
+   "jelas": "Telusuri nilai tiap variabel dan bandingkan dengan hasil yang diharapkan.",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "debug",
+   "p": 7,
+   "q": "Program tidak pernah berhenti. Perbaikan yang tepat adalah...",
+   "kode": "n = 1\nwhile n < 5:\n    print(n)",
+   "opsi": [
+    "Ubah kondisi menjadi n > 5",
+    "Ganti while menjadi if",
+    "Tambahkan n += 1 di dalam loop",
+    "Hapus perintah print"
+   ],
+   "jawab": 2,
+   "jelas": "Kondisi loop harus bisa menjadi False.",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "algo",
+   "p": 0,
+   "q": "Pada flowchart, langkah \"Apakah nilai >= 75?\" digambar dengan simbol...",
+   "opsi": [
+    "Oval (terminator)",
+    "Persegi panjang",
+    "Belah ketupat",
+    "Jajar genjang"
+   ],
+   "jawab": 2,
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "algo",
+   "p": 0,
+   "q": "Urutan algoritma menghitung rata-rata tiga nilai yang benar adalah...",
+   "opsi": [
+    "Jumlahkan → masukkan tiga nilai → bagi 3 → tampilkan hasil",
+    "Tampilkan hasil → masukkan tiga nilai → jumlahkan → bagi 3",
+    "Masukkan tiga nilai → bagi 3 → jumlahkan → tampilkan hasil",
+    "Masukkan tiga nilai → jumlahkan → bagi 3 → tampilkan hasil"
+   ],
+   "jawab": 3,
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "algo",
+   "p": 0,
+   "q": "Berapa nilai yang ditampilkan oleh pseudocode berikut?",
+   "kode": "MULAI\n  hasil ← 0\n  ULANGI untuk i dari 1 sampai 4\n    hasil ← hasil + i * 2\n  TAMPILKAN hasil\nSELESAI",
+   "opsi": [
+    "20",
+    "10",
+    "8",
+    "24"
+   ],
+   "jawab": 0,
+   "jelas": "",
+   "lv": 2
+  }
+ ],
+ "B": [
+  {
+   "tipe": "pg",
+   "ind": "var",
+   "p": 1,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "32",
+    "34",
+    "28",
+    "20"
+   ],
+   "jawab": 0,
+   "jelas": "b dihitung dari nilai a saat itu; mengubah a kemudian tidak mengubah b.",
+   "kode": "a = 5\nb = a + 3\na = 4\nprint(a * b)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "var",
+   "p": 1,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "5 5",
+    "5 3",
+    "3 5",
+    "5.75 3"
+   ],
+   "jawab": 1,
+   "jelas": "// adalah pembagian bulat dan % adalah sisa bagi.",
+   "kode": "x = 23\nprint(x // 4, x % 4)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "var",
+   "p": 1,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "127",
+    "125",
+    "Error",
+    "17"
+   ],
+   "jawab": 1,
+   "jelas": "Tanda + pada dua string menggabungkan teks, bukan menjumlahkan angka.",
+   "kode": "a = \"12\"\nb = \"5\"\nprint(a + b)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "perc",
+   "p": 2,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "Error",
+    "Baik",
+    "Baik, lalu Perbaiki",
+    "Perbaiki"
+   ],
+   "jawab": 3,
+   "jelas": "Operator and menuntut kedua kondisi benar.",
+   "kode": "tugas = 90\nujian = 60\nif tugas >= 70 and ujian >= 70:\n    print('Baik')\nelse:\n    print('Perbaiki')",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "perc",
+   "p": 2,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "hangat",
+    "sejuk",
+    "panas",
+    "hangat, lalu sejuk"
+   ],
+   "jawab": 0,
+   "jelas": "Kondisi diperiksa dari atas; berhenti pada kondisi pertama yang benar.",
+   "kode": "suhu = 28\nif suhu > 30:\n    print('panas')\nelif suhu > 25:\n    print('hangat')\nelse:\n    print('sejuk')",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "perc",
+   "p": 2,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "Masuk",
+    "Belum boleh",
+    "Error",
+    "Tunjukkan kartu"
+   ],
+   "jawab": 1,
+   "jelas": "Telusuri if luar dulu, lalu if di dalamnya.",
+   "kode": "usia = 12\nada_kartu = True\nif usia >= 13:\n    if ada_kartu:\n        print('Masuk')\n    else:\n        print('Tunjukkan kartu')\nelse:\n    print('Belum boleh')",
+   "lv": 2
+  },
+  {
+   "tipe": "bs",
+   "ind": "perc",
+   "p": 2,
+   "q": "Tentukan benar atau salah tentang percabangan di Python.",
+   "pernyataan": [
+    {
+     "t": "elif boleh dipakai lebih dari satu kali dalam satu struktur",
+     "b": true
+    },
+    {
+     "t": "Bagian else harus memiliki kondisi",
+     "b": false
+    },
+    {
+     "t": "Jika kondisi if benar, bagian else tidak dijalankan",
+     "b": true
+    }
+   ],
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "5",
+    "20",
+    "9",
+    "14"
+   ],
+   "jawab": 3,
+   "jelas": "range(a, b) berhenti sebelum b.",
+   "kode": "total = 0\nfor i in range(2, 6):\n    total += i\nprint(total)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Berapa nilai n yang ditampilkan?",
+   "opsi": [
+    "50",
+    "64",
+    "128",
+    "32"
+   ],
+   "jawab": 1,
+   "jelas": "Loop berhenti saat kondisi pertama kali bernilai False.",
+   "kode": "n = 2\nwhile n < 50:\n    n = n * 2\nprint(n)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Berapa kali perintah print dijalankan oleh program berikut?",
+   "opsi": [
+    "3",
+    "5",
+    "7",
+    "10"
+   ],
+   "jawab": 1,
+   "jelas": "Hitung nilai i: tiap nilai menghasilkan satu print.",
+   "kode": "for i in range(3, 20, 4):\n    print(i)",
+   "lv": 2
+  },
+  {
+   "tipe": "pgk",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Pilih semua potongan program yang menampilkan: 3 6 9 (masing-masing satu baris).",
+   "opsi": [
+    "for i in range(3, 10, 3):\n    print(i)",
+    "for i in range(1, 4):\n    print(i * 3)",
+    "for i in range(3, 9, 3):\n    print(i)",
+    "i = 3\nwhile i <= 9:\n    print(i)\n    i += 3"
+   ],
+   "jawab": [
+    0,
+    1,
+    3
+   ],
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "fung",
+   "p": 4,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "25",
+    "10",
+    "12",
+    "11"
+   ],
+   "jawab": 3,
+   "jelas": "Fungsi dihitung dulu, hasilnya baru dipakai dalam ekspresi.",
+   "kode": "def kali(a, b):\n    return a * b\nprint(kali(2, 5) + 1)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "fung",
+   "p": 4,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "Halo Budi, lalu None",
+    "Halo Budi, lalu Halo Budi",
+    "Error",
+    "None"
+   ],
+   "jawab": 0,
+   "jelas": "Fungsi tanpa return menghasilkan None.",
+   "kode": "def salam(n):\n    print('Halo', n)\nh = salam('Budi')\nprint(h)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "fung",
+   "p": 4,
+   "q": "Pada pemanggilan hitung(4, 5), nilai 4 dan 5 disebut...",
+   "opsi": [
+    "argumen",
+    "parameter",
+    "fungsi",
+    "tipe data"
+   ],
+   "jawab": 0,
+   "jelas": "",
+   "kode": "def hitung(p, l):\n    return p * l\nprint(hitung(4, 5))",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "debug",
+   "p": 7,
+   "q": "Apa jenis kesalahan utama pada kode berikut?",
+   "kode": "print('Halo, dunia'",
+   "opsi": [
+    "Kesalahan sintaks (aturan penulisan)",
+    "Kesalahan logika (hasil keliru)",
+    "Kesalahan tipe data",
+    "Tidak ada kesalahan"
+   ],
+   "jawab": 0,
+   "jelas": "Kode tidak dapat dijalankan karena aturan penulisan dilanggar.",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "debug",
+   "p": 7,
+   "q": "Program seharusnya menampilkan luas persegi panjang 24, tetapi hasilnya 10. Perbaikan yang tepat adalah...",
+   "kode": "p = 6\nl = 4\nluas = p + l\nprint(luas)",
+   "opsi": [
+    "luas = p ** l",
+    "luas = p - l",
+    "luas = (p + l) * 2",
+    "luas = p * l"
+   ],
+   "jawab": 3,
+   "jelas": "Telusuri nilai tiap variabel dan bandingkan dengan hasil yang diharapkan.",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "debug",
+   "p": 7,
+   "q": "Program tidak pernah berhenti. Perbaikan yang tepat adalah...",
+   "kode": "i = 10\nwhile i > 0:\n    print(i)\n    i = i + 1",
+   "opsi": [
+    "Ubah kondisi menjadi i < 0",
+    "Ubah menjadi i = i - 1",
+    "Hapus perintah print",
+    "Ganti 10 menjadi 100"
+   ],
+   "jawab": 1,
+   "jelas": "Kondisi loop harus bisa menjadi False.",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "algo",
+   "p": 0,
+   "q": "Pada flowchart, langkah \"Masukkan nama siswa\" digambar dengan simbol...",
+   "opsi": [
+    "Oval (terminator)",
+    "Persegi panjang",
+    "Belah ketupat",
+    "Jajar genjang"
+   ],
+   "jawab": 3,
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "algo",
+   "p": 0,
+   "q": "Urutan algoritma menentukan bilangan terbesar dari dua bilangan yang benar adalah...",
+   "opsi": [
+    "Masukkan a dan b → tampilkan yang lebih besar → bandingkan a dengan b",
+    "Bandingkan a dengan b → masukkan a dan b → tampilkan yang lebih besar",
+    "Tampilkan yang lebih besar → masukkan a dan b → bandingkan",
+    "Masukkan a dan b → bandingkan a dengan b → tampilkan yang lebih besar"
+   ],
+   "jawab": 3,
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "algo",
+   "p": 0,
+   "q": "Berapa nilai yang ditampilkan oleh pseudocode berikut?",
+   "kode": "MULAI\n  hasil ← 0\n  ULANGI untuk i dari 1 sampai 3\n    hasil ← hasil + i * 3\n  TAMPILKAN hasil\nSELESAI",
+   "opsi": [
+    "18",
+    "6",
+    "9",
+    "27"
+   ],
+   "jawab": 0,
+   "jelas": "",
+   "lv": 2
+  }
+ ],
+ "C": [
+  {
+   "tipe": "pg",
+   "ind": "var",
+   "p": 1,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "17",
+    "0",
+    "15",
+    "24"
+   ],
+   "jawab": 2,
+   "jelas": "b dihitung dari nilai a saat itu; mengubah a kemudian tidak mengubah b.",
+   "kode": "a = 8\nb = a - 3\na = 3\nprint(a * b)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "var",
+   "p": 1,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "5 4",
+    "4 4",
+    "4 5",
+    "4.833333333333333 5"
+   ],
+   "jawab": 2,
+   "jelas": "// adalah pembagian bulat dan % adalah sisa bagi.",
+   "kode": "x = 29\nprint(x // 6, x % 6)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "var",
+   "p": 1,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "13",
+    "Error",
+    "49",
+    "51"
+   ],
+   "jawab": 2,
+   "jelas": "Tanda + pada dua string menggabungkan teks, bukan menjumlahkan angka.",
+   "kode": "a = \"4\"\nb = \"9\"\nprint(a + b)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "perc",
+   "p": 2,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "Beli",
+    "Error",
+    "Tunda",
+    "Beli, lalu Tunda"
+   ],
+   "jawab": 2,
+   "jelas": "Operator and menuntut kedua kondisi benar.",
+   "kode": "saldo = 5000\nharga = 8000\nif saldo >= harga and harga > 0:\n    print('Beli')\nelse:\n    print('Tunda')",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "perc",
+   "p": 2,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "sedang",
+    "rendah",
+    "tinggi",
+    "sedang, lalu rendah"
+   ],
+   "jawab": 0,
+   "jelas": "Kondisi diperiksa dari atas; berhenti pada kondisi pertama yang benar.",
+   "kode": "skor = 7\nif skor > 9:\n    print('tinggi')\nelif skor > 5:\n    print('sedang')\nelse:\n    print('rendah')",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "perc",
+   "p": 2,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "Tidak ikut",
+    "Lunasi dulu",
+    "Error",
+    "Ikut"
+   ],
+   "jawab": 3,
+   "jelas": "Telusuri if luar dulu, lalu if di dalamnya.",
+   "kode": "kelas = 9\nlunas = True\nif kelas >= 9:\n    if lunas:\n        print('Ikut')\n    else:\n        print('Lunasi dulu')\nelse:\n    print('Tidak ikut')",
+   "lv": 2
+  },
+  {
+   "tipe": "bs",
+   "ind": "perc",
+   "p": 2,
+   "q": "Tentukan benar atau salah tentang percabangan di Python.",
+   "pernyataan": [
+    {
+     "t": "Operator == dipakai untuk membandingkan dua nilai",
+     "b": true
+    },
+    {
+     "t": "Operator = dipakai untuk membandingkan dua nilai",
+     "b": false
+    },
+    {
+     "t": "Struktur if hanya dapat memeriksa angka",
+     "b": false
+    }
+   ],
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "12",
+    "20",
+    "6",
+    "3"
+   ],
+   "jawab": 0,
+   "jelas": "range(a, b) berhenti sebelum b.",
+   "kode": "total = 0\nfor i in range(1, 4):\n    total += i * 2\nprint(total)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Berapa nilai n yang ditampilkan?",
+   "opsi": [
+    "6",
+    "10",
+    "25",
+    "12"
+   ],
+   "jawab": 0,
+   "jelas": "Loop berhenti saat kondisi pertama kali bernilai False.",
+   "kode": "n = 100\nwhile n > 10:\n    n = n // 2\nprint(n)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Berapa kali perintah print dijalankan oleh program berikut?",
+   "opsi": [
+    "3",
+    "1",
+    "5",
+    "8"
+   ],
+   "jawab": 0,
+   "jelas": "Hitung nilai i: tiap nilai menghasilkan satu print.",
+   "kode": "for i in range(0, 15, 5):\n    print(i)",
+   "lv": 2
+  },
+  {
+   "tipe": "pgk",
+   "ind": "ulang",
+   "p": 3,
+   "q": "Pilih semua potongan program yang menampilkan: 5 10 15 (masing-masing satu baris).",
+   "opsi": [
+    "for i in range(5, 16, 5):\n    print(i)",
+    "for i in range(1, 4):\n    print(i * 5)",
+    "for i in range(5, 15, 5):\n    print(i)",
+    "i = 5\nwhile i <= 15:\n    print(i)\n    i += 5"
+   ],
+   "jawab": [
+    0,
+    1,
+    3
+   ],
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "fung",
+   "p": 4,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "-15",
+    "21",
+    "15",
+    "5"
+   ],
+   "jawab": 2,
+   "jelas": "Fungsi dihitung dulu, hasilnya baru dipakai dalam ekspresi.",
+   "kode": "def selisih(a, b):\n    return a - b\nprint(selisih(9, 4) * 3)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "fung",
+   "p": 4,
+   "q": "Apa yang ditampilkan program berikut?",
+   "opsi": [
+    "Error",
+    "None",
+    "Kelas 9A, lalu None",
+    "Kelas 9A, lalu Kelas 9A"
+   ],
+   "jawab": 2,
+   "jelas": "Fungsi tanpa return menghasilkan None.",
+   "kode": "def info(k):\n    print('Kelas', k)\nr = info('9A')\nprint(r)",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "fung",
+   "p": 4,
+   "q": "Kata kunci yang mengirim hasil fungsi kembali ke pemanggilnya adalah...",
+   "opsi": [
+    "def",
+    "import",
+    "return",
+    "print"
+   ],
+   "jawab": 2,
+   "jelas": "",
+   "kode": "def hitung(p, l):\n    return p * l\nprint(hitung(4, 5))",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "debug",
+   "p": 7,
+   "q": "Apa jenis kesalahan utama pada kode berikut?",
+   "kode": "nama = 'Sari\nprint(nama)",
+   "opsi": [
+    "Kesalahan sintaks (aturan penulisan)",
+    "Kesalahan logika (hasil keliru)",
+    "Kesalahan tipe data",
+    "Tidak ada kesalahan"
+   ],
+   "jawab": 0,
+   "jelas": "Kode tidak dapat dijalankan karena aturan penulisan dilanggar.",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "debug",
+   "p": 7,
+   "q": "Program seharusnya menampilkan total 15000, tetapi hasilnya 5003. Perbaikan yang tepat adalah...",
+   "kode": "harga = 5000\njumlah = 3\ntotal = harga + jumlah\nprint(total)",
+   "opsi": [
+    "total = harga * jumlah",
+    "total = harga / jumlah",
+    "total = harga ** jumlah",
+    "total = harga - jumlah"
+   ],
+   "jawab": 0,
+   "jelas": "Telusuri nilai tiap variabel dan bandingkan dengan hasil yang diharapkan.",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "debug",
+   "p": 7,
+   "q": "Program tidak pernah berhenti karena x tidak pernah tepat 5. Perbaikan yang tepat adalah...",
+   "kode": "x = 0\nwhile x != 5:\n    x += 2",
+   "opsi": [
+    "Ganti while menjadi for",
+    "Ubah x += 2 menjadi x += 3",
+    "Hapus baris x = 0",
+    "Ubah kondisi menjadi x < 5"
+   ],
+   "jawab": 3,
+   "jelas": "Kondisi loop harus bisa menjadi False.",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "algo",
+   "p": 0,
+   "q": "Pada flowchart, langkah \"Selesai\" digambar dengan simbol...",
+   "opsi": [
+    "Oval (terminator)",
+    "Persegi panjang",
+    "Belah ketupat",
+    "Jajar genjang"
+   ],
+   "jawab": 0,
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "algo",
+   "p": 0,
+   "q": "Urutan algoritma menentukan bilangan genap atau ganjil yang benar adalah...",
+   "opsi": [
+    "Masukkan n → hitung sisa n dibagi 2 → jika sisa 0 tampilkan genap, selain itu ganjil",
+    "Hitung sisa n dibagi 2 → masukkan n → jika sisa 0 tampilkan genap, selain itu ganjil",
+    "Tampilkan genap → masukkan n → hitung sisa n dibagi 2",
+    "Masukkan n → jika sisa 0 tampilkan genap → hitung sisa n dibagi 2"
+   ],
+   "jawab": 0,
+   "jelas": "",
+   "lv": 2
+  },
+  {
+   "tipe": "pg",
+   "ind": "algo",
+   "p": 0,
+   "q": "Berapa nilai yang ditampilkan oleh pseudocode berikut?",
+   "kode": "MULAI\n  x ← 10\n  JIKA x > 5 MAKA\n    x ← x - 3\n  x ← x * 2\n  TAMPILKAN x\nSELESAI",
+   "opsi": [
+    "17",
+    "14",
+    "7",
+    "20"
+   ],
+   "jawab": 1,
+   "jelas": "",
+   "lv": 2
+  }
+ ],
+ "kisi": [
+  {
+   "no": 1,
+   "indikator": "Variabel dan operator",
+   "bentuk": "pg"
+  },
+  {
+   "no": 2,
+   "indikator": "Variabel dan operator",
+   "bentuk": "pg"
+  },
+  {
+   "no": 3,
+   "indikator": "Variabel dan operator",
+   "bentuk": "pg"
+  },
+  {
+   "no": 4,
+   "indikator": "Percabangan",
+   "bentuk": "pg"
+  },
+  {
+   "no": 5,
+   "indikator": "Percabangan",
+   "bentuk": "pg"
+  },
+  {
+   "no": 6,
+   "indikator": "Percabangan",
+   "bentuk": "pg"
+  },
+  {
+   "no": 7,
+   "indikator": "Percabangan",
+   "bentuk": "bs"
+  },
+  {
+   "no": 8,
+   "indikator": "Perulangan",
+   "bentuk": "pg"
+  },
+  {
+   "no": 9,
+   "indikator": "Perulangan",
+   "bentuk": "pg"
+  },
+  {
+   "no": 10,
+   "indikator": "Perulangan",
+   "bentuk": "pg"
+  },
+  {
+   "no": 11,
+   "indikator": "Perulangan",
+   "bentuk": "pgk"
+  },
+  {
+   "no": 12,
+   "indikator": "Fungsi",
+   "bentuk": "pg"
+  },
+  {
+   "no": 13,
+   "indikator": "Fungsi",
+   "bentuk": "pg"
+  },
+  {
+   "no": 14,
+   "indikator": "Fungsi",
+   "bentuk": "pg"
+  },
+  {
+   "no": 15,
+   "indikator": "Debugging",
+   "bentuk": "pg"
+  },
+  {
+   "no": 16,
+   "indikator": "Debugging",
+   "bentuk": "pg"
+  },
+  {
+   "no": 17,
+   "indikator": "Debugging",
+   "bentuk": "pg"
+  },
+  {
+   "no": 18,
+   "indikator": "Algoritma dan flowchart",
+   "bentuk": "pg"
+  },
+  {
+   "no": 19,
+   "indikator": "Algoritma dan flowchart",
+   "bentuk": "pg"
+  },
+  {
+   "no": 20,
+   "indikator": "Algoritma dan flowchart",
+   "bentuk": "pg"
+  }
+ ],
+ "peran": {
+  "A": "Pretest",
+  "B": "Posttest",
+  "C": "Uji retensi"
+ }
+}

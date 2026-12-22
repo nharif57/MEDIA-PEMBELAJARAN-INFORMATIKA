@@ -1,5 +1,6 @@
+import {BLK_Y,INIT_Y,bindCtx} from './blocks2.js';
 // Tipe blok interaktif: tree, grafik, hitung, banding, lkpd. Dipanggil dari app.js
-let X;export const setCtx=c=>X=c;
+let X;export const setCtx=c=>{X=c;bindCtx(c)};
 const W=(t,b,k,inner)=>`<section class="blk card" data-blk="${t}" data-key="${X.esc(k||'')}" data-cfg="${X.esc(JSON.stringify(b))}"><h3>${X.esc(b.judul)}</h3>${inner}</section>`;
 export const BLK_X={
   tree:(b,k)=>W('tree',b,k,'<p class="mut">Ketuk simpul untuk melihat perannya.</p><div class="treebox"></div><button class="btn ghost sm" data-all>Tampilkan semua peran</button>'),
@@ -58,4 +59,6 @@ const INIT={
   }
 };
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-export function initBlocks(root){$$('[data-blk]',root).forEach(el=>{const f=INIT[el.dataset.blk];if(f)try{f(el,JSON.parse(el.dataset.cfg))}catch(err){console.error(err)}})}
+export function initBlocks(root){$$('[data-blk]',root).forEach(el=>{const f=INIT[el.dataset.blk]||INIT_Y[el.dataset.blk];if(f)try{f(el,JSON.parse(el.dataset.cfg))}catch(err){console.error(err)}})}
+
+Object.assign(BLK_X,BLK_Y);
