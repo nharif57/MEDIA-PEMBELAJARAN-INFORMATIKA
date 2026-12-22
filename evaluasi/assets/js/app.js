@@ -1,0 +1,176 @@
+// KELAS PAK ARIF v2 - SPA tanpa build. Konten ada di /data/*.json
+import {$,$$,esc,md,ls,shuffle,ST,GAYA,LEVEL,P,saveP,xpChip,addXP,toast,dl,kirim} from './util.js';
+import {setCtx,BLK_X,initBlocks} from './blocks.js';
+import * as Q from './soal.js';
+import {viewGuru} from './guru.js';
+const COURSES=ST.COURSES;
+const remed=(id,m)=>{const c=COURSES[id],e=Object.entries(m||{}).filter(([p])=>c.pelajaran[p]);return e.length?`<div class="card"><h3>Disarankan diulang</h3><ul>${e.map(([p,n])=>`<li><a href="#/c/${id}/l/${p}">${esc(c.pelajaran[p].judul)}</a> (${n} soal kurang tepat)</li>`).join('')}</ul></div>`:''};
+
+// ---------- tampilan & perangkat ----------
+function applyView(){
+  const v={u:'auto',tema:'gelap',z:100,...ls.get('kpa_view',{})},w=innerWidth;
+  const d=v.u==='auto'?(w<640?'hp':w<1024?'tablet':'desktop'):v.u,h=document.documentElement;
+  h.dataset.d=d;h.dataset.tema=v.tema;h.style.setProperty('--z',v.z/100);
+}
+addEventListener('resize',applyView);
+function initView(){
+  const v={u:'auto',tema:'gelap',z:100,...ls.get('kpa_view',{})},dl2=$('#dlgTampil');
+  $$('input[name=u]',dl2).forEach(i=>i.checked=i.value===v.u);$$('input[name=tema]',dl2).forEach(i=>i.checked=i.value===v.tema);$('#zoom').value=v.z;
+  dl2.addEventListener('change',()=>{ls.set('kpa_view',{u:$('input[name=u]:checked',dl2).value,tema:$('input[name=tema]:checked',dl2).value,z:+$('#zoom').value});applyView()});
+  $('#btnTampil').onclick=()=>dl2.showModal();
+  $('#btnMenu').onclick=()=>$('#side').classList.toggle('open');
+}
+
+// ---------- data ----------
+export async function loadCourse(id){const d=ls.get('kpa_draf_'+id);if(d)return d;return (await fetch(`data/${id}.json`)).json()}
+async function loadConfig(){const c=await (await fetch('data/config.json')).json(),d=ls.get('kpa_draf_config');return d?{...c,...d}:c}
+async function boot(){
+  initView();applyView();xpChip();
+  ST.CFG=await loadConfig();document.title=ST.CFG.nama+' - Informatika';
+  setCtx({esc,md,ls,P,addXP,toast,dl,kirim,get CFG(){return ST.CFG}});Object.assign(BLK,BLK_X);
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+  for(const id of ST.CFG.bab){try{COURSES[id]=await loadCourse(id)}catch{console.warn('Gagal memuat',id)}}
+  addEventListener('hashchange',route);route();
+}
+const prog=id=>{const c=COURSES[id],s=(P().selesai[id]||[]).length;return Math.round(s/Math.max(1,c.pelajaran.length)*100)};
+
+// ---------- router ----------
+function route(){
+  const [,a,id,b,n]=location.hash.split('/');$('#side').classList.remove('open');$('#main').oninput=$('#main').onchange=$('#main').onclick=null;document.onkeydown=null;
+  $('#main').focus({preventScroll:true});scrollTo(0,0);
+  if(a==='guru')return viewGuru(id);
+  if(a==='c'&&COURSES[id]){
+    if(b==='l')return viewLesson(id,+n||0);
+    if(b==='kuis')return viewKuis(id);
+    if(b==='sumatif')return viewSumatif(id);
+    if(b==='ujian')return viewUjian(id);
+    return viewCourse(id);
+  }
+  viewHome();
+}
+function side(id,active){
+  const c=COURSES[id],sel=P().selesai[id]||[];
+  $('#side').innerHTML=`<a href="#/">Beranda</a><div class="sec">${esc(c.nomor)}</div><a href="#/c/${id}" class="${active==='o'?'on':''}">Ringkasan</a>`+
+  c.pelajaran.map((l,i)=>`<a href="#/c/${id}/l/${i}" class="${active==='l'+i?'on':''} ${sel.includes(i)?'done':''}">${esc(l.judul)}</a>`).join('')+
+  `<div class="sec">Uji kemampuan</div><a href="#/c/${id}/kuis" class="${active==='k'?'on':''}">Kuis berlevel</a><a href="#/c/${id}/sumatif" class="${active==='s'?'on':''}">Latihan sumatif akhir</a><a href="#/c/${id}/ujian" class="${active==='u'?'on':''}">Ujian aman (CBT)</a>`;
+}
+const set=h=>{$('#main').innerHTML=h};
+
+// ---------- beranda ----------
+function viewHome(){
+  $('#side').innerHTML='';const p=P(),CFG=ST.CFG;
+  set(`<section class="hero"><div><h1>Belajar Informatika dengan caramu sendiri</h1>
+  <p class="mut">${esc(CFG.guru)} · ${esc(CFG.sekolah)}. Pilih gaya belajar dan levelmu, lalu pilih bab. Materi akan menyesuaikan. Tanpa akun, langsung belajar.</p></div>
+  <img src="assets/img/logo.jpg" alt="Logo ${esc(CFG.nama)}" width="1000" height="747"></section>
+  <section class="card"><h2>Profil belajarku</h2>
+   <div class="grid"><div><label class="f" for="pn">Nama</label><input type="text" id="pn" value="${esc(p.nama)}" autocomplete="name"></div>
+   <div><label class="f" for="pk">Kelas / no. absen</label><input type="text" id="pk" value="${esc(p.kelas)}"></div></div>
+   <label class="f">Gaya belajar utamaku</label><div class="pick">${Object.entries(GAYA).map(([k,v])=>`<label><input type="radio" name="g" value="${k}" ${p.gaya===k?'checked':''}> ${v}</label>`).join('')}</div>
+   <label class="f">Levelku saat ini</label><div class="pick">${Object.entries(LEVEL).map(([k,v])=>`<label><input type="radio" name="l" value="${k}" ${p.level==k?'checked':''}> ${v}</label>`).join('')}</div>
+   <p class="mut">Boleh diubah kapan saja. Tersimpan di perangkat ini.</p>
+   ${p.badge.length?`<p><strong>Lencana:</strong> ${p.badge.map(esc).join(', ')}</p>`:''}</section>
+  <h2>Pilih bab</h2><div class="grid">${CFG.bab.filter(i=>COURSES[i]).map(i=>{const c=COURSES[i];return `<a class="card bab" style="--c:${esc(c.warna||'#00C2FF')}" href="#/c/${i}"><h3>${esc(c.nomor)}: ${esc(c.judul)}</h3><p class="mut">${esc(c.ringkas)}</p><div class="bar"><i style="width:${prog(i)}%"></i></div><small>${prog(i)}% selesai</small></a>`}).join('')}</div>
+  <p class="mut" style="margin-top:1.5rem">Versi lengkap sebelumnya: <a href="/bab1">Bab 1 (lama)</a> · <a href="/bab2">Bab 2 (lama)</a></p>`);
+  const sv=()=>{const q=P();q.nama=$('#pn').value;q.kelas=$('#pk').value;q.gaya=$('input[name=g]:checked').value;q.level=+$('input[name=l]:checked').value;saveP(q)};
+  $('#main').oninput=sv;$('#main').onchange=sv;
+}
+
+// ---------- bab ----------
+function viewCourse(id){
+  const c=COURSES[id];side(id,'o');
+  set(`<h1>${esc(c.nomor)}: ${esc(c.judul)}</h1><p class="prose mut">${esc(c.ringkas)}</p>
+  <div class="card"><h2>Tujuan pembelajaran</h2><ul>${(c.tujuan||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+  <div class="grid">${c.pelajaran.map((l,i)=>`<a class="card bab" style="--c:${esc(c.warna||'#00C2FF')}" href="#/c/${id}/l/${i}"><h3>${esc(l.judul)}</h3><small class="mut">${l.menit||10} menit</small></a>`).join('')}</div>
+  <div class="nav2"><a class="btn" href="#/c/${id}/kuis">Kuis berlevel</a><a class="btn ghost" href="#/c/${id}/sumatif">Latihan sumatif (${(c.sumatif||[]).length} soal)</a><a class="btn ghost" href="#/c/${id}/ujian">Ujian aman</a></div>`);
+}
+
+// ---------- pelajaran (diferensiasi) ----------
+const BLK={
+  teks:b=>`<section class="blk card"><h3>${esc(b.judul)}</h3><div class="prose">${md(b.isi)}</div><button class="btn ghost sm" data-baca="${esc(b.isi)}">Dengarkan</button></section>`,
+  callout:b=>`<section class="blk card callout"><h3>${esc(b.judul)}</h3><div class="prose">${md(b.isi)}</div></section>`,
+  video:b=>`<section class="blk"><h3>${esc(b.judul)}</h3><div class="video">${b.yt?`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.yt)}" title="${esc(b.judul)}" allowfullscreen loading="lazy"></iframe>`:'<span class="mut">Video belum ditambahkan guru.</span>'}</div></section>`,
+  urut:b=>`<section class="blk card urut" data-s="${esc(JSON.stringify(b.langkah))}"><h3>${esc(b.judul)}</h3><p class="mut">Ketuk langkah sesuai urutan yang benar.</p><div class="opts pool"></div><ol class="steps ans"></ol><div class="msg" hidden></div><button class="btn sm chk">Periksa</button> <button class="btn ghost sm rst">Ulangi</button></section>`
+};
+function viewLesson(id,n){
+  const c=COURSES[id],l=c.pelajaran[n];if(!l)return viewCourse(id);side(id,'l'+n);const p=P();
+  const blok=(l.blok||[]).map((b,i)=>({b,i,w:(b.gaya||[]).includes(p.gaya)?0:1})).filter(x=>!x.b.level||!x.b.level.length||x.b.level.includes(+p.level)).sort((x,y)=>x.w-y.w||x.i-y.i);
+  set(`<p class="mut">${esc(c.nomor)} · gaya: ${GAYA[p.gaya].split(' ')[0]} · level: ${LEVEL[p.level].split(' ')[0]} (ubah di Beranda)</p><h1>${esc(l.judul)}</h1>${blok.map(x=>(BLK[x.b.t]||(()=>''))(x.b,`${id}.${n}.${x.i}`)).join('')}
+  <div class="nav2">${n>0?`<a class="btn ghost" href="#/c/${id}/l/${n-1}">Sebelumnya</a>`:'<span></span>'}<button class="btn ok" id="fin">Tandai selesai (+20 XP)</button>${n<c.pelajaran.length-1?`<a class="btn" href="#/c/${id}/l/${n+1}">Berikutnya</a>`:`<a class="btn" href="#/c/${id}/kuis">Ke kuis</a>`}</div>`);
+  $$('[data-baca]').forEach(b=>b.onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(b.dataset.baca.replace(/\*\*/g,''));u.lang='id-ID';speechSynthesis.speak(u)});
+  $$('.urut').forEach(initUrut);initBlocks($('#main'));
+  $('#fin').onclick=()=>{const q=P();q.selesai[id]=q.selesai[id]||[];if(!q.selesai[id].includes(n)){q.selesai[id].push(n);q.xp+=20;if(q.selesai[id].length===c.pelajaran.length&&!q.badge.includes('Tuntas '+c.nomor))q.badge.push('Tuntas '+c.nomor)}saveP(q);toast('Tersimpan');side(id,'l'+n)};
+  document.onkeydown=e=>{if(document.documentElement.dataset.d!=='proyektor'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&n<c.pelajaran.length-1)location.hash=`#/c/${id}/l/${n+1}`;if(e.key==='ArrowLeft'&&n>0)location.hash=`#/c/${id}/l/${n-1}`};
+}
+function initUrut(el){
+  const real=JSON.parse(el.dataset.s);let pool=shuffle(real.map((t,i)=>({t,i}))),ans=[];
+  const draw=()=>{$('.pool',el).innerHTML=pool.map(x=>`<button class="opt" data-i="${x.i}">${esc(x.t)}</button>`).join('');$('.ans',el).innerHTML=ans.map(x=>`<li>${esc(x.t)}</li>`).join('')};
+  el.onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const x=pool.find(o=>o.i===+b.dataset.i);pool=pool.filter(o=>o!==x);ans.push(x);draw()};
+  $('.rst',el).onclick=()=>{pool=shuffle(real.map((t,i)=>({t,i})));ans=[];$('.msg',el).hidden=true;draw()};
+  $('.chk',el).onclick=()=>{const m=$('.msg',el),ok=ans.length===real.length&&ans.every((x,k)=>x.i===k);m.hidden=false;m.className='msg '+(ok?'ok':'no');m.textContent=ok?'Urutan benar. Bagus!':'Belum tepat. Coba ulangi dan pikirkan langkah mana yang harus lebih dulu.';if(ok)addXP(10)};
+  draw();
+}
+
+// ---------- kuis berlevel (latihan, semua bentuk soal) ----------
+function viewKuis(id){
+  const c=COURSES[id];side(id,'k');const bank=c.soal||[],LV=[...new Set(bank.map(s=>s.lv||1))].sort();
+  if(!bank.length)return set('<h1>Kuis berlevel</h1><p class="mut">Guru belum menambahkan soal.</p>');
+  let S;
+  const draw=lv=>shuffle(bank.map((s,k)=>({s,k})).filter(x=>(x.s.lv||1)===lv)).slice(0,3).map(x=>Q.prep(x.s,x.k));
+  const head=()=>`<div class="stat"><span>Level ${S.li+1} dari ${LV.length}</span><span class="heart">${'♥'.repeat(S.hearts)||'habis'}</span><span>+${S.xp} XP</span></div>`;
+  const start=()=>{S={li:0,hearts:3,xp:0,i:0,ok:0,miss:{}};S.q=draw(LV[0]);ask()};
+  function ask(){const q=S.q[S.i];set(`<h1>Kuis berlevel</h1>${head()}<div class="card"><p><strong>Soal ${S.i+1} dari ${S.q.length}</strong> · ${Q.TIPE[q.t]}</p><div id="qa">${Q.html(q,'k')}</div><div id="fb"></div><button class="btn" id="chk" disabled>Periksa</button></div>`);
+    const root=$('#qa');Q.bind(root,q,()=>$('#chk').disabled=!Q.answered(q));
+    $('#chk').onclick=()=>{const s=Q.score(q),ok=s>=.6;Q.lock(root);S.xp+=Math.round(10*(S.li+1)*s);if(ok)S.ok++;else{S.hearts--;if(q.p!==undefined)S.miss[q.p]=(S.miss[q.p]||0)+1}
+      $('#fb').innerHTML=`<div class="msg ${ok?'ok':'no'}">${ok?(s>=.99?'Benar.':'Sebagian benar.'):'Kurang tepat.'} ${Q.kunci(q)} ${esc(q.jelas||'')}</div>`;$('#chk').outerHTML='<button class="btn" id="nx">Lanjut</button>';$('#nx').onclick=next}}
+  function next(){S.i++;if(S.hearts<=0)return end(false);if(S.i<S.q.length)return ask();
+    if(S.ok>=2){addXP(S.xp);S.xp=0;if(S.li>=LV.length-1){addXP(50,'Master '+c.nomor);return end(true)}S.li++;S.q=draw(LV[S.li]);S.i=0;S.ok=0;toast('Naik ke level '+(S.li+1));ask()}
+    else{S.q=draw(LV[S.li]);S.i=0;S.ok=0;toast('Ulangi level ini');ask()}}
+  function end(win){addXP(S.xp);set(`<h1>${win?'Semua level selesai':'Nyawa habis'}</h1><div class="card"><p>${win?'Kamu menyelesaikan semua level dan mendapat lencana Master.':'Tidak apa-apa. Baca ulang materi lalu coba lagi.'}</p><button class="btn" id="ag">Main lagi</button> <a class="btn ghost" href="#/c/${id}/l/0">Buka materi</a></div>${remed(id,S.miss)}`);$('#ag').onclick=start}
+  set(`<h1>Kuis berlevel</h1><div class="card"><p class="prose">Mulai dari level 1. Skor minimal 2 dari 3 soal untuk naik level. Kamu punya 3 nyawa. Ada lima bentuk soal: pilihan ganda, pilihan ganda kompleks, benar-salah, menjodohkan, dan esai. Setiap jawaban memberi penjelasan.</p><button class="btn" id="go">Mulai</button></div>`);$('#go').onclick=start;
+}
+
+// ---------- sumatif: latihan & ujian aman ----------
+function viewSumatif(id){
+  const c=COURSES[id];side(id,'s');const n=(c.sumatif||[]).length,m=c.ujian?.menit||60,p=P();
+  set(`<h1>Latihan sumatif akhir</h1><div class="card prose"><p>${n} soal campuran sesuai ${esc(c.nomor)}. Waktu ${m} menit. Ini latihan: setelah selesai kamu melihat skor, kunci jawaban, pembahasan, dan pelajaran yang perlu diulang. Tidak perlu kode ujian.</p>${n?'<button class="btn" id="go">Mulai latihan</button>':'<p class="mut">Guru belum menambahkan soal sumatif.</p>'}</div>`);
+  if(n)$('#go').onclick=()=>runSet(id,{aman:false,nama:p.nama||'Latihan',kelas:p.kelas||'-',menit:m});
+}
+function viewUjian(id){
+  const c=COURSES[id];side(id,'u');const p=P(),u=c.ujian||{token:'',menit:60},n=(c.sumatif||[]).length;
+  set(`<h1>Ujian aman</h1><div class="card prose"><p>${n} soal sumatif, diacak, tanpa kunci jawaban. Layar penuh akan dibuka. Berpindah tab atau keluar layar penuh dicatat, dan pada pelanggaran ketiga ujian dikumpulkan otomatis. Waktu: ${u.menit} menit.</p>
+  <label class="f" for="en">Nama lengkap</label><input type="text" id="en" value="${esc(p.nama)}"><label class="f" for="ek">Kelas / no. absen</label><input type="text" id="ek" value="${esc(p.kelas)}"><label class="f" for="et">Kode ujian dari guru</label><input type="text" id="et" autocomplete="off"><p id="er" class="msg no" hidden></p><button class="btn" id="go" ${n?'':'disabled'}>Mulai ujian</button></div>`);
+  $('#go').onclick=()=>{const nm=$('#en').value.trim(),k=$('#ek').value.trim(),t=$('#et').value.trim(),er=$('#er');
+    const bad=!nm||!k?'Isi nama dan kelas.':t.toLowerCase()!==String(u.token).toLowerCase()?'Kode ujian salah.':'';if(bad){er.hidden=false;er.textContent=bad;return}
+    if(ls.get('kpa_hasil',[]).some(h=>h.bab===id&&h.mode==='ujian'&&h.nama.toLowerCase()===nm.toLowerCase()&&h.kelas===k)){er.hidden=false;er.textContent='Ujian ini sudah kamu kerjakan di perangkat ini. Minta guru untuk membukanya.';return}
+    runSet(id,{aman:true,nama:nm,kelas:k,menit:u.menit||60})};
+}
+function runSet(id,o){
+  const c=COURSES[id],T=shuffle((c.sumatif||[]).map((s,k)=>({s,k}))).map(x=>Q.prep(x.s,x.k));let i=0,viol=0,left=o.menit*60,done=false,timer;const t0=Date.now();
+  const root=document.documentElement;
+  const block=e=>{if(!done)e.preventDefault()},keyb=e=>{if(!done&&((e.ctrlKey||e.metaKey)&&/[cvxpsu]/i.test(e.key)||e.key==='F12'||e.key==='PrintScreen'))e.preventDefault()};
+  const flag=why=>{if(done)return;viol++;toast(`Pelanggaran ${viol}/3: ${why}`);if(viol>=3)finish()};
+  const onVis=()=>document.hidden&&flag('meninggalkan tab'),onFs=()=>!document.fullscreenElement&&flag('keluar layar penuh'),onBlur=()=>flag('jendela tidak aktif');
+  const evs=['copy','cut','paste','contextmenu','dragstart'];
+  if(o.aman){try{root.requestFullscreen?.()}catch{}evs.forEach(e=>document.addEventListener(e,block));document.addEventListener('keydown',keyb);document.addEventListener('visibilitychange',onVis);document.addEventListener('fullscreenchange',onFs);addEventListener('blur',onBlur)}
+  const warn=e=>{if(!done){e.preventDefault();e.returnValue=''}};addEventListener('beforeunload',warn);
+  const bye=()=>{evs.forEach(e=>document.removeEventListener(e,block));document.removeEventListener('keydown',keyb);document.removeEventListener('visibilitychange',onVis);document.removeEventListener('fullscreenchange',onFs);removeEventListener('blur',onBlur);removeEventListener('beforeunload',warn);clearInterval(timer);if(document.fullscreenElement)document.exitFullscreen?.()};
+  const tick=()=>{const t=$('#tm');if(t)t.textContent=`Sisa ${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+  function draw(){const q=T[i];set(`<div class="${o.aman?'exam':''}"><div class="stat"><span>Soal ${i+1}/${T.length} · ${Q.TIPE[q.t]}</span><span id="tm"></span>${o.aman?`<span>Pelanggaran: ${viol}/3</span>`:''}</div>
+   <div class="card" id="qa">${Q.html(q,'e'+i)}</div>
+   <div class="qgrid">${T.map((x,k)=>`<button data-g="${k}" class="${Q.answered(x)?'a':''} ${k===i?'cur':''}" aria-label="Soal ${k+1}">${k+1}</button>`).join('')}</div>
+   <div class="nav2"><button class="btn ghost" id="pv" ${i?'':'disabled'}>Sebelumnya</button><button class="btn bad" id="sb">Kumpulkan</button><button class="btn" id="nx" ${i<T.length-1?'':'disabled'}>Berikutnya</button></div></div>`);tick();
+   Q.bind($('#qa'),q,()=>$(`[data-g="${i}"]`).classList.toggle('a',Q.answered(q)));
+   $$('[data-g]').forEach(b=>b.onclick=()=>{i=+b.dataset.g;draw()});$('#pv').onclick=()=>{i--;draw()};$('#nx').onclick=()=>{i++;draw()};
+   $('#sb').onclick=()=>{const miss=T.filter(x=>!Q.answered(x)).length;if(confirm(miss?`${miss} soal belum dijawab. Kumpulkan sekarang?`:'Kumpulkan jawaban?'))finish()}}
+  timer=setInterval(()=>{left--;tick();if(left<=0)finish()},1000);
+  function finish(){if(done)return;done=true;bye();
+    const sc=T.map(Q.score),sum=sc.reduce((a,b)=>a+b,0),skor=Math.round(sum/T.length*100),miss={};
+    T.forEach((q,k)=>{if(sc[k]<.6&&q.p!==undefined)miss[q.p]=(miss[q.p]||0)+1});
+    const h={waktu:new Date().toISOString(),nama:o.nama,kelas:o.kelas,bab:id,mode:o.aman?'ujian':'sumatif-latihan',skor,benar:Math.round(sum*10)/10,total:T.length,pelanggaran:viol,menit:Math.round((Date.now()-t0)/60000),detail:T.map((q,k)=>({k:q.k,s:Math.round(sc[k]*100)/100})),esai:T.filter(q=>q.t==='esai'&&q.a.trim()).map(q=>({q:q.q,a:q.a}))};
+    const all=ls.get('kpa_hasil',[]);all.push(h);ls.set('kpa_hasil',all);if(o.aman||ST.CFG.kirimLatihan)kirim(h);addXP(Math.round(skor/2));
+    const rev=o.aman?'':`<h2>Pembahasan</h2>`+T.map((q,k)=>`<div class="card"><p><strong>${k+1}. ${Q.TIPE[q.t]}</strong> · <span class="${sc[k]>=.99?'ok':sc[k]>=.6?'warn':'bad'}t">${sc[k]>=.99?'Benar':sc[k]>=.6?'Sebagian benar':'Kurang tepat'}</span></p><p>${esc(q.q)}</p><div class="msg">${Q.kunci(q)} ${esc(q.jelas||'')}</div></div>`).join('');
+    set(`<h1>${o.aman?'Ujian dikumpulkan':'Latihan selesai'}</h1><div class="card"><h2>Skor: ${skor}</h2><p>Nilai ${h.benar} dari ${T.length} poin.${o.aman?` Pelanggaran tercatat: ${viol}. Esai dinilai sementara dari kata kunci dan akan diperiksa guru.`:''}</p><a class="btn" href="#/c/${id}">Kembali ke bab</a></div>${remed(id,miss)}${rev}`)}
+  draw();
+}
+
+boot();

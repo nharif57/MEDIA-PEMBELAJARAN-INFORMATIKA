@@ -1,0 +1,1173 @@
+{
+ "id": "bab2",
+ "nomor": "Bab 2",
+ "warna": "#0A84FF",
+ "judul": "Berpikir Komputasional dalam Algoritma dan Pemrograman",
+ "ringkas": "Menyusun algoritma dan flowchart, memakai variabel, percabangan, perulangan, fungsi, dan library, dari Scratch ke Python.",
+ "tujuan": [
+  "Menganalisis, merancang, mengimplementasi, dan menguji program menggunakan bahasa pemrograman visual",
+  "Mengenal bahasa pemrograman tekstual (Python dan C) melalui transisi dari Scratch dan Blockly",
+  "Mengevaluasi efektivitas pseudocode atau flowchart sebagai solusi masalah"
+ ],
+ "ujian": {
+  "token": "KPA-B2",
+  "menit": 60
+ },
+ "pelajaran": [
+  {
+   "judul": "Algoritma, Pseudocode, dan Flowchart",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "video",
+     "judul": "Video pengantar algoritma",
+     "yt": "",
+     "gaya": [
+      "visual",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Algoritma",
+     "isi": "Algoritma adalah urutan langkah yang **jelas, berurutan, dan berhingga** untuk menyelesaikan masalah. Algoritma ditulis sebagai **pseudocode** (mirip bahasa pemrograman tetapi tidak terikat sintaks) atau digambar sebagai **flowchart**.",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Simbol flowchart",
+     "isi": "**Oval (terminator)**: awal dan akhir.\n**Jajar genjang**: input dan output data.\n**Persegi panjang**: proses.\n**Belah ketupat**: keputusan (ya atau tidak).\n**Panah**: arah alur.",
+     "gaya": [
+      "visual",
+      "baca"
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Susun algoritma membuat teh",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Mulai",
+      "Panaskan air",
+      "Masukkan teh ke gelas",
+      "Tuang air panas",
+      "Selesai"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Evaluasi algoritma",
+     "isi": "Tukar flowchart dengan temanmu. Apakah semua langkahnya jelas dan ada akhirnya? Catat satu perbaikan.",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Variabel, Tipe Data, dan Operator",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Variabel dan tipe data",
+     "isi": "**Variabel** adalah tempat menyimpan data yang nilainya dapat berubah. Tipe data dasar: **integer** (bilangan bulat, 25), **float** (desimal, 3.5), **string** (teks, \"Halo\"), dan **boolean** (True atau False).\n\nDi Python, tanda **=** memberi nilai ke variabel: umur = 15.",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Operator",
+     "isi": "Aritmetika: + - * / dan **%** (sisa bagi, 17 % 5 = 2). Perbandingan: == (sama dengan), != (tidak sama), >, <, >=, <=. Urutan operasi sama seperti matematika, sehingga 7 + 3 * 2 = 13.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "hitung",
+     "judul": "Simulasi blok Scratch: persamaan linier",
+     "gaya": [
+      "kinestetik",
+      "visual"
+     ],
+     "kode": "define hitung (k1) (k2) (k3)\nset [x] to (k3 + k2) / k1",
+     "rumus": "(k3 + k2) / k1",
+     "hasil": "Nilai x",
+     "vars": [
+      {
+       "k": "k1",
+       "v": 4
+      },
+      {
+       "k": "k2",
+       "v": 5
+      },
+      {
+       "k": "k3",
+       "v": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Percabangan (If-Else)",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Memilih jalur dengan kondisi",
+     "isi": "Percabangan menjalankan perintah tertentu jika kondisi terpenuhi.\n\nif nilai >= 75:\n    print(\"Tuntas\")\nelse:\n    print(\"Remedial\")\n\nUntuk lebih dari dua pilihan, tambahkan **elif**. Bagian **else** dijalankan jika semua kondisi sebelumnya False.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Pikirkan",
+     "isi": "Tulis pseudocode untuk menentukan predikat A (90 ke atas), B (75-89), dan C (di bawah 75).",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Perulangan (Loop)",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Mengulang dengan efisien",
+     "isi": "**for** mengulang sejumlah kali yang diketahui: for i in range(3): print(i) menampilkan 0, 1, 2.\n\n**while** mengulang selama kondisi True. Pastikan ada perintah yang membuat kondisi akhirnya False, jika tidak program terjebak dalam **infinite loop**.",
+     "gaya": [
+      "baca"
+     ]
+    },
+    {
+     "t": "urut",
+     "judul": "Susun alur perulangan while",
+     "gaya": [
+      "kinestetik"
+     ],
+     "langkah": [
+      "Beri nilai awal pada variabel penghitung",
+      "Periksa kondisi",
+      "Jalankan perintah di dalam loop",
+      "Ubah nilai penghitung",
+      "Kembali memeriksa kondisi"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Tantangan",
+     "isi": "Rancang loop yang menjumlahkan bilangan 1 sampai 10. Berapa hasil akhirnya?",
+     "gaya": [
+      "kinestetik"
+     ],
+     "level": [
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Fungsi, Modularisasi, dan Library",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Modularisasi",
+     "isi": "**Modularisasi** memecah program besar menjadi modul-modul kecil yang dapat dipakai ulang. Ada dua jenis modul: **procedure** (menjalankan perintah tanpa mengembalikan nilai) dan **function** (mengembalikan nilai dengan **return**).\n\nDi Python: def hitungLuas(p, l): return p * l",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "teks",
+     "judul": "Library",
+     "isi": "**Library (pustaka)** adalah kumpulan modul siap pakai. Keunggulannya: **reusability** (memakai kode teruji), **abstraction** (menyembunyikan detail rumit), dan **efficiency** (menghemat waktu).",
+     "gaya": [
+      "baca",
+      "auditori"
+     ]
+    },
+    {
+     "t": "callout",
+     "judul": "Cek pemahaman",
+     "isi": "Sebutkan satu bagian programmu yang dipakai berkali-kali dan bisa dijadikan fungsi.",
+     "gaya": [
+      "kinestetik"
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "Visual (Scratch) ke Tekstual (Python)",
+   "menit": 15,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Dua cara menulis program",
+     "isi": "Pemrograman **visual blok** (Scratch, Blockly) memakai seret-lepas sehingga mudah bagi pemula. Pemrograman **tekstual** (Python, C) memakai sintaks teks sehingga memberi kontrol penuh. Alur berpikirnya sama; hanya cara menulisnya berbeda.",
+     "gaya": [
+      "baca",
+      "visual"
+     ]
+    },
+    {
+     "t": "banding",
+     "judul": "Visual vs tekstual",
+     "gaya": [
+      "visual"
+     ],
+     "kiri": {
+      "judul": "Visual (Scratch)",
+      "kode": "when flag clicked\nsay Hallo, Informatika!"
+     },
+     "kanan": {
+      "judul": "Tekstual (Python)",
+      "kode": "print(\"Hallo, Informatika!\")"
+     }
+    }
+   ]
+  },
+  {
+   "judul": "Proyek STEM: Kalkulator dan Pengecek Nilai",
+   "menit": 40,
+   "blok": [
+    {
+     "t": "teks",
+     "judul": "Tantangan proyek",
+     "isi": "**Science**: rumus dan satuan. **Technology**: Scratch atau Python. **Engineering**: merancang algoritma dan menguji. **Math**: ekspresi dan persentase.\n\nBuat program kecil yang menghitung luas dan keliling bangun datar, atau menentukan ketuntasan nilai. Rancang flowchart dahulu, buat programnya, lalu ujilah dengan tiga data berbeda.",
+     "gaya": [
+      "baca",
+      "kinestetik"
+     ]
+    },
+    {
+     "t": "lkpd",
+     "judul": "LKPD Proyek STEM",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "esai",
+       "q": "Masalah yang ingin dipecahkan programmu dan siapa penggunanya."
+      },
+      {
+       "tipe": "esai",
+       "q": "Tulis pseudocode atau uraikan flowchart rancanganmu."
+      },
+      {
+       "tipe": "esai",
+       "q": "Hasil uji dengan tiga data berbeda dan apakah sesuai harapan."
+      },
+      {
+       "tipe": "esai",
+       "q": "Perbaikan yang kamu lakukan setelah menguji (debugging)."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "judul": "LKPD Debugging dan Refleksi",
+   "menit": 20,
+   "blok": [
+    {
+     "t": "lkpd",
+     "judul": "LKPD Digital: temukan bug",
+     "gaya": [
+      "kinestetik",
+      "baca"
+     ],
+     "item": [
+      {
+       "tipe": "isian",
+       "q": "Kasus 1: modul hitungLuas tidak mengembalikan nilai. Apa baris yang kurang?",
+       "kode": "def hitungLuas(p, l):\n    luas = p * l\n    # tambahkan baris di sini",
+       "ph": "Ketik: return luas",
+       "kunci": [
+        "return luas"
+       ],
+       "benar": "Luar biasa! Modul sudah mengembalikan nilai dengan return.",
+       "salah": "Belum tepat. Fungsi perlu mengembalikan nilai variabel luas."
+      },
+      {
+       "tipe": "isian",
+       "q": "Kasus 2: kata kunci apa yang hilang saat mendefinisikan fungsi di Python?",
+       "kode": "_____ sapaan(nama):\n    print(\"Halo \" + nama)",
+       "ph": "Ketik: def",
+       "kunci": [
+        "def"
+       ],
+       "benar": "Tepat! def dipakai untuk mendefinisikan fungsi di Python."
+      },
+      {
+       "tipe": "isian",
+       "q": "Kasus 3: operator apa yang tepat untuk memeriksa kesamaan nilai?",
+       "kode": "if nilai _ 75:\n    print(\"Pas KKM\")",
+       "ph": "Ketik dua karakter",
+       "kunci": [
+        "==",
+        "= ="
+       ],
+       "benar": "Benar. == dipakai untuk membandingkan, sedangkan = untuk memberi nilai.",
+       "salah": "Ingat: = memberi nilai, sedangkan perbandingan memakai dua tanda."
+      },
+      {
+       "tipe": "skala",
+       "q": "Seberapa percaya diri kamu menulis fungsi sendiri?"
+      },
+      {
+       "tipe": "esai",
+       "q": "Refleksi: kapan fungsi membuat programmu lebih rapi?"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "soal": [
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Simbol flowchart untuk percabangan atau keputusan adalah...",
+   "opsi": [
+    "Persegi Panjang",
+    "Belah Ketupat",
+    "Lingkaran",
+    "Jajar Genjang"
+   ],
+   "jawab": 1,
+   "jelas": "Belah ketupat menandai keputusan ya atau tidak."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Urutan langkah yang jelas untuk menyelesaikan masalah disebut...",
+   "opsi": [
+    "Variabel",
+    "Algoritma",
+    "Fungsi",
+    "Konstanta"
+   ],
+   "jawab": 1,
+   "jelas": "Itu definisi algoritma."
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 0,
+   "q": "Pasangkan simbol flowchart dengan fungsinya.",
+   "pasangan": [
+    {
+     "l": "Oval (terminator)",
+     "r": "Awal dan akhir"
+    },
+    {
+     "l": "Persegi panjang",
+     "r": "Proses"
+    },
+    {
+     "l": "Belah ketupat",
+     "r": "Keputusan"
+    },
+    {
+     "l": "Jajar genjang",
+     "r": "Input atau output"
+    }
+   ],
+   "jelas": "Hafalkan empat simbol dasar ini."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 4,
+   "q": "Kata kunci definisi fungsi di Python adalah...",
+   "opsi": [
+    "def",
+    "function",
+    "fun",
+    "define"
+   ],
+   "jawab": 0,
+   "jelas": "Python memakai def."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Struktur yang mengulang langkah selama syarat terpenuhi adalah...",
+   "opsi": [
+    "Percabangan",
+    "Perulangan",
+    "Variabel",
+    "Komentar"
+   ],
+   "jawab": 1,
+   "jelas": "Perulangan (loop) mengulang langkah."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 1,
+   "q": "Pilih semua tipe data dasar.",
+   "opsi": [
+    "Integer",
+    "String",
+    "Float",
+    "Loop"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Loop adalah struktur kendali, bukan tipe data."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 2,
+   "q": "Tentukan benar atau salah tentang percabangan.",
+   "pernyataan": [
+    {
+     "t": "Percabangan memilih jalur berdasarkan kondisi",
+     "b": true
+    },
+    {
+     "t": "Bagian else dijalankan jika kondisi if bernilai False",
+     "b": true
+    },
+    {
+     "t": "Percabangan tidak dapat memiliki lebih dari dua pilihan",
+     "b": false
+    }
+   ],
+   "jelas": "Gunakan elif untuk banyak pilihan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 4,
+   "q": "Apa nama modul yang mengembalikan nilai menggunakan return?",
+   "opsi": [
+    "Procedure",
+    "Function",
+    "Variable",
+    "Loop"
+   ],
+   "jawab": 1,
+   "jelas": "Function mengembalikan nilai ke pemanggilnya."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 2,
+   "q": "Pada algoritma jika nilai >= 75 maka Tuntas, selain itu Remedial, struktur yang dipakai adalah...",
+   "opsi": [
+    "Perulangan",
+    "Percabangan if-else",
+    "Fungsi rekursif",
+    "Array"
+   ],
+   "jawab": 1,
+   "jelas": "Ada dua jalur berdasarkan kondisi."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 3,
+   "p": 4,
+   "q": "Pilih semua keunggulan memakai library.",
+   "opsi": [
+    "Reusability",
+    "Abstraction",
+    "Efficiency",
+    "Selalu membuat program lebih lambat"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Library justru menghemat waktu."
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 4,
+   "q": "Jelaskan perbedaan procedure dan function beserta contohnya.",
+   "kata": [
+    "nilai",
+    "return",
+    "procedure",
+    "function"
+   ],
+   "kunci": "Procedure menjalankan perintah tanpa nilai balik; function mengembalikan nilai dengan return.",
+   "jelas": ""
+  }
+ ],
+ "sumatif": [
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Urutan langkah yang jelas, berurutan, dan berhingga untuk menyelesaikan masalah disebut...",
+   "opsi": [
+    "Variabel",
+    "Algoritma",
+    "Library",
+    "Konstanta"
+   ],
+   "jawab": 1,
+   "jelas": "Itu definisi algoritma."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 0,
+   "q": "Pseudocode adalah...",
+   "opsi": [
+    "Kode mesin",
+    "Tulisan langkah algoritma yang mirip bahasa pemrograman tanpa terikat sintaks",
+    "Diagram gambar alur",
+    "Nama lain compiler"
+   ],
+   "jawab": 1,
+   "jelas": "Pseudocode menulis algoritma secara bebas namun terstruktur."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Simbol belah ketupat pada flowchart menunjukkan...",
+   "opsi": [
+    "Proses",
+    "Awal atau akhir",
+    "Keputusan",
+    "Input"
+   ],
+   "jawab": 2,
+   "jelas": "Belah ketupat untuk keputusan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Simbol oval (terminator) pada flowchart menunjukkan...",
+   "opsi": [
+    "Keputusan",
+    "Awal atau akhir",
+    "Output saja",
+    "Perulangan"
+   ],
+   "jawab": 1,
+   "jelas": "Oval menandai mulai dan selesai."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 0,
+   "q": "Simbol jajar genjang pada flowchart digunakan untuk...",
+   "opsi": [
+    "Input dan output",
+    "Proses hitung",
+    "Keputusan",
+    "Penghubung halaman"
+   ],
+   "jawab": 0,
+   "jelas": "Jajar genjang: masukan dan keluaran data."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 0,
+   "q": "Salah satu ciri algoritma yang baik adalah...",
+   "opsi": [
+    "Langkahnya tak pernah berakhir",
+    "Memiliki akhir (berhingga)",
+    "Hanya boleh ditulis dengan Python",
+    "Tidak perlu urut"
+   ],
+   "jawab": 1,
+   "jelas": "Algoritma harus berakhir."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Tempat menyimpan data yang nilainya dapat berubah disebut...",
+   "opsi": [
+    "Variabel",
+    "Konstanta",
+    "Komentar",
+    "Library"
+   ],
+   "jawab": 0,
+   "jelas": "Itu variabel."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Tipe data yang tepat untuk nilai 3.14 adalah...",
+   "opsi": [
+    "Integer",
+    "Float",
+    "String",
+    "Boolean"
+   ],
+   "jawab": 1,
+   "jelas": "Bilangan desimal bertipe float."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 1,
+   "q": "Tipe data yang tepat untuk \"Informatika\" adalah...",
+   "opsi": [
+    "Integer",
+    "Float",
+    "String",
+    "Boolean"
+   ],
+   "jawab": 2,
+   "jelas": "Teks bertipe string."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 1,
+   "q": "Hasil dari 17 % 5 adalah...",
+   "opsi": [
+    "3",
+    "2",
+    "3.4",
+    "5"
+   ],
+   "jawab": 1,
+   "jelas": "Operator % menghasilkan sisa bagi: 17 = 3 x 5 + 2."
+  },
+  {
+   "tipe": "pg",
+   "lv": 3,
+   "p": 1,
+   "q": "Hasil dari 7 + 3 * 2 adalah...",
+   "opsi": [
+    "20",
+    "13",
+    "16",
+    "10"
+   ],
+   "jawab": 1,
+   "jelas": "Perkalian dikerjakan lebih dulu: 7 + 6 = 13."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 2,
+   "q": "Struktur yang memilih jalur berdasarkan kondisi disebut...",
+   "opsi": [
+    "Perulangan",
+    "Percabangan",
+    "Fungsi",
+    "Variabel"
+   ],
+   "jawab": 1,
+   "jelas": "Percabangan (if-else)."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 2,
+   "q": "Jika nilai = 80, kondisi nilai >= 75 bernilai...",
+   "opsi": [
+    "True",
+    "False",
+    "Error",
+    "None"
+   ],
+   "jawab": 0,
+   "jelas": "80 lebih besar dari 75, jadi True."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Kata kunci Python untuk kondisi tambahan di antara if dan else adalah...",
+   "opsi": [
+    "elseif",
+    "elif",
+    "otherwise",
+    "case"
+   ],
+   "jawab": 1,
+   "jelas": "Python memakai elif."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 2,
+   "q": "Operator untuk memeriksa kesamaan dua nilai di Python adalah...",
+   "opsi": [
+    "=",
+    "==",
+    "!=",
+    "=>"
+   ],
+   "jawab": 1,
+   "jelas": "= memberi nilai, == membandingkan."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 3,
+   "q": "Struktur yang digunakan untuk mengulang perintah adalah...",
+   "opsi": [
+    "Percabangan",
+    "Perulangan",
+    "Deklarasi",
+    "Komentar"
+   ],
+   "jawab": 1,
+   "jelas": "Perulangan atau loop."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Program Python: for i in range(3): print(i). Keluarannya adalah...",
+   "opsi": [
+    "1 2 3",
+    "0 1 2",
+    "0 1 2 3",
+    "3 2 1"
+   ],
+   "jawab": 1,
+   "jelas": "range(3) menghasilkan 0, 1, 2."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Perulangan while berhenti ketika kondisinya bernilai...",
+   "opsi": [
+    "True",
+    "False",
+    "None",
+    "Angka nol saja"
+   ],
+   "jawab": 1,
+   "jelas": "While berjalan selama True dan berhenti saat False."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 3,
+   "q": "Perulangan yang tidak pernah berhenti karena kondisi selalu True disebut...",
+   "opsi": [
+    "Nested loop",
+    "Infinite loop",
+    "Break",
+    "Looping sehat"
+   ],
+   "jawab": 1,
+   "jelas": "Itu infinite loop."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Memecah program besar menjadi bagian-bagian kecil yang dapat dipakai ulang disebut...",
+   "opsi": [
+    "Kompilasi",
+    "Modularisasi",
+    "Debugging",
+    "Deklarasi"
+   ],
+   "jawab": 1,
+   "jelas": "Itu modularisasi."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Kata kunci untuk membuat fungsi di Python adalah...",
+   "opsi": [
+    "def",
+    "func",
+    "make",
+    "create"
+   ],
+   "jawab": 0,
+   "jelas": "def."
+  },
+  {
+   "tipe": "pg",
+   "lv": 2,
+   "p": 4,
+   "q": "Perbedaan utama procedure dan function adalah...",
+   "opsi": [
+    "Function mengembalikan nilai, procedure tidak",
+    "Procedure mengembalikan nilai, function tidak",
+    "Keduanya sama persis",
+    "Function tidak boleh dipanggil"
+   ],
+   "jawab": 0,
+   "jelas": "Function memakai return."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 4,
+   "q": "Kumpulan modul program siap pakai disebut...",
+   "opsi": [
+    "Library",
+    "Variabel",
+    "Flowchart",
+    "Loop"
+   ],
+   "jawab": 0,
+   "jelas": "Itu library atau pustaka."
+  },
+  {
+   "tipe": "pg",
+   "lv": 1,
+   "p": 5,
+   "q": "Ciri pemrograman visual seperti Scratch adalah...",
+   "opsi": [
+    "Menulis sintaks teks panjang",
+    "Menyusun blok dengan seret dan lepas",
+    "Hanya dipakai oleh profesional",
+    "Tidak memiliki perulangan"
+   ],
+   "jawab": 1,
+   "jelas": "Scratch memakai blok drag-and-drop."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 0,
+   "q": "Pilih semua simbol flowchart yang benar.",
+   "opsi": [
+    "Oval: mulai atau selesai",
+    "Belah ketupat: keputusan",
+    "Persegi panjang: proses",
+    "Jajar genjang: keputusan"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Jajar genjang untuk input atau output."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 4,
+   "q": "Pilih semua keunggulan menggunakan library.",
+   "opsi": [
+    "Reusability",
+    "Abstraction",
+    "Efficiency",
+    "Selalu memperlambat program"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Library menghemat waktu menulis kode."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 1,
+   "q": "Pilih semua contoh tipe data dasar.",
+   "opsi": [
+    "Integer",
+    "String",
+    "Float",
+    "Loop"
+   ],
+   "jawab": [
+    0,
+    1,
+    2
+   ],
+   "jelas": "Loop adalah struktur kendali."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 3,
+   "p": 2,
+   "q": "Jika x = 10, pilih semua kondisi yang bernilai True.",
+   "opsi": [
+    "x > 5",
+    "x == 10",
+    "x < 3",
+    "x != 10"
+   ],
+   "jawab": [
+    0,
+    1
+   ],
+   "jelas": "x > 5 dan x == 10 benar."
+  },
+  {
+   "tipe": "pgk",
+   "lv": 2,
+   "p": 5,
+   "q": "Pilih semua yang termasuk bahasa pemrograman tekstual.",
+   "opsi": [
+    "Python",
+    "C",
+    "Scratch",
+    "Blockly"
+   ],
+   "jawab": [
+    0,
+    1
+   ],
+   "jelas": "Scratch dan Blockly adalah visual."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 0,
+   "q": "Tentukan benar atau salah tentang algoritma.",
+   "pernyataan": [
+    {
+     "t": "Algoritma harus memiliki langkah jelas dan berhingga",
+     "b": true
+    },
+    {
+     "t": "Algoritma harus ditulis dengan bahasa pemrograman tertentu",
+     "b": false
+    },
+    {
+     "t": "Flowchart menggambarkan algoritma dengan diagram",
+     "b": true
+    }
+   ],
+   "jelas": "Algoritma tidak terikat bahasa."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 1,
+   "q": "Tentukan benar atau salah tentang variabel.",
+   "pernyataan": [
+    {
+     "t": "Nilai variabel boleh berubah",
+     "b": true
+    },
+    {
+     "t": "Tipe string menyimpan bilangan desimal",
+     "b": false
+    },
+    {
+     "t": "Di Python, = dipakai untuk memberi nilai ke variabel",
+     "b": true
+    }
+   ],
+   "jelas": "Desimal bertipe float."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 2,
+   "q": "Tentukan benar atau salah tentang percabangan.",
+   "pernyataan": [
+    {
+     "t": "Percabangan memilih jalur berdasarkan kondisi",
+     "b": true
+    },
+    {
+     "t": "Else dijalankan jika kondisi if bernilai False",
+     "b": true
+    },
+    {
+     "t": "Percabangan tidak dapat memakai banyak kondisi",
+     "b": false
+    }
+   ],
+   "jelas": "Elif memungkinkan banyak kondisi."
+  },
+  {
+   "tipe": "bs",
+   "lv": 2,
+   "p": 4,
+   "q": "Tentukan benar atau salah tentang modularisasi.",
+   "pernyataan": [
+    {
+     "t": "Fungsi dapat dipanggil berkali-kali",
+     "b": true
+    },
+    {
+     "t": "Procedure selalu mengembalikan nilai",
+     "b": false
+    },
+    {
+     "t": "Library mengurangi kebutuhan menulis ulang kode",
+     "b": true
+    }
+   ],
+   "jelas": "Procedure tidak mengembalikan nilai."
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 0,
+   "q": "Pasangkan simbol flowchart dengan fungsinya.",
+   "pasangan": [
+    {
+     "l": "Terminator",
+     "r": "Awal atau akhir"
+    },
+    {
+     "l": "Proses",
+     "r": "Pengolahan data"
+    },
+    {
+     "l": "Decision",
+     "r": "Percabangan"
+    },
+    {
+     "l": "Input/Output",
+     "r": "Masukan atau keluaran"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 1,
+   "q": "Pasangkan konsep pemrograman dengan pengertiannya.",
+   "pasangan": [
+    {
+     "l": "Variabel",
+     "r": "Menyimpan data"
+    },
+    {
+     "l": "Percabangan",
+     "r": "Memilih jalur"
+    },
+    {
+     "l": "Perulangan",
+     "r": "Mengulang perintah"
+    },
+    {
+     "l": "Fungsi",
+     "r": "Modul yang dapat dipanggil ulang"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "jodoh",
+   "lv": 1,
+   "p": 1,
+   "q": "Pasangkan tipe data dengan contoh nilainya.",
+   "pasangan": [
+    {
+     "l": "Integer",
+     "r": "25"
+    },
+    {
+     "l": "Float",
+     "r": "3.5"
+    },
+    {
+     "l": "String",
+     "r": "\"Halo\""
+    },
+    {
+     "l": "Boolean",
+     "r": "True"
+    }
+   ],
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 4,
+   "q": "Jelaskan perbedaan procedure dan function beserta contohnya.",
+   "kata": [
+    "nilai",
+    "return",
+    "procedure",
+    "function"
+   ],
+   "kunci": "Procedure menjalankan perintah tanpa nilai balik (menampilkan teks). Function mengembalikan nilai dengan return (menghitung luas).",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 2,
+   "q": "Tulis pseudocode untuk menentukan siswa tuntas atau remedial jika nilai minimal 75.",
+   "kata": [
+    "jika",
+    "nilai",
+    "75"
+   ],
+   "kunci": "JIKA nilai >= 75 MAKA tampilkan Tuntas, SELAIN ITU tampilkan Remedial.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 4,
+   "q": "Jelaskan keuntungan memakai fungsi (modularisasi) dalam membuat program.",
+   "kata": [
+    "ulang",
+    "rapi",
+    "modul",
+    "mudah"
+   ],
+   "kunci": "Kode dapat dipakai ulang, program lebih rapi dan mudah diperbaiki.",
+   "jelas": ""
+  },
+  {
+   "tipe": "esai",
+   "lv": 3,
+   "p": 5,
+   "q": "Bandingkan pemrograman visual dan pemrograman tekstual.",
+   "kata": [
+    "visual",
+    "tekstual",
+    "blok",
+    "sintaks"
+   ],
+   "kunci": "Visual memakai blok seret-lepas yang mudah untuk pemula; tekstual memakai sintaks teks dengan kontrol penuh.",
+   "jelas": ""
+  }
+ ]
+}

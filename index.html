@@ -49,4 +49,4 @@ function showProgress(){document.getElementById('homePage').classList.add('hidde
 function exportReport(){let lines=[['Bab','Skor post-test','Level awal','Praktik selesai','Refleksi selesai']];for(let i=1;i<=4;i++){let q=state.quiz[i];lines.push([chapters[i].short,q?q.score:'',q?mastery(q.score).name:'Belum ada bukti',state.practice[i]?'Ya':'Tidak',state.reflection[i]?'Ya':'Tidak'])}let csv=lines.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='Peta_Kompetensi_Kelas_Pak_Arif.csv';a.click();URL.revokeObjectURL(a.href)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function init(){stats();drawBarsSafe()}function drawBarsSafe(){/* chart is rendered when BAB 1 activity is opened */}init();
-</script></body></html>
+</script><script src="assets/js/evaluasi-link.js" defer></script></body></html>
