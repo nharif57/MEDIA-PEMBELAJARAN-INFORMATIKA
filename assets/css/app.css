@@ -116,76 +116,137 @@ dialog{max-height:85vh;overflow:auto;border-radius:20px;box-shadow:0 24px 80px #
 @media(max-width:600px){.top{min-height:68px;padding:.5rem .7rem;gap:.45rem}.brand img{width:38px;height:38px}.brand strong{font-size:.82rem}.brand small{font-size:.49rem;letter-spacing:.06em}.top .btn{font-size:.75rem;padding:.4rem .6rem;min-height:38px}.chip{font-size:.68rem}.learning-ticker{height:36px;padding:0 .75rem;gap:.6rem}.ticker-label{font-size:.58rem}.ticker-track span{font-size:.72rem}.footer-main{grid-template-columns:1fr;gap:1.2rem}.footer-brand{grid-column:auto}.footer-bottom{font-size:.7rem}.hero{grid-template-columns:1fr}#roster-body form .grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.btn{transition:none}}
 
+/* ===== MODE RESPONSIF FINAL: KOMPUTER / HP / IFP ===== */
+html[data-d="computer"] .shell{grid-template-columns:260px minmax(0,1fr)}
+html[data-d="computer"] #main{width:100%;max-width:1600px;margin-inline:auto;min-width:0}
+html[data-d="computer"] .side{position:sticky;top:122px;height:calc(100vh - 122px)}
+html[data-d="computer"] .ico{display:none}
+html[data-d="hp"] .shell{display:block;min-height:calc(100vh - 120px)}
+html[data-d="hp"] #main{width:100%;max-width:760px;margin:0 auto;padding:1rem .85rem}
+html[data-d="hp"] .side{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);height:100dvh;z-index:40;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 0 100vmax transparent}
+html[data-d="hp"] .side.open{transform:translateX(0);box-shadow:0 0 0 100vmax #0008}
+html[data-d="hp"] .ico{display:inline-flex;align-items:center;justify-content:center}
+html[data-d="hp"] .brand span{display:none}
+html[data-d="hp"] .top{min-height:62px;padding:.45rem .65rem;gap:.4rem}
+html[data-d="hp"] .top .btn{font-size:.76rem;padding:.4rem .55rem;min-height:40px}
+html[data-d="hp"] .chip{font-size:.68rem}
+html[data-d="hp"] .hero{grid-template-columns:1fr;gap:1rem}
+html[data-d="hp"] .grid{grid-template-columns:minmax(0,1fr)}
+html[data-d="hp"] .card{padding:1rem;border-radius:16px}
+html[data-d="hp"] .opts{gap:.7rem}
+html[data-d="hp"] .opt,html[data-d="hp"] .btn{min-height:48px}
+html[data-d="hp"] table{display:block;overflow-x:auto;max-width:100%}
+html[data-d="ifp"]{font-size:calc(21px * var(--z));--r:22px}
+html[data-d="ifp"] body{line-height:1.55;background:#06172d;color:#fff}
+html[data-d="ifp"] .top{min-height:76px;padding:.65rem 1.5rem;background:#041326;border-bottom:2px solid #55d9f2}
+html[data-d="ifp"] .brand img{width:54px;height:54px}
+html[data-d="ifp"] .brand strong{font-size:1.2rem}
+html[data-d="ifp"] .brand small{font-size:.72rem}
+html[data-d="ifp"] .learning-ticker{height:48px;font-size:1rem}
+html[data-d="ifp"] .ticker-track span{font-size:1rem}
+html[data-d="ifp"] .shell{display:block;min-height:calc(100vh - 124px)}
+html[data-d="ifp"] #main{width:min(100% - 4rem,1500px);max-width:1500px;margin:0 auto;padding:2rem 1.5rem}
+html[data-d="ifp"] .side{position:fixed;inset:0 auto 0 0;width:min(360px,86vw);height:100dvh;z-index:40;transform:translateX(-105%);transition:transform .2s}
+html[data-d="ifp"] .side.open{transform:translateX(0);box-shadow:0 0 0 100vmax #0009}
+html[data-d="ifp"] .ico{display:inline-flex;align-items:center;justify-content:center;min-width:54px;min-height:54px;font-size:1.35rem}
+html[data-d="ifp"] h1{font-size:clamp(2.2rem,4vw,3.3rem)}
+html[data-d="ifp"] h2{font-size:1.8rem}
+html[data-d="ifp"] h3{font-size:1.4rem}
+html[data-d="ifp"] .card{padding:1.6rem 1.8rem;border:2px solid #426b91;border-radius:22px;background:#102f55;box-shadow:0 12px 34px #0003}
+html[data-d="ifp"] .opt{font-size:1.12rem;min-height:64px;padding:1rem 1.25rem;border:2px solid #8bb7df;background:#092342;color:#fff}
+html[data-d="ifp"] .btn{font-size:1.05rem;min-height:58px;padding:.8rem 1.3rem}
+html[data-d="ifp"] input,html[data-d="ifp"] select,html[data-d="ifp"] textarea{font-size:1.05rem;min-height:54px}
+html[data-d="ifp"] .site-footer{font-size:.9rem}
+.mode-choice{display:flex!important;align-items:flex-start;gap:.8rem;padding:.8rem!important;border:1px solid var(--line);border-radius:12px;margin:.4rem 0}
+.mode-choice input{width:1.2rem;height:1.2rem;margin-top:.25rem;flex:0 0 auto}
+.mode-choice span{display:grid;gap:.15rem}.mode-choice small{color:var(--mut);font-size:.82em}
+.zoom-setting small{display:block;margin-top:.4rem}
+#dlgTampil{width:min(94vw,560px);max-height:88dvh;overflow:auto}
+#dlgTampil form{gap:.9rem}
+@media(max-width:700px){html[data-d="computer"] .shell{display:block}html[data-d="computer"] #main{padding:1rem}.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){html[data-d="hp"] .side,html[data-d="ifp"] .side{transition:none}.ticker-track{animation:none}}
 
-/* =====================================================
-   KELAS PAK ARIF — FORM POLISH / ROSTER MANAGEMENT
-   Menyamakan seluruh kontrol formulir dengan tema dark premium.
-   Berlaku untuk input teks, angka, tanggal, select, dan textarea.
-===================================================== */
-#roster-body label.f {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  margin: .8rem 0 .35rem;
-  color: var(--mut);
-  font-size: .88rem;
-  font-weight: 700;
+/* ===== FINAL DESIGN SYSTEM: DARK PREMIUM / MIXED ACCENTS / STATIC MESSAGE ===== */
+:root{
+ --bg:#081a30;--bg2:#0d2745;--panel:#123454;--line:#2b5275;
+ --ink:#f4f8ff;--mut:#b8c9dc;--cy:#28c9e8;--bl:#1688f8;
+ --gold:#f2c66d;--ok:#42d6a5;--bad:#ff8297;--warn:#f2c66d;
+ --r:18px; color-scheme:dark;
 }
-#roster-body input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
-#roster-body select,
-#roster-body textarea {
-  display: block;
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  min-height: 48px;
-  box-sizing: border-box;
-  margin-top: .4rem;
-  padding: .75rem .9rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: #0b2343;
-  color: var(--ink);
-  font: 500 .95rem/1.4 Inter, system-ui, sans-serif;
-  color-scheme: dark;
-  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
-}
-#roster-body input::placeholder,
-#roster-body textarea::placeholder { color: #8faac4; opacity: 1; }
-#roster-body input:focus,
-#roster-body select:focus,
-#roster-body textarea:focus {
-  border-color: var(--cy);
-  outline: none;
-  background: #102f55;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--cy) 22%, transparent);
-}
-#roster-body input[type="date"] { color-scheme: dark; }
-#roster-body input[type="file"] {
-  display: block; max-width: 100%; min-height: 48px; box-sizing: border-box;
-  padding: .55rem; border: 1px solid var(--line); border-radius: 12px;
-  background: #0b2343; color: var(--ink);
-}
-#roster-body form { min-width: 0; }
-#roster-body form .grid {
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
-  gap: 1rem;
-  align-items: end;
-}
-#roster-body form .btn { min-height: 46px; margin-top: .9rem; padding: .7rem 1.25rem; border-radius: 12px; }
-#roster-body .card { min-width: 0; }
-#roster-body table { min-width: 720px; }
-#roster-body > div[style*="overflow"] { max-width: 100%; }
-@media (max-width: 700px) {
-  #roster-body form .grid { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
-}
-html[data-d="ifp"] #roster-body input:not([type="file"]),
-html[data-d="ifp"] #roster-body select,
-html[data-d="ifp"] #roster-body textarea,
-html[data-d="proyektor"] #roster-body input:not([type="file"]),
-html[data-d="proyektor"] #roster-body select,
-html[data-d="proyektor"] #roster-body textarea { min-height: 56px; font-size: 1.05rem; padding: .85rem 1rem; }
-@media (prefers-reduced-motion: reduce) {
-  #roster-body input, #roster-body select, #roster-body textarea { transition: none; }
+html[data-tema=terang]{--bg:#081a30;--bg2:#0d2745;--panel:#123454;--line:#2b5275;--ink:#f4f8ff;--mut:#b8c9dc;--cy:#28c9e8;--bl:#1688f8;--gold:#f2c66d;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(ellipse at 82% -8%,rgba(40,201,232,.10),transparent 32%),radial-gradient(ellipse at 5% 18%,rgba(22,136,248,.09),transparent 30%),var(--bg);color:var(--ink);letter-spacing:.005em}
+h1,h2,h3,.brand,.chip,.btn,.side .sec,th{font-family:Lexend,Inter,sans-serif}
+.top{background:rgba(6,22,40,.96);border-bottom:1px solid rgba(40,201,232,.24);box-shadow:0 8px 26px #020b1670}
+.brand strong{color:#fff}.brand small{color:#a9c2d9}
+.chip{background:#123b5b;border-color:#376486;color:#f5d78e}
+.btn.top-guru,.btn:not(.ghost){background:linear-gradient(135deg,#1688f8,#0872d5);color:white}
+.btn.ghost,.ico{border-color:#3b6385;color:#eaf5ff}
+.btn:focus-visible,.ico:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.learning-ticker{height:auto;min-height:43px;display:flex;justify-content:center;gap:1rem;padding:.65rem clamp(1rem,3vw,2.5rem);background:linear-gradient(90deg,#102d4b,#123d5b 52%,#102d4b);border-bottom:1px solid #315c7b;color:#eaf8ff;overflow:visible}
+.ticker-label{color:var(--gold);font-size:.68rem;letter-spacing:.12em;white-space:nowrap}
+.ticker-window{overflow:visible;white-space:normal;flex:0 1 auto}
+.ticker-message{margin:0;font-size:.82rem;font-weight:600;letter-spacing:.025em;text-align:center;color:#dcecf8}
+.ticker-track{animation:none!important}
+.card{background:linear-gradient(145deg,#153b5d,#102d4c);border:1px solid #315777;box-shadow:0 12px 30px #020d1d45}
+.side{background:linear-gradient(180deg,#0c2541,#0b2038);border-color:#254a6a}
+.side a.on,.tabs a.on{background:linear-gradient(110deg,#147fe5,#086bc4);box-shadow:0 5px 16px #0872d733}
+.opt{background:#0b2540;border-color:#315878;color:#f4f8ff}
+.opt:hover:not(:disabled),.opt.sel{border-color:var(--cy);background:#123b59}
+input,select,textarea{color:var(--ink)}
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--cy)}
+.site-footer{background:linear-gradient(120deg,#061426,#0b2945 65%,#102f4b);border-top:1px solid #315b79}
+.footer-about strong,.footer-teacher strong{color:var(--gold)}
+.footer-credit{color:#9bb2c8}
+.mode-theme-note{margin:0;padding:.7rem .9rem;border:1px solid #315777;border-left:3px solid var(--gold);border-radius:10px;background:#0d2945;color:#c8d8e8;font-size:.88rem}
+#dlgTampil{background:#0d2745;color:#f4f8ff;border:1px solid #3a6383}
+#dlgTampil::backdrop{background:#020914bb;backdrop-filter:blur(3px)}
+#dlgTampil fieldset{border:1px solid #315777;border-radius:14px}
+#dlgTampil legend{color:var(--gold);font-family:Lexend;font-weight:700;padding:0 .35rem}
+
+/* Mode Komputer */
+html[data-d="computer"] .shell{grid-template-columns:260px minmax(0,1fr)}
+html[data-d="computer"] #main{max-width:1600px}
+/* Mode HP */
+html[data-d="hp"]{font-size:16px}
+html[data-d="hp"] .top{min-height:62px}
+html[data-d="hp"] .learning-ticker{justify-content:flex-start;min-height:40px}
+html[data-d="hp"] .ticker-message{text-align:left;font-size:.74rem}
+html[data-d="hp"] .side{background:#0a2038}
+html[data-d="hp"] #main{max-width:760px}
+html[data-d="hp"] .card{padding:1rem;border-radius:16px}
+html[data-d="hp"] .opt,html[data-d="hp"] .btn{min-height:48px}
+/* Mode IFP / Proyektor: keterbacaan dari jarak jauh */
+html[data-d="ifp"]{font-size:calc(21px * var(--z));--r:22px}
+html[data-d="ifp"] .top{min-height:78px;padding:.7rem 1.6rem}
+html[data-d="ifp"] .learning-ticker{min-height:54px}
+html[data-d="ifp"] .ticker-message{font-size:1rem}
+html[data-d="ifp"] #main{width:min(100% - 3rem,1560px);max-width:1560px;padding:2rem 1.5rem}
+html[data-d="ifp"] h1{font-size:clamp(2.3rem,4vw,3.5rem)}
+html[data-d="ifp"] h2{font-size:1.85rem}html[data-d="ifp"] h3{font-size:1.45rem}
+html[data-d="ifp"] .card{padding:1.7rem 1.9rem;border:2px solid #315d7e}
+html[data-d="ifp"] .opt{font-size:1.12rem;min-height:66px;padding:1rem 1.3rem;border-width:2px}
+html[data-d="ifp"] .btn{font-size:1.05rem;min-height:60px;padding:.85rem 1.35rem}
+html[data-d="ifp"] input,html[data-d="ifp"] select,html[data-d="ifp"] textarea{font-size:1.05rem;min-height:56px}
+@media(max-width:900px){html[data-d="computer"] .shell{display:block}html[data-d="computer"] #main{padding:1.2rem}}
+@media(max-width:600px){.learning-ticker{gap:.55rem;padding:.55rem .75rem}.ticker-label{font-size:.58rem}.ticker-message{font-size:.7rem}.brand small{letter-spacing:.04em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ===== FIX KHUSUS MODE KOMPUTER: HALAMAN TANPA SIDEBAR =====
+   Saat #side kosong (mis. latihan/pemanasan), display:none menghapusnya
+   dari grid tetapi dua kolom shell lama tetap aktif. Akibatnya #main
+   jatuh ke kolom pertama selebar 260px. Jadikan satu kolom penuh. */
+@media (min-width: 901px) {
+  html[data-d="computer"] .shell:has(> #side:empty) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-d="computer"] .shell:has(> #side:empty) > #main {
+    grid-column: 1 / -1;
+    width: min(100%, 1480px);
+    max-width: 1480px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3.2vw, 3.5rem);
+  }
 }
