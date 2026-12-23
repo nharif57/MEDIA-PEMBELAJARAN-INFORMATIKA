@@ -4,6 +4,7 @@ import {TIPE,NEW} from './soal.js';
 import {kelompokDari} from './util.js';
 import {modulAjar,kisiKisi,naskah,kartu,DIMENSI} from './perangkat.js';
 import {ambilGuru,aktif as beAktif} from './backend.js';
+import {supabase, supabaseConfigured} from './supabase-client.js';
 let DR=null,DC=null,saveT,OPEN=new Set(),REMOTE=[];
 const set=h=>{$('#main').innerHTML=h};
 const treeTxt=n=>{const o=[],w=(x,d)=>{o.push('  '.repeat(d)+x.n);(x.a||[]).forEach(c=>w(c,d+1))};if(n)w(n,0);return o.join('\n')};
@@ -62,14 +63,25 @@ function soalList(path,arr,lessons){
 const saveDraft=()=>{clearTimeout(saveT);saveT=setTimeout(()=>{if(DR){ls.set('kpa_draf_'+DR.id,DR);ST.COURSES[DR.id]=structuredClone(DR)}if(DC){ls.set('kpa_draf_config',DC);ST.CFG=structuredClone(DC)}const s=$('#st');if(s)s.textContent='Draf tersimpan otomatis di perangkat ini.'},350)};
 const rawSave=()=>{clearTimeout(saveT);if(DR){ls.set('kpa_draf_'+DR.id,DR);ST.COURSES[DR.id]=structuredClone(DR)}if(DC){ls.set('kpa_draf_config',DC);ST.CFG=structuredClone(DC)}};
 
-export function viewGuru(tab){
+export async function viewGuru(tab){
   $('#side').innerHTML='';
-  if(sessionStorage.getItem('kpa_guru')!=='1'){
-    set(`<h1>Masuk guru</h1><div class="card"><label class="f" for="gp">Kata sandi</label><input type="password" id="gp" autocomplete="current-password"><p id="ge" class="msg no" hidden>Kata sandi salah.</p><button class="btn" id="gl">Masuk</button></div><p class="mut">Siswa tetap bebas belajar tanpa akun. Kata sandi ini hanya membuka menu guru di perangkat ini. Yang benar-benar melindungi situs adalah token GitHub untuk publikasi (lihat tab Situs).</p>`);
-    $('#gl').onclick=async()=>{if(await sha($('#gp').value)===ST.CFG.guruHash){sessionStorage.setItem('kpa_guru','1');viewGuru(tab)}else $('#ge').hidden=false};return}
+  if(!supabaseConfigured || !supabase){
+    set(`<h1>Area guru</h1><div class="card"><h2>Supabase belum dikonfigurasi</h2><p class="mut">Isi Project URL dan Publishable Key pada <code>assets/js/supabase-config.js</code>, lalu deploy ulang. Area guru tidak menggunakan kata sandi lokal atau guruHash.</p></div>`);return;
+  }
+  let {data:{session},error:sessionError}=await supabase.auth.getSession();
+  if(sessionError){set(`<h1>Area guru</h1><div class="msg no">${e(sessionError.message)}</div>`);return;}
+  if(!session){
+    set(`<h1>Masuk Guru/Admin</h1><div class="card"><p class="mut">Gunakan akun yang sudah dibuat di Supabase Authentication. Siswa tetap dapat belajar tanpa akun konvensional.</p><label class="f" for="ge-mail">Email</label><input type="email" id="ge-mail" autocomplete="username" required><label class="f" for="ge-pass">Kata sandi</label><input type="password" id="ge-pass" autocomplete="current-password" required><p id="ge-error" class="msg no" hidden></p><button class="btn" id="ge-login">Masuk</button></div>`);
+    $('#ge-login').onclick=async()=>{const email=$('#ge-mail').value.trim(),password=$('#ge-pass').value,err=$('#ge-error'),btn=$('#ge-login');if(!email||!password){err.hidden=false;err.textContent='Isi email dan kata sandi.';return;}btn.disabled=true;btn.textContent='Memeriksa...';try{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;viewGuru(tab);}catch(x){err.hidden=false;err.textContent='Login gagal: '+x.message;btn.disabled=false;btn.textContent='Masuk';}};
+    return;
+  }
+  const {data:profile,error:profileError}=await supabase.from('profiles').select('id, full_name, role').eq('id',session.user.id).maybeSingle();
+  if(profileError || !profile || !['admin','teacher'].includes(profile.role)){
+    await supabase.auth.signOut();set(`<h1>Akses ditolak</h1><div class="card"><p class="msg no">Profil tidak ditemukan atau peran akun bukan admin/guru. Periksa tabel profiles di Supabase.</p><a class="btn" href="#/">Kembali</a></div>`);return;
+  }
   tab=tab||'hasil';DC=DC||structuredClone(ST.CFG);
   const T=[['hasil','Hasil siswa'],['bab','Bab dan materi'],['soal','Bank soal latihan'],['sumatif','Sumatif akhir'],['studio','Studio AI'],['perangkat','Perangkat ajar'],['penelitian','Penelitian'],['situs','Situs dan publikasi']];
-  const nav=`<h1>Area guru</h1><div class="tabs">${T.map(([k,v])=>`<a href="#/guru/${k}" class="${tab===k?'on':''}">${v}</a>`).join('')}<a href="#/" id="out">Keluar</a></div>`;
+  const nav=`<h1>Area guru</h1><div class="tabs">${T.map(([k,v])=>`<a href="#/guru/${k}" class="${tab===k?'on':''}">${v}</a>`).join('')}<a href="#/" id="out">Keluar (${e(profile.full_name||profile.role)})</a></div>`;
   const y=scrollY;
   if(tab==='hasil')return hasil(nav);
   if(tab==='situs'){return situs(nav)}
@@ -169,7 +181,7 @@ function penelitian(nav){
   $('#acak').onclick=()=>{const L=$('#kls').value.split('\n').map(x=>x.trim()).filter(Boolean);if(L.length<2)return toast('Isi minimal 2 kelas');const a=[...L].sort(()=>Math.random()-.5),h=Math.ceil(a.length/2),o={};a.forEach((k,i)=>o[k]=i<h?'studio':'kontrol');R.peta=o;rawSave();toast('Pengacakan selesai: '+new Date().toLocaleString('id-ID'));viewGuru('penelitian')};
   $('#pcsv').onclick=()=>dl('data_penelitian.csv','kode,kelas,kelompok,pre,post,retensi,gain_hake,karya,cek,gap,ai,debug\n'+D.map(r=>[r.kode,r.kelas,r.kelompok,r.A,r.B,r.C,r.gain==null?'':Math.round(r.gain*1000)/1000,r.karya,r.cek,r.gap,r.ai,r.debug].map(x=>x==null?'':`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'));
   const pl=$('#pld');if(pl)pl.onclick=async()=>{try{const r=await ambilGuru('');REMOTE=(r||[]).map(x=>({...x.data,waktu:x.data.waktu||x.dibuat}));toast(REMOTE.length+' data dimuat');viewGuru('penelitian')}catch{toast('Gagal. Cek kunci guru dan backend.')}};
-  $('#out').onclick=()=>sessionStorage.removeItem('kpa_guru');
+  $('#out').onclick=async(ev)=>{ev.preventDefault();await supabase.auth.signOut();DC=null;DR=null;location.hash='#/';};
 }
 function newBab(){
   if(!DR&&!DC)DC=structuredClone(ST.CFG);let k=DC.bab.length+1;while(DC.bab.includes('bab'+k))k++;const id='bab'+k;
@@ -201,7 +213,7 @@ function hasil(nav){
   $('#clr').onclick=()=>{if(confirm('Hapus semua hasil di perangkat ini?')){ls.del('kpa_hasil');draw()}};
   const ldb=$('#ldb');if(ldb)ldb.onclick=async()=>{try{const r=await ambilGuru('');REMOTE=(r||[]).map(x=>({...x.data,waktu:x.data.waktu||x.dibuat}));toast(REMOTE.length+' data dimuat');draw()}catch{toast('Gagal. Cek kunci guru dan backend.')}};
   const ld=$('#ld');if(ld)ld.onclick=async()=>{try{const r=await fetch(ep+'?key='+encodeURIComponent(ST.CFG.sheetsKey||''));REMOTE=await r.json();if(!Array.isArray(REMOTE))throw 0;toast(REMOTE.length+' data dimuat');draw()}catch{toast('Gagal memuat. Cek alamat Apps Script dan kunci.')}};
-  $('#out').onclick=()=>sessionStorage.removeItem('kpa_guru');draw();
+  $('#out').onclick=async(ev)=>{ev.preventDefault();await supabase.auth.signOut();DC=null;DR=null;location.hash='#/';};draw();
 }
 
 // ---------- situs & publikasi ----------
@@ -210,18 +222,15 @@ function situs(nav){DC.backend=DC.backend||{tipe:'',url:'',anonKey:''};DC.ai=DC.
   set(nav+`<small class="mut" id="st">Perubahan tersimpan otomatis sebagai draf.</small><div class="card"><h2>Identitas situs</h2>${fld('Nama situs','nama',DC.nama)}${fld('Tagline','tagline',DC.tagline)}${fld('Nama guru','guru',DC.guru)}${fld('Sekolah','sekolah',DC.sekolah)}</div>
   <div class="card"><h2>Urutan bab di beranda</h2>${DC.bab.map((b,i,a)=>`<div class="row"><strong>${e(b)}</strong> ${e(ST.COURSES[b]?.judul||'')} ${ctl('bab',i,a.length)}</div>`).join('')}<p class="mut">Tambah bab baru lewat tab "Bab dan materi".</p></div>
   <div class="card"><h2>Hasil siswa ke Google Sheets</h2>${fld('Alamat web app Apps Script','sheetsEndpoint',DC.sheetsEndpoint,{ph:'https://script.google.com/macros/s/.../exec'})}${fld('Kunci rahasia (sama dengan di skrip)','sheetsKey',DC.sheetsKey)}<p class="mut">Kode skrip ada di file apps-script.gs. Panduan di README.</p></div>
-  <div class="card"><h2>Backend kelas (Supabase, opsional)</h2><p class="mut">Untuk mengumpulkan hasil, rapor Studio, dan Dataset Kelas Hidup dari semua siswa. Jalankan supabase/schema.sql dahulu.</p>${sel('backend.tipe',DC.backend.tipe||'',[['','Tidak dipakai'],['supabase','Supabase']])}${fld('URL proyek','backend.url',DC.backend.url,{ph:'https://xxxx.supabase.co'})}${fld('Anon public key','backend.anonKey',DC.backend.anonKey)}<label class="f">Kunci guru (hanya disimpan di perangkat ini)</label><input type="password" id="kg" value="${e(ls.get('kpa_kunci_guru',''))}" autocomplete="off"></div>
+  <div class="card"><h2>Koneksi Supabase</h2><p class="mut">Autentikasi guru/admin menggunakan Supabase Auth. Data akademik akan diintegrasikan bertahap melalui kebijakan RLS dan fungsi backend yang aman. Jangan memasukkan Secret Key di browser.</p><p class="msg ok">Client Supabase: ${supabaseConfigured?'terinisialisasi':'belum dikonfigurasi'}</p></div>
   <div class="card"><h2>Co-Creator AI berpagar (opsional)</h2><p class="mut">Butuh GEMINI_API_KEY di Vercel (lihat README). Tanpa itu, panel AI menampilkan pesan bahwa AI belum aktif.</p><label class="row"><input type="checkbox" data-boolp="ai.aktif" ${DC.ai.aktif?'checked':''}> Tampilkan panel AI di Studio</label>${fld('Alamat fungsi','ai.endpoint',DC.ai.endpoint)}${fld('Batas bantuan per proyek siswa','ai.batas',DC.ai.batas,{num:1})}</div>
-  <div class="card"><h2>Ganti kata sandi guru</h2><input type="password" id="np" placeholder="Kata sandi baru" autocomplete="new-password"><button class="btn sm" id="sp" style="margin-top:.5rem">Simpan kata sandi</button></div>
   <div class="card"><h2>Publikasi ke semua siswa</h2><p class="prose">Tombol ini menyimpan draf bab dan pengaturan ke repo GitHub Anda. Vercel lalu menayangkannya otomatis dalam sekitar 1 menit. Buat <em>fine-grained token</em> di GitHub (Settings, Developer settings) yang hanya diberi akses ke repo ini dengan izin <strong>Contents: Read and write</strong>. Token hanya disimpan di perangkat ini.</p>
   <label class="f">Repo (pemilik/nama)</label><input type="text" id="gr" value="${e(g.repo)}" placeholder="username/kelas-pak-arif"><label class="f">Branch</label><input type="text" id="gb" value="${e(g.branch)}"><label class="f">Token GitHub</label><input type="password" id="gt" value="${e(g.token)}" autocomplete="off">
   <div class="row" style="margin-top:.6rem"><button class="btn ok" id="pub">Publikasikan semua perubahan</button><button class="btn ghost" id="dlc">Unduh config.json</button></div><div id="pm"></div></div>`);
   wire('situs');
   const sv=()=>ls.set('kpa_gh',{repo:$('#gr').value.trim(),branch:$('#gb').value.trim()||'main',token:$('#gt').value.trim()});$('#gr').oninput=$('#gb').oninput=$('#gt').oninput=sv;
-  $('#sp').onclick=async()=>{const v=$('#np').value;if(v.length<6)return toast('Minimal 6 karakter');DC.guruHash=await sha(v);rawSave();toast('Kata sandi diganti. Publikasikan agar berlaku di semua perangkat.')};
   $('#dlc').onclick=()=>dl('config.json',JSON.stringify(DC,null,2));
-  $('#kg').oninput=ev=>ls.set('kpa_kunci_guru',ev.target.value);
-  $('#out').onclick=()=>sessionStorage.removeItem('kpa_guru');
+  $('#out').onclick=async(ev)=>{ev.preventDefault();await supabase.auth.signOut();DC=null;DR=null;location.hash='#/';};
   $('#pub').onclick=async()=>{sv();const g2=ls.get('kpa_gh'),pm=$('#pm');if(!g2.repo||!g2.token){pm.innerHTML='<p class="msg no">Isi repo dan token dulu.</p>';return}
     const files=[];DC.bab.forEach(id=>{const d=ls.get('kpa_draf_'+id);if(d)files.push([`data/${id}.json`,d])});if(ls.get('kpa_draf_config')||files.length)files.push(['data/config.json',DC]);
     if(!files.length){pm.innerHTML='<p class="msg no">Belum ada draf untuk dipublikasikan.</p>';return}

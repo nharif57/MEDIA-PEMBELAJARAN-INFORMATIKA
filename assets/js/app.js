@@ -27,7 +27,7 @@ function initView(){
 }
 
 // ---------- data ----------
-export async function loadCourse(id){const d=ls.get('kpa_draf_'+id);if(d)return d;return (await fetch(`data/${id}.json`)).json()}
+export async function loadCourse(id){const d=ls.get('kpa_draf_'+id);if(d)return d;const r=await fetch(`data/${id}.json`,{cache:'no-cache'});if(!r.ok)throw new Error(`${id}.json: HTTP ${r.status}`);const data=await r.json();if(!data||!Array.isArray(data.pelajaran))throw new Error(`${id}.json: struktur materi tidak valid`);return data;}
 async function loadConfig(){const c=await (await fetch('data/config.json')).json(),d=ls.get('kpa_draf_config');return d?{...c,...d}:c}
 async function boot(){
   initView();applyView();xpChip();
@@ -36,7 +36,8 @@ async function boot(){
   else console.warn('[KELAS PAK ARIF] Supabase belum dikonfigurasi. Isi assets/js/supabase-config.js.');try{ST.RISET=await (await fetch('data/penelitian.json')).json()}catch{ST.RISET=null}
   setCtx({esc,md,ls,P,addXP,toast,dl,kirim,get CFG(){return ST.CFG}});Object.assign(BLK,BLK_X);
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
-  for(const id of ST.CFG.bab){try{COURSES[id]=await loadCourse(id)}catch{console.warn('Gagal memuat',id)}}
+  const gagal=[];for(const id of (ST.CFG.bab||[])){try{COURSES[id]=await loadCourse(id);console.info(`[KELAS PAK ARIF] ${id} berhasil dimuat: ${COURSES[id].pelajaran.length} pelajaran.`)}catch(err){gagal.push({id,pesan:err.message});console.error('[KELAS PAK ARIF] Gagal memuat bab:',err)}}
+  if(gagal.length){console.error('[KELAS PAK ARIF] Daftar BAB gagal dimuat:',gagal);}
   addEventListener('hashchange',route);route();
 }
 const prog=id=>{const c=COURSES[id],s=(P().selesai[id]||[]).length;return Math.round(s/Math.max(1,c.pelajaran.length)*100)};
@@ -82,7 +83,7 @@ function viewHome(){
   ${CFG.penelitian?.aktif?'<a class="card bab" style="--c:var(--warn)" href="#/riset"><h3>Tes penelitian</h3><p class="mut">Tes pemahaman konsep untuk penelitian pembelajaran. Gunakan kode peserta dari gurumu.</p></a>':''}
   <a class="card bab" style="--c:var(--ok)" href="#/pemanasan"><h3>Pemanasan 5 menit</h3><p class="mut">Ulangan singkat terjadwal lintas bab agar ingatan bertahan. ${jatuhTempo()?`<strong>${jatuhTempo()} soal siap diulang.</strong>`:'Mulai hari ini.'}</p></a>
   <h2>Pilih bab</h2><div class="grid">${CFG.bab.filter(i=>COURSES[i]).map(i=>{const c=COURSES[i];return `<a class="card bab" style="--c:${esc(c.warna||'#00C2FF')}" href="#/c/${i}"><h3>${esc(c.nomor)}: ${esc(c.judul)}</h3><p class="mut">${esc(c.ringkas)}</p><div class="bar"><i style="width:${prog(i)}%"></i></div><small>${prog(i)}% selesai</small></a>`}).join('')}</div>
-  <p class="mut" style="margin-top:1.5rem">Versi lengkap sebelumnya: <a href="/bab1">Bab 1 (lama)</a> · <a href="/bab2">Bab 2 (lama)</a></p>`);
+  ${Object.keys(COURSES).length<4?`<div class="card"><h3>Materi belum termuat lengkap</h3><p class="mut">Sebagian materi gagal dimuat. Buka Console browser untuk melihat nama file dan pesan kesalahannya.</p></div>`:''}`);
   const sv=()=>{const q=P();q.nama=$('#pn').value;q.kelas=$('#pk').value;if($('#pc'))q.kode=$('#pc').value.trim().toUpperCase();q.kelompok=kelompokDari(q.kelas);q.gaya=$('input[name=g]:checked').value;q.level=+$('input[name=l]:checked').value;saveP(q)};
   $('#main').oninput=sv;$('#main').onchange=sv;
 }
