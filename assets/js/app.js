@@ -6,6 +6,7 @@ import {viewGuru} from './guru.js';
 import {viewStudio} from './studio.js';
 import {viewPemanasan,jatuhTempo} from './pemanasan.js';
 import * as BE from './backend.js';
+import {supabase, supabaseConfigured} from './supabase-client.js';
 const COURSES=ST.COURSES;
 const kontrol=()=>!!ST.CFG?.penelitian?.aktif&&P().kelompok==='kontrol';
 const remed=(id,m)=>{const c=COURSES[id],e=Object.entries(m||{}).filter(([p])=>c.pelajaran[p]);return e.length?`<div class="card"><h3>Disarankan diulang</h3><ul>${e.map(([p,n])=>`<li><a href="#/c/${id}/l/${p}">${esc(c.pelajaran[p].judul)}</a> (${n} soal kurang tepat)</li>`).join('')}</ul></div>`:''};
@@ -30,7 +31,9 @@ export async function loadCourse(id){const d=ls.get('kpa_draf_'+id);if(d)return 
 async function loadConfig(){const c=await (await fetch('data/config.json')).json(),d=ls.get('kpa_draf_config');return d?{...c,...d}:c}
 async function boot(){
   initView();applyView();xpChip();
-  ST.CFG=await loadConfig();document.title=ST.CFG.nama+' - Informatika';ST.hook=BE.hook;try{ST.RISET=await (await fetch('data/penelitian.json')).json()}catch{ST.RISET=null}
+  ST.CFG=await loadConfig();document.title=ST.CFG.nama+' - Informatika';ST.hook=BE.hook;
+  if(supabaseConfigured) console.info('[KELAS PAK ARIF] Supabase client berhasil diinisialisasi.', !!supabase);
+  else console.warn('[KELAS PAK ARIF] Supabase belum dikonfigurasi. Isi assets/js/supabase-config.js.');try{ST.RISET=await (await fetch('data/penelitian.json')).json()}catch{ST.RISET=null}
   setCtx({esc,md,ls,P,addXP,toast,dl,kirim,get CFG(){return ST.CFG}});Object.assign(BLK,BLK_X);
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
   for(const id of ST.CFG.bab){try{COURSES[id]=await loadCourse(id)}catch{console.warn('Gagal memuat',id)}}
