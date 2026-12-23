@@ -250,3 +250,79 @@ html[data-d="ifp"] input,html[data-d="ifp"] select,html[data-d="ifp"] textarea{f
     padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3.2vw, 3.5rem);
   }
 }
+
+/* =========================================
+   FIX FORM MANAJEMEN KELAS & PESERTA DIDIK
+   KELAS PAK ARIF - DARK PREMIUM
+========================================= */
+
+#roster-body label.f {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+  width: 100%;
+  margin: 12px 0;
+  color: var(--mut);
+  font-weight: 700;
+}
+
+#roster-body label.f input,
+#roster-body label.f select,
+#roster-body label.f textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg2) !important;
+  color: var(--ink) !important;
+  font: inherit;
+  font-weight: 500;
+}
+
+#roster-body label.f input::placeholder {
+  color: var(--mut);
+  opacity: .7;
+}
+
+#roster-body label.f input:focus,
+#roster-body label.f select:focus,
+#roster-body label.f textarea:focus {
+  border-color: var(--cy);
+  outline: 3px solid color-mix(
+    in srgb,
+    var(--cy) 20%,
+    transparent
+  );
+}
+
+#roster-body form .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+#roster-body form button {
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  #roster-body form .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  #roster-body label.f {
+    margin: 10px 0;
+  }
+
+  #roster-body label.f input,
+  #roster-body label.f select {
+    min-height: 50px;
+  }
+}
