@@ -15,17 +15,27 @@
 <body>
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="top">
-  <button class="ico" id="btnMenu" aria-label="Buka daftar materi">Menu</button>
-  <a class="brand" href="#/"><img src="assets/img/icon.jpg" alt="" width="36" height="36"><span>KELAS PAK ARIF</span></a>
-  <div class="grow"></div>
+  <button class="ico" id="btnMenu" aria-label="Buka daftar materi">☰</button>
+  <a class="brand" href="#/" aria-label="KELAS PAK ARIF - Beranda"><img src="assets/img/icon.jpg" alt="" width="42" height="42"><span><strong>KELAS PAK ARIF</strong><small>INFORMATIKA & KODING KECERDASAN ARTIFISIAL</small></span></a>
+  <div class="top-spacer"></div>
   <span class="chip" id="xpChip" title="Poin pengalaman"></span>
   <button class="btn ghost" id="btnTampil" aria-haspopup="dialog">Tampilan</button>
-  <a class="btn ghost" href="#/guru">Guru</a>
+  <a class="btn top-guru" href="#/guru">Area Guru <span aria-hidden="true">↗</span></a>
 </header>
+<div class="learning-ticker" role="region" aria-label="Pesan inspirasi belajar"><span class="ticker-label">✦ PESAN BELAJAR</span><div class="ticker-window"><div class="ticker-track"><span>Belajar hari ini, berkarya untuk masa depan.</span><span>Gunakan teknologi dengan cerdas, kreatif, dan bertanggung jawab.</span><span>Berani mencoba, tekun berlatih, siap berkolaborasi.</span><span>Jadilah pelajar yang kritis, kreatif, dan bijak di ruang digital.</span><span aria-hidden="true">Belajar hari ini, berkarya untuk masa depan.</span><span aria-hidden="true">Gunakan teknologi dengan cerdas, kreatif, dan bertanggung jawab.</span><span aria-hidden="true">Berani mencoba, tekun berlatih, siap berkolaborasi.</span><span aria-hidden="true">Jadilah pelajar yang kritis, kreatif, dan bijak di ruang digital.</span></div></div></div>
 <div class="shell">
   <aside class="side" id="side" aria-label="Daftar materi"></aside>
   <main id="main" tabindex="-1"><p class="mut">Memuat...</p></main>
 </div>
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand"><img src="assets/img/icon.jpg" alt="Logo Kelas Pak Arif"><div><strong>KELAS PAK ARIF</strong><span>Belajar • Berbagi • Berkembang</span></div></div>
+    <div class="footer-about"><strong>Ruang belajar digital</strong><p>Media pembelajaran Informatika dan Koding & Kecerdasan Artifisial untuk belajar, bereksplorasi, dan berkarya secara positif.</p></div>
+    <div class="footer-teacher"><strong>Pengembang & Guru</strong><p>Arif Nur Hidayat, S.Pd.<br>Guru Informatika dan KKA<br>SMP Negeri 57 Surabaya</p></div>
+  </div>
+  <div class="footer-bottom"><span>© <span id="footerYear"></span> KELAS PAK ARIF · SMP NEGERI 57 SURABAYA</span><span>Dirancang untuk belajar, berkreasi, dan bertumbuh.</span></div>
+  <div class="footer-credit">Dikembangkan dengan semangat berbagi praktik baik pendidikan · Ikon, materi, dan media mengikuti atribusi sumber masing-masing.</div>
+</footer>
 <dialog id="dlgTampil">
   <form method="dialog">
     <h2>Tampilan layar</h2>
@@ -46,6 +56,7 @@
     <button class="btn">Selesai</button>
   </form>
 </dialog>
+<script>document.getElementById("footerYear").textContent=new Date().getFullYear();</script>
 <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
