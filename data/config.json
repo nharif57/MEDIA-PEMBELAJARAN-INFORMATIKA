@@ -1,24 +1,23 @@
-{
-  "nama": "KELAS PAK ARIF",
-  "tagline": "Belajar • Berbagi • Berkembang",
-  "guru": "Arif Nur Hidayat, S.Pd.",
-  "sekolah": "SMPN 57 Surabaya",
-  "bab": [
-    "bab1",
-    "bab2",
-    "bab3",
-    "bab4"
-  ],
-  "sheetsEndpoint": "",
-  "kirimLatihan": false,
-  "backend": {
-    "tipe": "",
-    "url": "",
-    "anonKey": ""
-  },
-  "ai": {
-    "aktif": true,
-    "endpoint": "/api/tutor",
-    "batas": 15
-  }
-}
+KELAS-PAK-ARIF/
+│
+├── index.html
+│
+├── assets/
+│   └── js/
+│       ├── app.js
+│       ├── supabase-config.js
+│       ├── supabase-client.js
+│       ├── backend.js
+│       ├── guru.js
+│       ├── soal.js
+│       └── ...
+│
+├── data/
+│   ├── config.json
+│   ├── bab1.json
+│   ├── bab2.json
+│   ├── bab3.json
+│   └── bab4.json
+│
+└── api/
+    └── tutor.js
