@@ -61,3 +61,14 @@ Catatan: Bab 3 berfokus pada praktik di aplikasi (Word, Excel, PowerPoint, Canva
 `data/bab4.json`: 10 pelajaran, 14 soal latihan, 40 soal sumatif, kode ujian KPA-B4.
 Blok interaktif baru (bisa ditambah dan diedit guru di menu Bab dan materi): **Simulator kata sandi** (dihitung di perangkat, tidak dikirim ke mana pun), **Alat Caesar Cipher** dengan tantangan, **Aktivitas memilah**, dan **Kenali tanda mencurigakan** (phishing dan unggahan berisiko).
 Catatan: LKPD Bab 4 meminta siswa menulis jenis informasi, bukan data asli. Jangan meminta siswa mengetik kata sandi, nomor identitas, atau akun asli ke LKPD maupun ke situs pengecek.
+
+
+## Modul Manajemen Kelas & Peserta Didik (tambahan)
+
+Area guru memiliki tab **Kelas & siswa** yang menggunakan Supabase Auth dan tabel `academic_years`, `classes`, serta `students` yang sudah ada. Fitur meliputi tambah/nonaktifkan kelas, tambah tahun ajaran, aktivasi tahun ajaran, tambah/edit/nonaktifkan peserta didik, impor CSV dengan pratinjau validasi, dan ekspor CSV.
+
+Format CSV impor menggunakan tiga header wajib: `class_name,student_number,full_name`. Nama kelas harus cocok dengan kelas aktif di database. `student_number` adalah nomor absen dalam kelas, bukan NISN. Keunikan akhir tetap dijaga oleh constraint database.
+
+**Batasan tahap ini:** impor mendukung CSV (belum XLSX); pengeditan siswa mengubah nama dan nomor absen, sedangkan pemindahan kelas belum disediakan. Student Access belum memvalidasi identitas siswa melalui roster; halaman siswa lama belum diubah. Jangan menganggap modul ini sebagai autentikasi siswa.
+
+Sebelum deploy, pastikan kebijakan RLS untuk `academic_years`, `classes`, dan `students` mengizinkan peran staf yang dimaksud. Frontend hanya memakai Supabase Publishable Key; jangan pernah menaruh `service_role`/secret key di browser.

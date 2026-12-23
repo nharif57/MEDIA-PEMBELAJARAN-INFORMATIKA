@@ -5,6 +5,7 @@ import {kelompokDari} from './util.js';
 import {modulAjar,kisiKisi,naskah,kartu,DIMENSI} from './perangkat.js';
 import {ambilGuru,aktif as beAktif} from './backend.js';
 import {supabase, supabaseConfigured} from './supabase-client.js';
+import {viewRoster} from './roster.js';
 let DR=null,DC=null,saveT,OPEN=new Set(),REMOTE=[];
 const set=h=>{$('#main').innerHTML=h};
 const treeTxt=n=>{const o=[],w=(x,d)=>{o.push('  '.repeat(d)+x.n);(x.a||[]).forEach(c=>w(c,d+1))};if(n)w(n,0);return o.join('\n')};
@@ -80,10 +81,11 @@ export async function viewGuru(tab){
     await supabase.auth.signOut();set(`<h1>Akses ditolak</h1><div class="card"><p class="msg no">Profil tidak ditemukan atau peran akun bukan admin/guru. Periksa tabel profiles di Supabase.</p><a class="btn" href="#/">Kembali</a></div>`);return;
   }
   tab=tab||'hasil';DC=DC||structuredClone(ST.CFG);
-  const T=[['hasil','Hasil siswa'],['bab','Bab dan materi'],['soal','Bank soal latihan'],['sumatif','Sumatif akhir'],['studio','Studio AI'],['perangkat','Perangkat ajar'],['penelitian','Penelitian'],['situs','Situs dan publikasi']];
+  const T=[['hasil','Hasil siswa'],['siswa','Kelas & siswa'],['bab','Bab dan materi'],['soal','Bank soal latihan'],['sumatif','Sumatif akhir'],['studio','Studio AI'],['perangkat','Perangkat ajar'],['penelitian','Penelitian'],['situs','Situs dan publikasi']];
   const nav=`<h1>Area guru</h1><div class="tabs">${T.map(([k,v])=>`<a href="#/guru/${k}" class="${tab===k?'on':''}">${v}</a>`).join('')}<a href="#/" id="out">Keluar (${e(profile.full_name||profile.role)})</a></div>`;
   const y=scrollY;
   if(tab==='hasil')return hasil(nav);
+  if(tab==='siswa')return viewRoster(nav,profile);
   if(tab==='situs'){return situs(nav)}
   if(tab==='penelitian')return penelitian(nav);
   // tab edit bab
