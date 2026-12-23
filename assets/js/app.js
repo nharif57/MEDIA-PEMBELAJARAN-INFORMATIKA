@@ -22,41 +22,46 @@ const remed=(id,m)=>{
     : '';
 };
 
-// ---------- tampilan & perangkat ----------
-
-function applyView(){
-  const v={u:'auto',tema:'gelap',z:100,...ls.get('kpa_view',{})};
-  const w=innerWidth;
-  const d=v.u==='auto'?(w<640?'hp':w<1024?'tablet':'desktop'):v.u;
-  const h=document.documentElement;
-
-  h.dataset.d=d;
-  h.dataset.tema=v.tema;
-  h.style.setProperty('--z',v.z/100);
+// ---------- tiga mode tampilan ----------
+const VIEW_DEFAULTS={tema:'gelap',z:100};
+function readView(){
+  const saved=ls.get('kpa_view',{});
+  let u=saved.u;
+  // Migrasi preferensi versi lama ke tiga mode baru.
+  if(u==='auto'||!u) u=innerWidth<700?'hp':'computer';
+  if(u==='desktop'||u==='tablet')u='computer';
+  if(u==='proyektor')u='ifp';
+  if(!['computer','hp','ifp'].includes(u))u='computer';
+  return {...VIEW_DEFAULTS,...saved,u};
 }
-
-addEventListener('resize',applyView);
-
+function applyView(){
+  const v=readView();
+  const root=document.documentElement;
+  root.dataset.d=v.u;
+  root.dataset.tema='gelap';
+  root.style.setProperty('--z',Math.max(90,Math.min(140,+v.z||100))/100);
+  const button=$('#btnTampil');
+  if(button)button.textContent='Tampilan: '+({computer:'Komputer',hp:'HP',ifp:'IFP / Proyektor'}[v.u]);
+}
 function initView(){
-  const v={u:'auto',tema:'gelap',z:100,...ls.get('kpa_view',{})};
-  const dl2=$('#dlgTampil');
-
-  $$('input[name=u]',dl2).forEach(i=>i.checked=i.value===v.u);
-  $$('input[name=tema]',dl2).forEach(i=>i.checked=i.value===v.tema);
-
+  const dlg=$('#dlgTampil');
+  const v=readView();
+  $$('input[name=u]',dlg).forEach(i=>i.checked=i.value===v.u);
   $('#zoom').value=v.z;
-
-  dl2.addEventListener('change',()=>{
-    ls.set('kpa_view',{
-      u:$('input[name=u]:checked',dl2).value,
-      tema:$('input[name=tema]:checked',dl2).value,
-      z:+$('#zoom').value
-    });
+  const save=()=>{
+    const selected=$('input[name=u]:checked',dlg)?.value||v.u;
+    const zoom=+$('#zoom').value||100;
+    ls.set('kpa_view',{u:selected,tema:'gelap',z:zoom});
+    applyView();
+  };
+  dlg.addEventListener('change',save);
+  $('#btnTampil').onclick=()=>dlg.showModal();
+  $('#btnMenu').onclick=()=>$('#side').classList.toggle('open');
+  addEventListener('resize',()=>{
+    // Mode yang dipilih pengguna tidak berubah ketika ukuran jendela berubah.
+    if(readView().u==='hp'&&innerWidth>900) return;
     applyView();
   });
-
-  $('#btnTampil').onclick=()=>dl2.showModal();
-  $('#btnMenu').onclick=()=>$('#side').classList.toggle('open');
 }
 
 // ---------- pemuatan konfigurasi dan materi ----------
@@ -610,7 +615,7 @@ function viewLesson(id,n){
 
   document.onkeydown=e=>{
     if(
-      document.documentElement.dataset.d!=='proyektor'||
+      document.documentElement.dataset.d!=='ifp'||
       /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
     )return;
 

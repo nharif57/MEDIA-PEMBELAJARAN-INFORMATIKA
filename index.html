@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-tema="gelap" data-d="desktop">
+<html lang="id" data-tema="gelap" data-d="computer">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Lexend:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Lexend:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/app.css">
 </head>
 <body>
@@ -19,10 +19,10 @@
   <a class="brand" href="#/" aria-label="KELAS PAK ARIF - Beranda"><img src="assets/img/icon.jpg" alt="" width="42" height="42"><span><strong>KELAS PAK ARIF</strong><small>INFORMATIKA & KODING KECERDASAN ARTIFISIAL</small></span></a>
   <div class="top-spacer"></div>
   <span class="chip" id="xpChip" title="Poin pengalaman"></span>
-  <button class="btn ghost" id="btnTampil" aria-haspopup="dialog">Tampilan</button>
+  <button class="btn ghost" id="btnTampil" aria-haspopup="dialog" aria-controls="dlgTampil">Tampilan: Komputer</button>
   <a class="btn top-guru" href="#/guru">Area Guru <span aria-hidden="true">↗</span></a>
 </header>
-<div class="learning-ticker" role="region" aria-label="Pesan inspirasi belajar"><span class="ticker-label">✦ PESAN BELAJAR</span><div class="ticker-window"><div class="ticker-track"><span>Belajar hari ini, berkarya untuk masa depan.</span><span>Gunakan teknologi dengan cerdas, kreatif, dan bertanggung jawab.</span><span>Berani mencoba, tekun berlatih, siap berkolaborasi.</span><span>Jadilah pelajar yang kritis, kreatif, dan bijak di ruang digital.</span><span aria-hidden="true">Belajar hari ini, berkarya untuk masa depan.</span><span aria-hidden="true">Gunakan teknologi dengan cerdas, kreatif, dan bertanggung jawab.</span><span aria-hidden="true">Berani mencoba, tekun berlatih, siap berkolaborasi.</span><span aria-hidden="true">Jadilah pelajar yang kritis, kreatif, dan bijak di ruang digital.</span></div></div></div>
+<div class="learning-ticker" role="status" aria-label="Pesan inspirasi belajar"><span class="ticker-label">✦ PESAN BELAJAR</span><p class="ticker-message">Berpikir kritis • Berkarya kreatif • Berkolaborasi • Bijak menggunakan teknologi</p></div>
 <div class="shell">
   <aside class="side" id="side" aria-label="Daftar materi"></aside>
   <main id="main" tabindex="-1"><p class="mut">Memuat...</p></main>
@@ -39,19 +39,16 @@
 <dialog id="dlgTampil">
   <form method="dialog">
     <h2>Tampilan layar</h2>
-    <fieldset><legend>Perangkat</legend>
-      <label><input type="radio" name="u" value="auto"> Otomatis</label>
-      <label><input type="radio" name="u" value="hp"> Smartphone</label>
-      <label><input type="radio" name="u" value="tablet"> Tablet</label>
-      <label><input type="radio" name="u" value="desktop"> Komputer / Windows</label>
-      <label><input type="radio" name="u" value="proyektor"> Proyektor (huruf besar, kontras tinggi)</label>
+    <p class="mut">Pilih tampilan sesuai perangkat dan situasi belajar. Pengaturan tersimpan otomatis.</p>
+    <fieldset><legend>Mode tampilan</legend>
+      <label class="mode-choice"><input type="radio" name="u" value="computer"><span><strong>Komputer</strong><small>Untuk guru dan pengelolaan materi.</small></span></label>
+      <label class="mode-choice"><input type="radio" name="u" value="hp"><span><strong>HP</strong><small>Untuk siswa menggunakan smartphone.</small></span></label>
+      <label class="mode-choice"><input type="radio" name="u" value="ifp"><span><strong>IFP / Proyektor</strong><small>Huruf dan tombol besar, kontras tinggi untuk pembelajaran klasikal.</small></span></label>
     </fieldset>
-    <fieldset><legend>Tema</legend>
-      <label><input type="radio" name="tema" value="gelap"> Gelap</label>
-      <label><input type="radio" name="tema" value="terang"> Terang</label>
-    </fieldset>
-    <fieldset><legend>Ukuran huruf</legend>
+    <p class="mode-theme-note">Tema Dark Premium aktif di seluruh mode.</p>
+    <fieldset class="zoom-setting"><legend>Ukuran huruf</legend>
       <input type="range" id="zoom" min="90" max="140" step="5" aria-label="Ukuran huruf">
+      <small class="mut">Mode IFP otomatis menggunakan ukuran dasar lebih besar.</small>
     </fieldset>
     <button class="btn">Selesai</button>
   </form>
