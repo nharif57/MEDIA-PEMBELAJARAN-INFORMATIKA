@@ -231,3 +231,22 @@ html[data-d="ifp"] input,html[data-d="ifp"] select,html[data-d="ifp"] textarea{f
 @media(max-width:900px){html[data-d="computer"] .shell{display:block}html[data-d="computer"] #main{padding:1.2rem}}
 @media(max-width:600px){.learning-ticker{gap:.55rem;padding:.55rem .75rem}.ticker-label{font-size:.58rem}.ticker-message{font-size:.7rem}.brand small{letter-spacing:.04em}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ===== FIX KHUSUS MODE KOMPUTER: HALAMAN TANPA SIDEBAR =====
+   Saat #side kosong (mis. latihan/pemanasan), display:none menghapusnya
+   dari grid tetapi dua kolom shell lama tetap aktif. Akibatnya #main
+   jatuh ke kolom pertama selebar 260px. Jadikan satu kolom penuh. */
+@media (min-width: 901px) {
+  html[data-d="computer"] .shell:has(> #side:empty) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html[data-d="computer"] .shell:has(> #side:empty) > #main {
+    grid-column: 1 / -1;
+    width: min(100%, 1480px);
+    max-width: 1480px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 3vw, 3rem) clamp(1.5rem, 3.2vw, 3.5rem);
+  }
+}
