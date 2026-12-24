@@ -1,23 +1,35 @@
 import {$,esc,P,saveP,toast,xpChip,setStudentContext,clearStudentContext,hydrateStudentLearningState} from './util.js';
 
 let authenticatedStudent = null;
+let sessionCheckPromise = null;
+let sessionCheckedAt = 0;
+const SESSION_CHECK_TTL = 8000;
 export const isStudentAuthenticated = () => !!authenticatedStudent;
 export const getAuthenticatedStudent = () => authenticatedStudent;
-export async function initializeStudentSession(){
-  try{
-    const data=await request(API.session,{method:'GET'});
-    if(data.authenticated&&data.student){
-      authenticatedStudent=data.student;
-      setStudentContext(data.student.id);
-      await hydrateStudentLearningState();
-      const p=P();
-      p.nama=data.student.full_name;p.kelas=data.student.class_name;
-      p.student_id=data.student.id;p.student_number=String(data.student.student_number);p.student_verified=true;
-      saveP(p);
-      return data.student;
-    }
-  }catch(error){console.warn('[Student Access] Sesi awal:',error.message)}
-  authenticatedStudent=null;clearStudentContext();xpChip();return null;
+export async function initializeStudentSession({force=false}={}){
+  const now=Date.now();
+  if(!force&&sessionCheckPromise)return sessionCheckPromise;
+  if(!force&&sessionCheckedAt&&now-sessionCheckedAt<SESSION_CHECK_TTL)return authenticatedStudent;
+  sessionCheckPromise=(async()=>{
+    try{
+      const data=await request(API.session,{method:'GET'});
+      if(data.authenticated&&data.student){
+        const changed=authenticatedStudent?.id!==data.student.id;
+        authenticatedStudent=data.student;
+        sessionCheckedAt=Date.now();
+        if(changed)setStudentContext(data.student.id);
+        const p=P();
+        p.nama=data.student.full_name;p.kelas=data.student.class_name;
+        p.student_id=data.student.id;p.student_number=String(data.student.student_number);p.student_verified=true;
+        saveP(p);
+        // Sinkronisasi progres tidak menghalangi tampilan konfirmasi/halaman utama.
+        if(changed)hydrateStudentLearningState().catch(error=>console.warn('[Student Sync]',error.message));
+        return data.student;
+      }
+    }catch(error){console.warn('[Student Access] Sesi awal:',error.message)}
+    authenticatedStudent=null;sessionCheckedAt=Date.now();clearStudentContext();xpChip();return null;
+  })();
+  try{return await sessionCheckPromise}finally{sessionCheckPromise=null}
 }
 
 const API={
@@ -99,7 +111,9 @@ function renderLogin(classes,message=''){
       const student=data.student;
       authenticatedStudent=student;
       setStudentContext(student.id);
-      await hydrateStudentLearningState();
+      // Tampilkan konfirmasi login segera; sinkronisasi progres berjalan di belakang.
+      hydrateStudentLearningState().catch(error=>console.warn('[Student Sync]',error.message));
+      sessionCheckedAt=Date.now();
       const profile=P();
       profile.nama=student.full_name;
       profile.kelas=student.class_name;
@@ -156,6 +170,8 @@ async function logout(){
     return;
   }
   authenticatedStudent=null;
+  sessionCheckPromise=null;
+  sessionCheckedAt=0;
   sessionStorage.removeItem('kpa_student_display');
   clearStudentContext();
   xpChip();

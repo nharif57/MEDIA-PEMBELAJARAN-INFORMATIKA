@@ -222,20 +222,19 @@ async function boot(){
     }
   }
 
-  // Muat seluruh BAB satu per satu.
-  for(const id of daftarBab){
-    try{
-      const course=await loadCourse(id);
-      COURSES[id]=course;
-
-      console.info(
-        `[KELAS PAK ARIF] ${id} berhasil dimuat: ${course.pelajaran.length} pelajaran.`
-      );
-    }catch(error){
-      gagal.push({id,pesan:error.message});
-      console.error(`[KELAS PAK ARIF] Gagal memuat ${id}:`,error);
+  // Muat BAB secara paralel agar waktu tunggu tidak menumpuk.
+  // Kegagalan satu BAB tidak menghentikan BAB lainnya.
+  const hasilBab=await Promise.allSettled(daftarBab.map(id=>loadCourse(id)));
+  hasilBab.forEach((hasil,index)=>{
+    const id=daftarBab[index];
+    if(hasil.status==='fulfilled'){
+      COURSES[id]=hasil.value;
+      console.info(`[KELAS PAK ARIF] ${id} berhasil dimuat: ${hasil.value.pelajaran.length} pelajaran.`);
+    }else{
+      gagal.push({id,pesan:hasil.reason?.message||'Gagal dimuat'});
+      console.error(`[KELAS PAK ARIF] Gagal memuat ${id}:`,hasil.reason);
     }
-  }
+  });
 
   const jumlahBerhasil=daftarBab.filter(id=>validCourse(COURSES[id])).length;
 
