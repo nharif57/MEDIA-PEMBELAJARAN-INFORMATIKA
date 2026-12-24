@@ -3,6 +3,7 @@ export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 export const md=s=>esc(s).split(/\n{2,}/).map(p=>`<p>${p.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}</p>`).join('');
 // Data akademik lokal dipisahkan per student_id. Preferensi perangkat tetap global.
 let activeStudentId = null;
+let serverGamificationProfile = null;
 let studentStateReady = false;
 let syncTimer = null;
 let syncInFlight = false;
@@ -10,6 +11,7 @@ let syncQueued = false;
 const PERSONAL_KEYS = ['kpa_profil','kpa_hasil','kpa_leitner','kpa_streak'];
 const PERSONAL_PREFIXES = ['kpa_lkpd_','kpa_studio_','kpa_xp_','kpa_ds_'];
 export const setStudentContext = studentId => {
+  serverGamificationProfile = null;
   activeStudentId = /^[0-9a-f-]{36}$/i.test(String(studentId||'')) ? String(studentId) : null;
   studentStateReady = false;
 };
@@ -18,6 +20,10 @@ export const clearStudentContext = () => {
   clearTimeout(syncTimer); syncQueued = false;
 };
 export const currentStudentId = () => activeStudentId;
+export const setServerGamificationProfile = profile => {
+  serverGamificationProfile = profile && typeof profile === 'object' ? profile : null;
+  xpChip();
+};
 const isPersonalKey = k => PERSONAL_KEYS.includes(k) || PERSONAL_PREFIXES.some(prefix => String(k).startsWith(prefix));
 const storageKey = k => isPersonalKey(k) ? (activeStudentId ? `${k}::student:${activeStudentId}` : null) : k;
 export const ls={
@@ -106,7 +112,7 @@ export async function hydrateStudentLearningState(){
     return false;
   }
 }
-export const xpChip=()=>{const p=P(),e=$('#xpChip');if(e)e.textContent=`Lv ${Math.floor(p.xp/100)+1} · ${p.xp} XP`};
+export const xpChip=()=>{const p=P(),e=$('#xpChip');if(e){const xp=serverGamificationProfile?Math.max(0,Number(serverGamificationProfile.xp_total)||0):p.xp;const level=serverGamificationProfile?Math.max(1,Number(serverGamificationProfile.level)||1):Math.floor(p.xp/100)+1;e.textContent=`Lv ${level} · ${xp} XP`;if(serverGamificationProfile){e.title='XP dan level resmi dari server';e.dataset.source='server'}else{e.title='Poin pengalaman';delete e.dataset.source}}};
 export function addXP(n,badge){if(!activeStudentId)return;const p=P();p.xp+=n;if(badge&&!p.badge.includes(badge))p.badge.push(badge);saveP(p)}
 let tt;export function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');e.style.cssText='position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--ok);color:#00231a;padding:.6rem 1.2rem;border-radius:99px;font-weight:700;z-index:50';document.body.append(e)}e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2200)}
 export function dl(name,text,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()}
