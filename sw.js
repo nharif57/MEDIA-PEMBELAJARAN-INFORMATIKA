@@ -1,6 +1,28 @@
-const V='kpa-v8-gamification-ui';
-self.addEventListener('install',()=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
-// Jaringan lebih dulu agar materi dan kode selalu terbaru; cache hanya cadangan saat offline
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith('http'))return;
-  e.respondWith(fetch(r).then(x=>{if(x.ok||x.type==='opaque'){const y=x.clone();caches.open(V).then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r)))});
+const V='kpa-v9-performance-security';
+const STATIC_PATH=/\/(?:assets\/(?:css|js|img)\/|data\/)[^?]*\.(?:css|js|jpg|jpeg|png|webp|svg|json)$/i;
+self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',event=>event.waitUntil(
+  caches.keys()
+    .then(keys=>Promise.all(keys.filter(key=>key.startsWith('kpa-')&&key!==V).map(key=>caches.delete(key))))
+    .then(()=>self.clients.claim())
+));
+self.addEventListener('fetch',event=>{
+  const request=event.request;
+  if(request.method!=='GET')return;
+  const url=new URL(request.url);
+  // API, autentikasi, data siswa, dan lintas-origin selalu langsung ke jaringan.
+  if(url.origin!==self.location.origin||url.pathname.startsWith('/api/'))return;
+  if(!STATIC_PATH.test(url.pathname))return;
+  event.respondWith((async()=>{
+    const cache=await caches.open(V);
+    try{
+      const response=await fetch(request,{cache:'no-cache'});
+      if(response.ok&&response.type==='basic')await cache.put(request,response.clone());
+      return response;
+    }catch(error){
+      const cached=await cache.match(request);
+      if(cached)return cached;
+      throw error;
+    }
+  })());
+});
