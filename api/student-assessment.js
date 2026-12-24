@@ -95,8 +95,25 @@ module.exports = async (req, res) => {
     const violations = Number.isInteger(Number(body.violation_count)) ? clamp(Number(body.violation_count), 0, 100) : 0;
     const answerPayload = normalized.map((item, i) => ({ question_index: item.question_index, answer: item.answer, provisional_item_score: Math.round(scores[i] * 10000) / 10000 }));
 
+    const awardReward = async attemptId => {
+      try {
+        const reward = await rest('rpc/kpa_award_assessment_xp', {
+          method: 'POST',
+          body: JSON.stringify({ p_student_id: auth.studentId, p_attempt_id: attemptId })
+        });
+        return { ok: true, ...reward };
+      } catch (error) {
+        // Asesmen sudah tersimpan; kegagalan reward tidak boleh menghilangkan hasil siswa.
+        console.error('assessment reward pending:', error.message, error.details || '');
+        return { ok: false, pending: true };
+      }
+    };
+
     const existing = await rest(`student_assessment_attempts?select=id,objective_score,provisional_score,correct_points,score_status,essay_pending,submitted_at&student_id=eq.${auth.studentId}&client_attempt_id=eq.${clientAttemptId}&limit=1`);
-    if (existing?.length) return res.status(200).json({ ok: true, duplicate: true, attempt: existing[0] });
+    if (existing?.length) {
+      const reward = await awardReward(existing[0].id);
+      return res.status(200).json({ ok: true, duplicate: true, attempt: existing[0], reward });
+    }
 
     const rows = await rest('student_assessment_attempts', {
       method: 'POST',
@@ -118,7 +135,22 @@ module.exports = async (req, res) => {
       })
     });
     const row = rows?.[0];
-    return res.status(201).json({ ok: true, duplicate: false, attempt: row ? { id: row.id, objective_score: row.objective_score, provisional_score: row.provisional_score, correct_points: row.correct_points, score_status: row.score_status, essay_pending: row.essay_pending, submitted_at: row.submitted_at } : null });
+    if (!row) throw new Error('Asesmen tersimpan tetapi respons baris tidak tersedia.');
+    const reward = await awardReward(row.id);
+    return res.status(201).json({
+      ok: true,
+      duplicate: false,
+      attempt: {
+        id: row.id,
+        objective_score: row.objective_score,
+        provisional_score: row.provisional_score,
+        correct_points: row.correct_points,
+        score_status: row.score_status,
+        essay_pending: row.essay_pending,
+        submitted_at: row.submitted_at
+      },
+      reward
+    });
   } catch (error) {
     console.error('student-assessment:', error.message, error.details || '');
     if (error.status === 409) return res.status(409).json({ error: 'Percobaan ini sudah pernah dikirim.' });
