@@ -5,7 +5,7 @@ import {$,$$,esc,md,ls,shuffle,ST,GAYA,LEVEL,P,saveP,xpChip,addXP,toast,dl,kirim
 import {setCtx,BLK_X,initBlocks} from './blocks.js';
 import * as Q from './soal.js';
 import {viewGuru} from './guru.js';
-import {viewStudentAccess} from './student-access.js';
+import {viewStudentAccess,isStudentAuthenticated,initializeStudentSession} from './student-access.js';
 import {viewStudio} from './studio.js';
 import {viewPemanasan,jatuhTempo} from './pemanasan.js';
 import * as BE from './backend.js';
@@ -249,6 +249,7 @@ async function boot(){
     );
   }
 
+  await initializeStudentSession();
   addEventListener('hashchange',route);
   route();
 }
@@ -275,6 +276,12 @@ function route(){
 
   if(a==='guru')return viewGuru(id);
   if(a==='student-access')return viewStudentAccess();
+  // Area belajar hanya boleh dibuka setelah sesi siswa diverifikasi server.
+  if(!isStudentAuthenticated()){
+    if(location.hash!=='#/student-access')location.hash='#/student-access';
+    else viewStudentAccess();
+    return;
+  }
   if(a==='pemanasan')return viewPemanasan();
   if(a==='riset')return viewRiset();
 
@@ -339,8 +346,8 @@ function viewHome(){
         <h1>Belajar Informatika dengan caramu sendiri</h1>
         <p class="mut">
           ${esc(CFG.guru)} · ${esc(CFG.sekolah)}.
-          Pilih gaya belajar dan levelmu, lalu pilih bab.
-          Materi akan menyesuaikan. Tanpa akun, langsung belajar.
+          Masuk menggunakan identitas kelas untuk melihat perjalanan belajarmu.
+          Pilih gaya belajar dan level, lalu pelajari BAB 1–4.
         </p>
       </div>
       <img src="assets/img/logo.jpg"
@@ -355,12 +362,12 @@ function viewHome(){
       <div class="grid">
         <div>
           <label class="f" for="pn">Nama</label>
-          <input type="text" id="pn" value="${esc(p.nama)}" autocomplete="name">
+          <input type="text" id="pn" value="${esc(p.nama)}" autocomplete="name" readonly aria-readonly="true">
         </div>
 
         <div>
           <label class="f" for="pk">Kelas / no. absen</label>
-          <input type="text" id="pk" value="${esc(p.kelas)}">
+          <input type="text" id="pk" value="${esc(p.kelas)}" readonly aria-readonly="true">
         </div>
 
         ${CFG.penelitian?.aktif
@@ -392,7 +399,7 @@ function viewHome(){
         ).join('')}
       </div>
 
-      <p class="mut">Boleh diubah kapan saja. Tersimpan di perangkat ini.</p>
+      <p class="mut">Identitas dikelola guru. Preferensi belajar dapat disesuaikan.</p>
 
       ${p.badge.length
         ? `<p><strong>Lencana:</strong> ${p.badge.map(esc).join(', ')}</p>`
@@ -449,8 +456,7 @@ function viewHome(){
   const sv=()=>{
     const q=P();
 
-    q.nama=$('#pn').value;
-    q.kelas=$('#pk').value;
+    // Nama dan kelas berasal dari identitas terverifikasi; tidak dapat diedit dari profil.
 
     if($('#pc'))q.kode=$('#pc').value.trim().toUpperCase();
 

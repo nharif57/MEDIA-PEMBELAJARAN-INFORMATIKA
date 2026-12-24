@@ -1,4 +1,23 @@
-import {$,esc,P,saveP,toast} from './util.js';
+import {$,esc,P,saveP,toast,xpChip,setStudentContext,clearStudentContext} from './util.js';
+
+let authenticatedStudent = null;
+export const isStudentAuthenticated = () => !!authenticatedStudent;
+export const getAuthenticatedStudent = () => authenticatedStudent;
+export async function initializeStudentSession(){
+  try{
+    const data=await request(API.session,{method:'GET'});
+    if(data.authenticated&&data.student){
+      authenticatedStudent=data.student;
+      setStudentContext(data.student.id);
+      const p=P();
+      p.nama=data.student.full_name;p.kelas=data.student.class_name;
+      p.student_id=data.student.id;p.student_number=String(data.student.student_number);p.student_verified=true;
+      saveP(p);
+      return data.student;
+    }
+  }catch(error){console.warn('[Student Access] Sesi awal:',error.message)}
+  authenticatedStudent=null;clearStudentContext();xpChip();return null;
+}
 
 const API={
   classes:'/api/student-classes',
@@ -77,6 +96,8 @@ function renderLogin(classes,message=''){
       });
       if(!data.ok||!data.student)throw new Error('Server belum mengembalikan identitas siswa.');
       const student=data.student;
+      authenticatedStudent=student;
+      setStudentContext(student.id);
       const profile=P();
       profile.nama=student.full_name;
       profile.kelas=student.class_name;
@@ -132,10 +153,10 @@ async function logout(){
     if(button){button.disabled=false;button.textContent='Keluar dari sesi'}
     return;
   }
+  authenticatedStudent=null;
   sessionStorage.removeItem('kpa_student_display');
-  const profile=P();
-  profile.nama='';profile.kelas='';delete profile.student_id;delete profile.student_number;delete profile.student_verified;
-  saveP(profile);
+  clearStudentContext();
+  xpChip();
   toast('Kamu sudah keluar dari sesi belajar.');
   location.hash='#/student-access';
 }
@@ -143,21 +164,10 @@ async function logout(){
 export async function viewStudentAccess(){
   $('#side').innerHTML='';
   $('#main').innerHTML='<div class="card"><p class="mut">Memeriksa sesi dan menyiapkan akses siswa...</p></div>';
-  try{
-    const session=await request(API.session,{method:'GET'});
-    if(session.authenticated&&session.student){
-      const p=P();
-      p.nama=session.student.full_name;
-      p.kelas=session.student.class_name;
-      p.student_id=session.student.id;
-      p.student_number=String(session.student.student_number);
-      p.student_verified=true;
-      saveP(p);
-      sessionStorage.setItem('kpa_student_display',JSON.stringify({id:p.student_id,name:p.nama,className:p.kelas,number:p.student_number}));
-      return renderAuthenticated(session.student);
-    }
-  }catch(error){
-    console.warn('[Student Access] Pemeriksaan sesi:',error.message);
+  const currentStudent=await initializeStudentSession();
+  if(currentStudent){
+    sessionStorage.setItem('kpa_student_display',JSON.stringify({id:currentStudent.id,name:currentStudent.full_name,className:currentStudent.class_name,number:String(currentStudent.student_number)}));
+    return renderAuthenticated(currentStudent);
   }
   try{
     const data=await request(API.classes,{method:'GET'});
