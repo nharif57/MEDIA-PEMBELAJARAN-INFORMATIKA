@@ -343,3 +343,20 @@ html[data-d="ifp"] input,html[data-d="ifp"] select,html[data-d="ifp"] textarea{f
 .student-access-actions{display:flex;gap:.65rem;flex-wrap:wrap;margin-top:.8rem}
 .student-access-actions .btn{flex:1 1 180px;text-align:center}
 @media(max-width:600px){.student-access-link{font-size:.72rem!important;padding:.4rem .55rem!important}.student-access-wrap{margin:.4rem auto}}
+
+
+/* NEXT GEN 3C - ringkasan gamifikasi berbasis data server */
+.kpa-gamification-card{border-color:rgba(0,194,255,.32);background:linear-gradient(135deg,rgba(10,132,255,.13),rgba(0,194,255,.055));}
+.kpa-gamification-head{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.kpa-level-mark{display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;font-size:1.5rem;color:#ffd166;background:rgba(255,209,102,.12);border:1px solid rgba(255,209,102,.4)}
+.kpa-xp-track{height:11px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:.85rem 0 .4rem}
+.kpa-xp-track i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#00c2ff,#ffd166);transition:width .35s ease}
+.kpa-xp-caption{margin:.35rem 0 1rem}
+.kpa-gamification-section{margin-top:1rem}
+.kpa-gamification-section h3{font-size:1rem;margin-bottom:.55rem}
+.kpa-badge-list{display:flex;flex-wrap:wrap;gap:.5rem}
+.kpa-badge{display:inline-flex;align-items:center;gap:.35rem;padding:.45rem .7rem;border-radius:999px;border:1px solid rgba(255,209,102,.35);background:rgba(255,209,102,.09);font-size:.9rem}
+.kpa-reward-list{list-style:none;padding:0;margin:.3rem 0;display:grid;gap:.4rem}
+.kpa-reward-list li{display:flex;justify-content:space-between;gap:1rem;padding:.45rem .6rem;border-radius:.6rem;background:rgba(0,0,0,.12)}
+.kpa-reward-list strong{white-space:nowrap;color:#ffd166}
+.kpa-server-note{font-size:.78rem;color:var(--muted,#a9bfd2);margin:.9rem 0 0}
