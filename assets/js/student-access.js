@@ -1,4 +1,4 @@
-import {$,esc,P,saveP,toast,xpChip,setStudentContext,clearStudentContext} from './util.js';
+import {$,esc,P,saveP,toast,xpChip,setStudentContext,clearStudentContext,hydrateStudentLearningState} from './util.js';
 
 let authenticatedStudent = null;
 export const isStudentAuthenticated = () => !!authenticatedStudent;
@@ -9,6 +9,7 @@ export async function initializeStudentSession(){
     if(data.authenticated&&data.student){
       authenticatedStudent=data.student;
       setStudentContext(data.student.id);
+      await hydrateStudentLearningState();
       const p=P();
       p.nama=data.student.full_name;p.kelas=data.student.class_name;
       p.student_id=data.student.id;p.student_number=String(data.student.student_number);p.student_verified=true;
@@ -98,6 +99,7 @@ function renderLogin(classes,message=''){
       const student=data.student;
       authenticatedStudent=student;
       setStudentContext(student.id);
+      await hydrateStudentLearningState();
       const profile=P();
       profile.nama=student.full_name;
       profile.kelas=student.class_name;
