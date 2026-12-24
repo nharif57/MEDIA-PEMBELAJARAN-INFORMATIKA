@@ -95,7 +95,7 @@ module.exports = async (req, res) => {
     const violations = Number.isInteger(Number(body.violation_count)) ? clamp(Number(body.violation_count), 0, 100) : 0;
     const answerPayload = normalized.map((item, i) => ({ question_index: item.question_index, answer: item.answer, provisional_item_score: Math.round(scores[i] * 10000) / 10000 }));
 
-    const existing = await rest(`student_assessment_attempts?select=id,objective_score,provisional_score,score_status,essay_pending,submitted_at&student_id=eq.${auth.studentId}&client_attempt_id=eq.${clientAttemptId}&limit=1`);
+    const existing = await rest(`student_assessment_attempts?select=id,objective_score,provisional_score,correct_points,score_status,essay_pending,submitted_at&student_id=eq.${auth.studentId}&client_attempt_id=eq.${clientAttemptId}&limit=1`);
     if (existing?.length) return res.status(200).json({ ok: true, duplicate: true, attempt: existing[0] });
 
     const rows = await rest('student_assessment_attempts', {
@@ -118,7 +118,7 @@ module.exports = async (req, res) => {
       })
     });
     const row = rows?.[0];
-    return res.status(201).json({ ok: true, duplicate: false, attempt: row ? { id: row.id, objective_score: row.objective_score, provisional_score: row.provisional_score, score_status: row.score_status, essay_pending: row.essay_pending, submitted_at: row.submitted_at } : null });
+    return res.status(201).json({ ok: true, duplicate: false, attempt: row ? { id: row.id, objective_score: row.objective_score, provisional_score: row.provisional_score, correct_points: row.correct_points, score_status: row.score_status, essay_pending: row.essay_pending, submitted_at: row.submitted_at } : null });
   } catch (error) {
     console.error('student-assessment:', error.message, error.details || '');
     if (error.status === 409) return res.status(409).json({ error: 'Percobaan ini sudah pernah dikirim.' });
