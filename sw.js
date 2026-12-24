@@ -1,4 +1,4 @@
-const V='kpa-v7-assessment-engine';
+const V='kpa-v8-gamification-ui';
 self.addEventListener('install',()=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 // Jaringan lebih dulu agar materi dan kode selalu terbaru; cache hanya cadangan saat offline
