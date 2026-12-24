@@ -12,7 +12,7 @@ module.exports = async (req, res) => {
 
   try {
     const tokenHash = hashToken(token);
-    const sessions = await rest(`student_sessions?select=id,student_id,class_id,expires_at,revoked_at&token_hash=eq.${tokenHash}&revoked_at=is.null&expires_at=gt.${encodeURIComponent(new Date().toISOString())}&limit=1`);
+    const sessions = await rest(`student_sessions?select=id,student_id,class_id,expires_at,revoked_at,last_seen_at&token_hash=eq.${tokenHash}&revoked_at=is.null&expires_at=gt.${encodeURIComponent(new Date().toISOString())}&limit=1`);
     const session = sessions?.[0];
     if (!session) return res.status(401).json({ authenticated: false });
 
@@ -34,10 +34,15 @@ module.exports = async (req, res) => {
     const year = years?.[0];
     if (!year) return res.status(401).json({ authenticated: false });
 
-    await rest(`student_sessions?id=eq.${session.id}`, {
-      method: 'PATCH', headers: { Prefer: 'return=minimal' },
-      body: JSON.stringify({ last_seen_at: new Date().toISOString() })
-    });
+    // Hindari UPDATE database pada setiap pemeriksaan sesi.
+    // last_seen_at cukup diperbarui maksimal sekali setiap lima menit.
+    const lastSeen = session.last_seen_at ? Date.parse(session.last_seen_at) : 0;
+    if (!Number.isFinite(lastSeen) || Date.now() - lastSeen > 5 * 60 * 1000) {
+      await rest(`student_sessions?id=eq.${session.id}`, {
+        method: 'PATCH', headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ last_seen_at: new Date().toISOString() })
+      });
+    }
     return res.status(200).json({ authenticated: true, student: safeStudent(student, classroom, year) });
   } catch (error) {
     console.error('student-session:', error.message);
