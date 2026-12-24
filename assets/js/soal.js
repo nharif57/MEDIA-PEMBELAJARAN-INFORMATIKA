@@ -4,7 +4,7 @@ export const TIPE={pg:'Pilihan ganda',pgk:'Pilihan ganda kompleks',bs:'Benar-Sal
 export const PETUNJUK={pg:'Pilih satu jawaban yang paling tepat.',pgk:'Pilih semua jawaban yang benar (boleh lebih dari satu).',bs:'Tentukan setiap pernyataan Benar atau Salah.',jodoh:'Pasangkan setiap butir kiri dengan pilihan yang sesuai.',esai:'Tulis jawabanmu dengan kalimat sendiri.'};
 export function prep(s,k){
   const t=s.tipe||'pg',q={t,q:s.q,jelas:s.jelas,p:s.p,k,raw:s,petunjuk:s.petunjuk||[]};
-  if(t==='pg'||t==='pgk'){const ok=t==='pg'?[s.jawab]:(s.jawab||[]);q.o=shuffle(s.opsi.map((x,i)=>({t:x,ok:ok.includes(i),mis:s.miskonsepsi?.[i]})));q.a=t==='pg'?null:[]}
+  if(t==='pg'||t==='pgk'){const ok=t==='pg'?[s.jawab]:(s.jawab||[]);q.o=shuffle(s.opsi.map((x,i)=>({t:x,idx:i,ok:ok.includes(i),mis:s.miskonsepsi?.[i]})));q.a=t==='pg'?null:[]}
   if(t==='bs'){q.st=s.pernyataan;q.a=s.pernyataan.map(()=>null)}
   if(t==='jodoh'){q.l=s.pasangan.map(x=>x.l);q.r=shuffle(s.pasangan.map((x,i)=>({t:x.r,i})));q.a=s.pasangan.map(()=>null)}
   if(t==='esai')q.a='';

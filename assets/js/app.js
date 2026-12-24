@@ -1099,7 +1099,7 @@ function runSet(id,o){
     },1000);
   }
 
-  function finish(){
+  async function finish(){
     if(done)return;
 
     done=true;
@@ -1107,7 +1107,7 @@ function runSet(id,o){
 
     const sc=T.map(Q.score);
     const sum=sc.reduce((a,b)=>a+b,0);
-    const skor=Math.round(sum/T.length*100);
+    let skor=Math.round(sum/T.length*100);
     const miss={};
 
     T.forEach((q,k)=>{
@@ -1115,6 +1115,15 @@ function runSet(id,o){
         miss[q.p]=(miss[q.p]||0)+1;
       }
     });
+
+    const assessmentMode=!o.mode?(o.aman?'ujian':'sumatif-latihan'):null;
+    const clientAttemptId=assessmentMode&&crypto.randomUUID?crypto.randomUUID():null;
+    const answersForServer=T.map(q=>{
+      let answer=q.a;
+      if(q.t==='pg') answer=q.a===null?null:(q.o[q.a]?.idx??null);
+      else if(q.t==='pgk') answer=q.a.map(index=>q.o[index]?.idx).filter(Number.isInteger);
+      return {question_index:q.k,answer};
+    }).sort((a,b)=>a.question_index-b.question_index);
 
     const h={
       waktu:new Date().toISOString(),
@@ -1130,27 +1139,67 @@ function runSet(id,o){
       total:T.length,
       pelanggaran:viol,
       menit:Math.round((Date.now()-t0)/60000),
-      detail:T.map((q,k)=>({
-        k:q.k,
-        s:Math.round(sc[k]*100)/100
-      })),
-      esai:T.filter(q=>q.t==='esai'&&q.a.trim()).map(q=>({
-        q:q.q,
-        a:q.a
-      }))
+      detail:T.map((q,k)=>({k:q.k,s:Math.round(sc[k]*100)/100})),
+      esai:T.filter(q=>q.t==='esai'&&q.a.trim()).map(q=>({q:q.q,a:q.a})),
+      sync_status:assessmentMode?'pending':'local',
+      ...(assessmentMode?{client_attempt_id:clientAttemptId}:{})
     };
+
+    let serverAttempt=null;
+    let syncError='';
+    const assessmentPayload=assessmentMode?{
+      chapter_id:id,
+      assessment_type:assessmentMode,
+      client_attempt_id:clientAttemptId,
+      answers:answersForServer,
+      duration_seconds:Math.max(0,Math.round((Date.now()-t0)/1000)),
+      violation_count:viol
+    }:null;
+    const sendAssessment=async()=>{
+      if(!clientAttemptId) throw new Error('Browser tidak mendukung pembuatan ID percobaan yang aman.');
+      const response=await fetch('/api/student-assessment',{
+        method:'POST',
+        credentials:'same-origin',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(assessmentPayload)
+      });
+      const result=await response.json().catch(()=>({}));
+      if(!response.ok||!result.ok||!result.attempt) throw new Error(result.error||`HTTP ${response.status}`);
+      return result.attempt;
+    };
+    const applyServerAttempt=attempt=>{
+      serverAttempt=attempt;
+      h.client_attempt_id=clientAttemptId;
+      h.server_attempt_id=attempt.id;
+      h.score_status=attempt.score_status;
+      h.essay_pending=!!attempt.essay_pending;
+      h.objective_score=Number(attempt.objective_score||0);
+      h.provisional_score=Number(attempt.provisional_score||0);
+      h.skor=h.score_status==='final'?h.objective_score:h.provisional_score;
+      h.benar=Number(attempt.correct_points||0);
+      h.sync_status='synced';
+      delete h.sync_error;
+      skor=h.skor;
+    };
+    if(assessmentMode){
+      try{
+        applyServerAttempt(await sendAssessment());
+      }catch(error){
+        syncError=error.message||'Hasil belum berhasil disimpan.';
+        h.sync_status='pending';
+        h.sync_error=syncError;
+      }
+    }
 
     const all=ls.get('kpa_hasil',[]);
     all.push(h);
     ls.set('kpa_hasil',all);
 
-    if(o.aman||ST.CFG.kirimLatihan){
+    if(!assessmentMode&&(o.aman||ST.CFG.kirimLatihan)){
       kirim(h);
     }
 
-    if(!o.mode){
-      addXP(Math.round(skor/2));
-    }
+    // XP untuk asesmen diberikan pada tahap Gamification setelah aturan server tervalidasi.
 
     const rev=o.aman
       ? ''
@@ -1181,6 +1230,7 @@ function runSet(id,o){
               ? 'Jawabanmu sudah tercatat.'
               : `Nilai ${h.benar} dari ${T.length} poin.`
           }
+          <span id="assessmentSyncStatus">${assessmentMode&&serverAttempt?(serverAttempt.score_status==='provisional'?'Hasil tersimpan; nilai masih sementara karena jawaban esai menunggu pemeriksaan guru.':'Hasil tersimpan dan tervalidasi di server.'):''}${assessmentMode&&syncError?`Hasil belum tersimpan ke server (${esc(syncError)}). Silakan coba kirim ulang.`:''}</span>
 
           ${
             o.aman&&!o.mode
@@ -1189,6 +1239,7 @@ function runSet(id,o){
           }
         </p>
 
+        ${assessmentMode&&syncError?'<button class="btn" id="retryAssessment" type="button">Coba kirim hasil lagi</button>':''}
         <a class="btn" href="${COURSES[id]?'#/c/'+id:'#/'}">
           ${COURSES[id]?'Kembali ke bab':'Ke beranda'}
         </a>
@@ -1197,6 +1248,28 @@ function runSet(id,o){
       ${COURSES[id]?remed(id,miss):''}
       ${rev}
     `);
+
+    const retry=$('#retryAssessment');
+    if(retry){
+      retry.onclick=async()=>{
+        retry.disabled=true;
+        retry.textContent='Mengirim...';
+        try{
+          applyServerAttempt(await sendAssessment());
+          const records=ls.get('kpa_hasil',[]);
+          const record=records.find(x=>x.client_attempt_id===clientAttemptId);
+          if(record){Object.assign(record,h);ls.set('kpa_hasil',records)}
+          retry.remove();
+          const status=$('#assessmentSyncStatus');
+          if(status)status.textContent=serverAttempt.score_status==='provisional'?'Hasil tersimpan; nilai masih sementara karena jawaban esai menunggu pemeriksaan guru.':'Hasil tersimpan dan tervalidasi di server.';
+          toast('Hasil asesmen berhasil disimpan.');
+        }catch(error){
+          retry.disabled=false;
+          retry.textContent='Coba kirim hasil lagi';
+          toast(error.message||'Pengiriman belum berhasil.');
+        }
+      };
+    }
   }
 
   draw();
