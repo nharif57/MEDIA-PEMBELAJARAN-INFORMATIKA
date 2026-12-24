@@ -10,6 +10,7 @@ import {viewStudio} from './studio.js';
 import {viewPemanasan,jatuhTempo} from './pemanasan.js';
 import * as BE from './backend.js';
 import {supabase,supabaseConfigured} from './supabase-client.js';
+import {refreshGamification} from './gamification.js';
 
 const COURSES=ST.COURSES;
 
@@ -407,6 +408,10 @@ function viewHome(){
       }
     </section>
 
+    <div id="gamificationSummary" aria-live="polite">
+      <section class="card"><h2>Perjalanan pencapaian</h2><p class="mut">Memuat XP dan lencana dari server...</p></section>
+    </div>
+
     ${CFG.penelitian?.aktif
       ? `<a class="card bab" style="--c:var(--warn)" href="#/riset">
           <h3>Tes penelitian</h3>
@@ -452,6 +457,8 @@ function viewHome(){
       : ''
     }
   `);
+
+  refreshGamification();
 
   const sv=()=>{
     const q=P();
@@ -1184,6 +1191,7 @@ function runSet(id,o){
     if(assessmentMode){
       try{
         applyServerAttempt(await sendAssessment());
+        await refreshGamification();
       }catch(error){
         syncError=error.message||'Hasil belum berhasil disimpan.';
         h.sync_status='pending';
@@ -1256,6 +1264,7 @@ function runSet(id,o){
         retry.textContent='Mengirim...';
         try{
           applyServerAttempt(await sendAssessment());
+          await refreshGamification();
           const records=ls.get('kpa_hasil',[]);
           const record=records.find(x=>x.client_attempt_id===clientAttemptId);
           if(record){Object.assign(record,h);ls.set('kpa_hasil',records)}
